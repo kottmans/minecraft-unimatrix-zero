@@ -285,3 +285,74 @@ Scope was an audit of Enderscape content and a keep-or-regenerate decision for
 the End before replacing Enderscape with BetterEnd, Nullscape and Moog's End
 Structures. With the fresh world (DEC-010), the replacement moves into T-011 and
 no audit is needed. No audit was performed.
+
+## T-011 — Release the expanded pack on a fresh world
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: [DEC-010](PROJECT.md#dec-010--fresh-world-for-the-expansion): every
+approved expansion candidate with a 26.3 Fabric build, released as v2.0.0 on a
+new world, with Create Fly and Enderscape removed and the End overhaul added.
+
+Release: tag `v2.0.0` on `da4d214` and GitHub release
+<https://github.com/kottmans/minecraft-unimatrix-zero/releases/tag/v2.0.0> with
+`unimatrix-zero-2.0.0-prism.zip`. The package bytes equal 1.0.0's
+(`d474ae0e…`), since it follows the stable selector; only its name changed. The
+stable selector on `main` serves `da4d214`. Unpacked into an empty directory,
+the package selected `da4d214` and installed its 130 client files (129 JARs and
+the Sparkles resource pack) matching their SHA-512 pins, none missing or extra,
+plus the three shipped defaults.
+
+Content: 56 projects added (the candidates, 18 required libraries and
+TerraBlender, which Biomes O' Plenty needs but does not declare), Create Fly and
+Enderscape removed with Enderscape's and Create's captured configuration, and
+Distant Horizons 3.4.1, Iris 1.12.3 and Sodium 0.9.3. Versions, sides, licenses
+and dependencies were resolved from Modrinth; Packwiz side labels were corrected
+from it (Moog's structure mods and library server-only, Sparkles client-only),
+and Fusion and Structure Pool API set to both sides after JAR checks. Chisels &
+Bits has no 26.3 Fabric build. All 37 Animal Garden species with 26.3 builds
+were already present. Staging accepts client-only resource and shader packs and
+checked `config/` files, which never enter the server artifact; 25 offline tests
+pass. `da4d214` stages 131 server JARs with no missing dependencies, and a static
+client check (dependencies, version ranges, `breaks`) passes for its 129 client
+JARs; on `932aac4` that check reproduces both client failures described below.
+
+Deployment (the maintainer is the only player, so production served as the test
+server): the v1.0.0 JARs were moved out of `mods/` and the 131 artifact JARs
+copied in; the old world was renamed `world-v1.0.0` and kept. Production's live
+`mods/` matches the `da4d214` manifest. The first new world was discarded because
+it used the vanilla preset; with `LEVEL_TYPE=wover:normal` BetterEnd shapes the
+End. `locate` found Terralith and Biomes O' Plenty Overworld biomes, Incendium
+and Biomes O' Plenty Nether biomes and BetterEnd End biomes. The maintainer
+joined with the development instance and played.
+
+Problems found and fixed:
+
+- JARs copied as root were unreadable by the server (`Mod discovery failed`);
+  fixed by owner and mode, now in the runbook.
+- First client launch: the RPG class mods require Structure Pool API on the
+  client, and Distant Horizons 3.4.1 breaks Iris below 1.11.99.
+- Distant Horizons 3.4.1 keeps its database in SQLite WAL mode, which Unraid's
+  `/mnt/user` FUSE path corrupted within two minutes. The container now maps the
+  `applications` pool directly and the database was rebuilt; the backup plugin's
+  allowed paths include the new path.
+- A `docker restart` with the default 10-second timeout cut a world save short;
+  clean stops take about 7 seconds with this pack. Unraid's `DOCKER_TIMEOUT` is
+  now 60 seconds.
+- First-run prompts: client defaults installed only when missing turn off the
+  Distant Horizons update check and Go Fish telemetry and complete the WorldWeaver
+  welcome screen; verified on the development instance. On the server, Go Fish
+  telemetry is off and MCA's start-location teleport is disabled so everyone
+  starts at the shared spawn (maintainer decisions).
+
+Rollback: v1.0.0 JARs in `/mnt/user/appdata/unimatrix-releases/60ae15eeae72/mods/`
+(verified) and the intact `world-v1.0.0`.
+
+Limits: no boot test on Spock (insufficient memory); the first nightly backup on
+the new path, after the timeout change, was not yet observed. Whether Nullscape
+still shapes the End under BetterEnd is unchecked. Play-testing was one short
+session; balance, the two skill-tree packs and MCA alongside Village Quest are
+untested. Windows and macOS clients are untested. The new mods' server
+configuration is not yet captured in `server/config/`. The client check is a
+scratch script, not part of the staging tool. Independent review not required
+under the DEC-005 amendment.

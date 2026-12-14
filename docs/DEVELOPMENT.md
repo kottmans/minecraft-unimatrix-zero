@@ -167,13 +167,16 @@ python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
 working tree, and fails closed. Index and metadata hashes must match. The pack
 must pin exactly Minecraft and Fabric, and every `.pw.toml` must be indexed.
 Downloads must be HTTPS from `cdn.modrinth.com`, filenames plain `.jar` names,
-and Modrinth projects and Fabric mod IDs unique. Indexed non-metadata files and
-metadata outside `mods/` are rejected until the tool supports them. It selects
+and Modrinth projects and Fabric mod IDs unique. Client-only resource and shader
+packs (`resourcepacks/`, `shaderpacks/`) and checked `config/` files are allowed
+but never enter the server artifact; other locations are rejected. It selects
 `both` and `server` entries and verifies each download against its pinned
 SHA-512, using a hash-keyed cache. It then reads each JAR's `fabric.mod.json`:
 every required mod ID must come from the staged set, a nested JAR or the loader,
 and client-environment JARs are reported. Fabric Loader at boot remains
-authoritative for version ranges. Output goes to a temporary sibling directory
+authoritative for version ranges. Client mods are not checked yet; T-011 found
+client-only conflicts that way, so launch the development instance before
+production. Output goes to a temporary sibling directory
 and is renamed only after all checks pass. It contains `mods/`,
 `server-manifest.json` (commit, index hash, runtime pins, per-file SHA-512 and
 provider IDs) and `SHA512SUMS`. The same commit gives a byte-identical manifest.
