@@ -2,21 +2,6 @@
 
 Unfinished work only. See [completed tasks](COMPLETED_TASKS.md) for historical evidence. Owner is Maintainer / assigned capability role unless stated otherwise. Sequence by dependencies; scope changes require approval. Establish exact review base before implementation; no implied permission to publish or modify production.
 
-## T-005 — Consistent release distribution
-
-Status: In Progress | Priority: High | Risk: High (client compatibility)
-
-Scope: [DEC-003](PROJECT.md#dec-003--dns-and-distribution-consistency), workflow, launcher and pack artifacts. Design a stable selector that fetches one immutable revision per launch, preserves previous release availability, rejects invalid manifests, handles failure safely and supports rollback. Verify all indexed files are published or resolvable, mixed-cache cases, clean install/update/rollback and that stable selection changes only with approval after server readiness. No automatic production deployment. Design recorded in [DEC-006](PROJECT.md#dec-006--immutable-release-channels-via-github-api).
-
-Progress (2026-12-14): selector prototype, immutable downloads, development
-upgrade/rollback and Prism discovery-failure launch prevention verified. Initial
-permanent selectors contain baseline-equivalent commits. Remaining: publish and
-verify permanent endpoints, smoke-test development hook and stable selector
-against the development instance, verify indexed payload hashes and record
-limitations. Keep existing stable hook pinned under T-006; no server changes.
-Windows and interrupted installer behavior remain unverified; do not claim them
-as passed. Release package and production rollout are T-009.
-
 ## T-006 — Resolve pack hostname HTTPS
 
 Status: Blocked (external DNS validation at last check) | Priority: Medium | Risk: Medium
@@ -25,7 +10,7 @@ Scope: [OPERATIONS](docs/OPERATIONS.md#44-pack-https-troubleshooting). Retest Gi
 
 ## T-007 — Stage server releases and validate artifacts
 
-Status: Proposed | Priority: High | Risk: High | Depends on: T-005
+Status: Ready | Priority: High | Risk: High | Depends on: T-005
 
 Scope: scripts/server tooling and staging. Resolve exact server-side JARs, verify hashes and dependencies, test isolated startup without boot-time mod downloads. Exclude client-only artifacts; preserve private configuration. No live deployment. Record version pins and rollback plan.
 

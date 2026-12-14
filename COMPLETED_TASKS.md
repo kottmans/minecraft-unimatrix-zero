@@ -45,3 +45,33 @@ and verified unchanged Packwiz manifests during installation.
 Independent review waived by the maintainer. Formal cold-start
 testing deferred. See the DEC-005 amendment in PROJECT.md.
 No production server changes performed.
+
+## T-005 — Consistent release distribution
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: [DEC-003](PROJECT.md#dec-003--dns-and-distribution-consistency), workflow, launcher and pack artifacts. Design a stable selector that fetches one immutable revision per launch, preserves previous release availability, rejects invalid manifests, handles failure safely and supports rollback. Verify all indexed files are published or resolvable, mixed-cache cases, clean install/update/rollback and that stable selection changes only with approval after server readiness. No automatic production deployment. Design recorded in [DEC-006](PROJECT.md#dec-006--immutable-release-channels-via-github-api).
+
+Implementation `460fde6`; release channels published to main and develop.
+The stable selector points to `60ae15eeae72145bf32093654d78dd437d4f1868` and development to
+`9b0c5b501dad89481e04a31f977a78ed921c9758`. Both have identical managed baseline content.
+The index hash and all 81 indexed Git files were verified for both revisions.
+
+Evidence: raw selector upgrade `a6b398e` and API rollback `62218ca` restored
+expected Mod Menu versions with 79 client JARs, correct SHA-512 and no old
+version left. Raw cache advertised 300 seconds; cache-busting and no-cache
+requests returned stale data. API returned the rollback SHA while raw was
+stale; observed cache lifetime 60 seconds and unauthenticated rate limit
+60/hour/IP. Linux Prism launched with the valid experimental selector and
+blocked launch with an unreachable hostname. Maintainer confirmed the
+permanent development hook launches. Final checks queried both permanent
+API selectors, ran both through the helper against the development instance,
+and verified every installed client JAR against the selected metadata.
+
+Limits: no stable instance cutover or production server change. Windows,
+interrupted/partial Packwiz recovery, missing-selector launch behavior,
+and clean player-package installation remain unverified. No claim that
+API updates are instantaneous or that full world rollback was tested.
+Custom-domain HTTPS remains T-006; server staging/recovery and coordinated
+release activation remain T-007 through T-009. Independent review not
+required under the DEC-005 amendment. See [development](docs/DEVELOPMENT.md#release-selector).

@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: production release distribution. Immediate work: [T-005](TASKS.md#t-005--consistent-release-distribution), permanent release endpoint verification. The Java selector prototype has passed development upgrade, rollback and Prism launch/failure checks. Permanent selectors are prepared but not yet verified remotely. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: server staging and recovery. Immediate work: [T-007](TASKS.md#t-007--stage-server-releases-and-validate-artifacts). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ Initial infrastructure milestone: a reproducible baseline release with working c
 ## Architecture
 
 - Git stores Packwiz manifests and exact provider metadata, selected sanitized server configuration, documentation and development tooling. Third-party JARs and live data are not tracked. `develop` integrates proposed work; `main` publishes approved stable content through GitHub Pages. A branch push is not proof of server deployment.
-- Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Stable and development selectors are separate, on `main` and `develop` respectively. The prototype is verified on Linux; permanent endpoints and client cutover remain pending. The existing stable client stays pinned. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
+- Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Stable and development selectors are separate, on `main` and `develop` respectively. The helper and permanent endpoints are verified on Linux. The development instance uses its permanent hook; the existing stable client stays pinned pending authorized cutover. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
 - Production is an Unraid Docker-hosted Fabric service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
 - Production world and per-player data, permission database, secrets and private config are operator-owned, outside Git. Client personal files are client-owned. Packwiz metadata defines only the approved managed files. Never assume a repository copy is deployed.
 
@@ -104,7 +104,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 ## Implementation plan
 
 1. Baseline capture, Git, hosting and client sync — implementation-verified.
-2. Documentation retrofit, consistent release selector and publishing — T-004/T-005; resolve HTTPS independently (T-006).
+2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
 3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 through T-009.
 4. Safe Create Fly audit/removal and incremental expansion — T-010/T-011. Each batch must satisfy relevant compatibility gates.
 5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
