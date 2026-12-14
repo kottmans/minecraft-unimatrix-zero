@@ -20,6 +20,12 @@ Status: Proposed | Priority: High | Risk: Critical | Depends on: T-008, T-009
 
 Scope: audit dependencies and existing world content. Verify a copied world loads and persists with no unacceptable loss; obtain explicit approval before live removal. Exclude Copycats+; retain production if migration unsafe.
 
+## T-015 — Replace Enderscape in the End
+
+Status: Proposed | Priority: Medium | Risk: Critical | Depends on: T-008, T-009
+
+Scope: [DEC-004](PROJECT.md#dec-004--gameplay-boundaries). Replace Enderscape with BetterEnd (with BCLib), Nullscape and Moog's End Structures. On a copy of the production world, audit Enderscape content: explored End area, builds, and Enderscape blocks and items in inventories and containers. Removal deletes its blocks and items, and already-generated End chunks keep their terrain, so new terrain meets them at seams. Decide with the maintainer whether to keep existing End chunks or regenerate the End, which loses everything there; regeneration needs explicit approval and a verified backup. Resolve exact 26.3 versions and dependencies, and which mod shapes End terrain when BetterEnd and Nullscape are combined. Remove Enderscape's captured server configuration with it. Stage, boot-test and verify the copied world before any live change.
+
 ## T-011 — Stage approved RPG expansion
 
 Status: Proposed | Priority: High | Risk: High | Depends on: T-009, T-010

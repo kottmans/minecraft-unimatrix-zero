@@ -45,7 +45,7 @@ Accepted, 2026-12-14. Keep Squarespace registration and Cloudflare DNS; delegate
 
 ### DEC-004 — Gameplay boundaries
 
-Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below.
+Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below. Amended 2026-12-14: BetterEnd with Nullscape and Moog's End Structures is to replace Enderscape as the End overhaul, only after a content audit and copied-world test (T-015).
 
 ### DEC-005 — Documentation convention adoption
 
@@ -146,9 +146,10 @@ Approved for investigation and compatibility testing, not an installation mandat
 |---|---|
 | Progression and combat | Pufferfish's Skills and Attributes; Default Skill Trees; RPG Series Skill Tree; Spell Engine; Spell Power Attributes; Wizards; Archers; Paladins & Priests; Rogues & Warriors; Armory, Arsenal and Relics (RPG Series); Better Combat; Combat Roll; DragonLoot; The Leveling; RpgDifficulty; Nameplate |
 | Exploration and survival | Terralith (approved after baseline audit), Biomes O' Plenty, My Nether's Delight Refabricated, Moog's Nether Structures, Go Fish Rehooked, remaining compatible Animal Garden species, Lootr, Sparkles (resource pack) |
+| End | BetterEnd (requires BCLib), Nullscape and Moog's End Structures, replacing Enderscape (T-015) |
 | Villages | Village Quest and MCA Reborn; retain Epic Villages and Chef's Delight |
 | Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs |
-| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly removal requires safe migration; Copycats+ excluded. Other previously discussed optional candidates are not approved by default. |
+| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly removal requires safe migration; Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Other previously discussed optional candidates are not approved by default. |
 
 Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. Profession trees may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
 
@@ -157,7 +158,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 1. Baseline capture, Git, hosting and client sync — implementation-verified.
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
 3. Controlled server staging, backup and restore, and baseline deployment/release — T-007, T-008 and T-014 complete; T-009 remains.
-4. Safe Create Fly audit/removal and incremental expansion — T-010/T-011. Each batch must satisfy relevant compatibility gates.
+4. Safe Create Fly and Enderscape removal and incremental expansion — T-010, T-015 and T-011. Each batch must satisfy relevant compatibility gates.
 5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
 
 ## Testing and review policy
