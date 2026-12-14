@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: production release distribution. Immediate work after documentation adoption: [T-005](TASKS.md#t-005--consistent-release-distribution). The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: production release distribution. Immediate work: [T-005](TASKS.md#t-005--consistent-release-distribution), permanent release endpoint verification. The Java selector prototype has passed development upgrade, rollback and Prism launch/failure checks. Permanent selectors are prepared but not yet verified remotely. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ Initial infrastructure milestone: a reproducible baseline release with working c
 ## Architecture
 
 - Git stores Packwiz manifests and exact provider metadata, selected sanitized server configuration, documentation and development tooling. Third-party JARs and live data are not tracked. `develop` integrates proposed work; `main` publishes approved stable content through GitHub Pages. A branch push is not proof of server deployment.
-- Prism invokes the Packwiz installer before game launch. Production currently uses an immutable baseline commit; mutable raw branch URLs are only for development convenience, not consistent release snapshots. Proposed stable selector resolves once to an immutable release, with server/client promotion coordinated; not yet implemented.
+- Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Stable and development selectors are separate, on `main` and `develop` respectively. The prototype is verified on Linux; permanent endpoints and client cutover remain pending. The existing stable client stays pinned. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
 - Production is an Unraid Docker-hosted Fabric service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
 - Production world and per-player data, permission database, secrets and private config are operator-owned, outside Git. Client personal files are client-owned. Packwiz metadata defines only the approved managed files. Never assume a repository copy is deployed.
 
@@ -67,6 +67,25 @@ The separate cold-start acceptance test is deferred.
 Production safety, backup and recovery, compatibility,
 integrity verification and documentation requirements remain
 in effect. Never claim verification that was not performed.
+
+### DEC-006 — Immutable release channels via GitHub API
+
+Accepted design, 2026-12-14. Use `launcher/stable-commit.txt` on `main` and
+`launcher/development-commit.txt` on `develop`; each contains one full commit
+SHA. A Java helper retrieves the selector with the GitHub Contents API's raw
+media type and passes the immutable commit URL to Packwiz. This implements the
+selector proposed in DEC-003; it does not replace its DNS decisions.
+
+Raw selector responses advertised 300-second caching. Timestamp queries and
+`Cache-Control: no-cache` both returned a stale SHA immediately after a push
+(`62218ca`). The API returned the new SHA while raw remained stale; its observed
+cache lifetime was 60 seconds and unauthenticated limit 60 requests/hour/IP.
+This improves observed freshness, not a guarantee of immediate propagation.
+Never fall back silently to a stale selector; discovery failure blocks launch.
+Retain prior release commits, verify all indexed files, and change the stable
+selector only after server readiness and maintainer approval. Account for cache
+lag during maintenance. No CI server administration or production cutover in
+this test. See [development procedures](docs/DEVELOPMENT.md#release-selector).
 
 ## Expansion scope
 

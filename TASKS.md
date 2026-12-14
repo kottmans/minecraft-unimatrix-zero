@@ -4,9 +4,18 @@ Unfinished work only. See [completed tasks](COMPLETED_TASKS.md) for historical e
 
 ## T-005 — Consistent release distribution
 
-Status: Ready | Priority: High | Risk: High (client compatibility)
+Status: In Progress | Priority: High | Risk: High (client compatibility)
 
-Scope: [DEC-003](PROJECT.md#dec-003--dns-and-distribution-consistency), workflow, launcher and pack artifacts. Design a stable selector that fetches one immutable revision per launch, preserves previous release availability, rejects invalid manifests, handles failure safely and supports rollback. Verify all indexed files are published or resolvable, mixed-cache cases, clean install/update/rollback and that stable selection changes only with approval after server readiness. No automatic production deployment. Review exact design before implementation.
+Scope: [DEC-003](PROJECT.md#dec-003--dns-and-distribution-consistency), workflow, launcher and pack artifacts. Design a stable selector that fetches one immutable revision per launch, preserves previous release availability, rejects invalid manifests, handles failure safely and supports rollback. Verify all indexed files are published or resolvable, mixed-cache cases, clean install/update/rollback and that stable selection changes only with approval after server readiness. No automatic production deployment. Design recorded in [DEC-006](PROJECT.md#dec-006--immutable-release-channels-via-github-api).
+
+Progress (2026-12-14): selector prototype, immutable downloads, development
+upgrade/rollback and Prism discovery-failure launch prevention verified. Initial
+permanent selectors contain baseline-equivalent commits. Remaining: publish and
+verify permanent endpoints, smoke-test development hook and stable selector
+against the development instance, verify indexed payload hashes and record
+limitations. Keep existing stable hook pinned under T-006; no server changes.
+Windows and interrupted installer behavior remain unverified; do not claim them
+as passed. Release package and production rollout are T-009.
 
 ## T-006 — Resolve pack hostname HTTPS
 

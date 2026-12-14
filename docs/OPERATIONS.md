@@ -366,7 +366,7 @@ for FILE in pack.toml index.toml; do
 done
 ```
 
-These comparisons cover two manifests, not every indexed payload. Validate all managed file hashes and downloads when certifying a release. The preferred future design is immutable versioned pack content and a stable release selector, tested with the actual installer; implementation is pending. Coordinate publication with the approved live server release so clients do not update ahead of it.
+These comparisons cover two manifests, not every indexed payload. Validate all managed file hashes and downloads when certifying a release. The API-backed immutable release selector has passed prototype testing with the actual installer. See [development procedures and evidence](DEVELOPMENT.md#release-selector). Permanent endpoints are not yet verified; the existing stable client remains pinned. The selector route does not rely on GitHub Pages or the custom pack hostname. Coordinate publication with the approved live server release so clients do not update ahead of it.
 
 ## 7. Client setup
 
@@ -385,7 +385,7 @@ Other installations and platforms have different paths. Use **Folder** / Minecra
 | Instance | Channel |
 | --- | --- |
 | Unimatrix Zero | Stable, pinned baseline; connects to production |
-| Unimatrix Zero - Development | Experimental copy; follows `develop` except during isolated tests |
+| Unimatrix Zero - Development | Experimental copy; tested API selector; permanent development channel pending |
 
 In a new instance's Minecraft directory, download the bootstrap (Spock; verify the destination first):
 
@@ -402,13 +402,11 @@ In **Edit → Settings → Custom Commands**, enable the per-instance override a
 "$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/c7a9c22324318252cf6e30952e9579c71b126b8a/pack.toml
 ```
 
-Normal development command (use in development only):
-
-```bash
-"$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/develop/pack.toml
-```
-
-The development profile used test-branch and immutable commit URLs for isolated experiments. Verify the normal `develop` URL has been restored after testing. Do not switch the stable profile to the custom distribution URL until HTTPS and release consistency are validated.
+Development now uses a tested experimental Java release selector. See
+[release selector instructions](DEVELOPMENT.md#release-selector) for the permanent
+hook after endpoint verification. Keep the stable baseline command above until
+approved cutover. Do not switch the stable profile to the custom distribution
+URL until HTTPS and release consistency are validated.
 
 ### 7.2 Version changes and personal files
 

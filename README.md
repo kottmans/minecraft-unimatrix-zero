@@ -71,4 +71,4 @@ will be implemented before the expanded RPG release.
 | [Security](SECURITY.md) | Access, secrets and vulnerability reporting |
 | [Repository instructions](AGENTS.md) | Contributor scope and verification rules |
 
-The current baseline is operational at last verification; automatic production release selection and verified server recovery remain under development.
+The current baseline is operational at last verification. The API-backed release selector prototype is tested on Linux; permanent endpoints, stable client cutover and verified server recovery remain pending.

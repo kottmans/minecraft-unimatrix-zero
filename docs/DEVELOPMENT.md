@@ -69,8 +69,76 @@ PINNED="https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/$REV
 
 The tested Flatpak Java was located in Prism's `java/java-runtime-epsilon/bin/java`. This path is installation-specific. Verify `java -version` and work directory before execution. Standalone installer test uses the same Java and instance directory as the launcher, but does not start Minecraft. Ensure the launch hook also points to the tested revision before subsequent smoke tests.
 
-Check actual JARs, not menu buttons; verify SHA-512 against approved metadata, side counts and absence of old duplicates. Preserve an actual copy of options.txt before a test, compare after standalone install, then after game launch to distinguish game changes. Use disposable markers in personal directories for bounded preservation checks; real modded world migration requires a separate copied-world test. Rollback to exact previous approved revision and recheck hashes and files. Restore development hook to `develop` after isolated testing. Historical results are in [T-003](../COMPLETED_TASKS.md#t-003--verify-client-synchronization).
+Check actual JARs, not menu buttons; verify SHA-512 against approved metadata, side counts and absence of old duplicates. Preserve an actual copy of options.txt before a test, compare after standalone install, then after game launch to distinguish game changes. Use disposable markers in personal directories for bounded preservation checks; real modded world migration requires a separate copied-world test. Rollback to exact previous approved revision and recheck hashes and files. Restore the approved development selector hook after isolated testing (before permanent endpoint verification, use the tested experimental selector or an exact commit). Historical results are in [T-003](../COMPLETED_TASKS.md#t-003--verify-client-synchronization).
+
+## Release selector
+
+The Java helper and validation test live under `launcher/release-selector/`.
+Build with a JDK 21 or newer; the helper runs under Prism's Java 25 runtime.
+From the repository root (build in a temporary directory, not in the pack):
+
+```bash
+BUILD=$(mktemp -d)
+javac --release 21 -d "$BUILD" launcher/release-selector/*.java &&
+java -cp "$BUILD" SelectorTest &&
+jar --create --file "$BUILD/release-selector.jar" \
+    --main-class ReleaseSelector -C "$BUILD" ReleaseSelector.class
+```
+
+Copy the built JAR to the intended instance's Minecraft directory alongside
+`packwiz-installer-bootstrap.jar`. The source is tracked; compiled JARs are not
+Packwiz payloads. The prototype was built with Java 21 and tested on Linux with
+Prism Java 25. Windows and reproducible installation packaging remain unverified.
+
+Permanent selector URLs (to be verified after publication):
+
+- Stable: `https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-commit.txt?ref=main`
+- Development: `https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/development-commit.txt?ref=develop`
+
+Development pre-launch command after endpoint verification:
+
+```bash
+"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/development-commit.txt?ref=develop"
+```
+
+Use the stable URL only when the maintainer authorizes client cutover. The helper
+makes an unauthenticated HTTPS request with `Accept: application/vnd.github.raw+json`
+and validates a 40-character lowercase commit SHA. It delegates to Packwiz at
+`https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/<sha>/pack.toml`
+using the instance's Java and propagates the subprocess exit status. Do not
+embed API tokens. Discovery failures abort launch; do not bypass TLS or silently
+fall back to raw branch selectors. API errors/rate limiting may prevent launch.
+
+To inspect a published selector without starting the game:
+
+```bash
+curl -fsSL -H 'Accept: application/vnd.github.raw+json' "$SELECTOR"
+```
+
+Resolve the expected commit from the approved selector file, compare the response,
+then run the helper with Minecraft closed and check managed JARs/hashes. For a
+rollback, publish a selector pointing to a retained approved commit; never rewrite
+published commit history. Do not activate an incompatible stable selector before
+production is ready. The API can cache results; maintenance must accommodate
+stale clients. A push to either branch alone must not change its selected SHA.
+
+### Prototype verification — 2026-12-14
+
+- Baseline commit `dd902ab` and upgrade `ed69fca` contain Mod Menu 21.0.1 and
+  21.0.3 respectively. Selector change `a6b398e` upgraded automatically without
+  changing the helper invocation; rollback `62218ca` restored the original using
+  API discovery. Each verified 79 JARs, only the intended Mod Menu JAR, and its
+  approved SHA-512. Both server-only entries were skipped.
+- Stale raw responses kept a consistent old snapshot. Timestamp and no-cache
+  requests failed to retrieve the rollback immediately; API returned the new
+  SHA while raw remained stale. Observed API cache 60 seconds; limit 60/hour/IP.
+- Prism on Linux launched with the valid experimental API selector and refused
+  launch with an unreachable `.invalid` hostname. Missing selector behavior and
+  failures partway through Packwiz installation are not established by that test.
+- No production server or stable instance changes were made. Permanent endpoint
+  checks, clean installation packaging and server release activation are separate
+  from this prototype evidence.
 
 ## Change gate
 
-Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. Production selector, server deployment tooling and formal releases remain to be implemented; do not treat these development commands as a live deployment procedure.
+Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. Permanent selector publication/verification, server deployment tooling and formal releases remain pending; do not treat these development commands as a live deployment procedure.
