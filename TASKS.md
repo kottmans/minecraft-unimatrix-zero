@@ -8,23 +8,11 @@ Status: Blocked (external DNS validation at last check) | Priority: Medium | Ris
 
 Scope: [OPERATIONS](docs/OPERATIONS.md#44-pack-https-troubleshooting). Retest GitHub health and certificate, resolve NXDOMAIN diagnostic without disrupting game delegation; require successful TLS verification and enforce HTTPS, or retire the hostname. Does not gate T-009 or stable cutover ([DEC-008](PROJECT.md#dec-008--release-gating-and-fabric-launcher-pin)). No insecure bypass.
 
-## T-010 — Audit Create Fly removal
+## T-011 — Release the expanded pack on a fresh world
 
-Status: Proposed | Priority: High | Risk: Critical | Depends on: T-008, T-009
+Status: In progress (approved 2026-12-14) | Priority: High | Risk: High | Depends on: T-009
 
-Scope: audit dependencies and existing world content. Verify a copied world loads and persists with no unacceptable loss; obtain explicit approval before live removal. Exclude Copycats+; retain production if migration unsafe.
-
-## T-015 — Replace Enderscape in the End
-
-Status: Proposed | Priority: Medium | Risk: Critical | Depends on: T-008, T-009
-
-Scope: [DEC-004](PROJECT.md#dec-004--gameplay-boundaries). Replace Enderscape with BetterEnd (with BCLib), Nullscape and Moog's End Structures. On a copy of the production world, audit Enderscape content: explored End area, builds, and Enderscape blocks and items in inventories and containers. Removal deletes its blocks and items, and already-generated End chunks keep their terrain, so new terrain meets them at seams. Decide with the maintainer whether to keep existing End chunks or regenerate the End, which loses everything there; regeneration needs explicit approval and a verified backup. Resolve exact 26.3 versions and dependencies, and which mod shapes End terrain when BetterEnd and Nullscape are combined. Remove Enderscape's captured server configuration with it. Stage, boot-test and verify the copied world before any live change.
-
-## T-011 — Stage approved RPG expansion
-
-Status: Proposed | Priority: High | Risk: High | Depends on: T-009, T-010
-
-Scope: [expansion scope](PROJECT.md#expansion-scope). Plan batches and allocate narrower task IDs before execution; verify exact 26.3 Fabric support, dependencies, licenses, world generation, combat/XP, quests/family, permissions, multiplayer and performance on staging. Keep unapproved candidates excluded. No live update until release gate.
+Scope: [DEC-010](PROJECT.md#dec-010--fresh-world-for-the-expansion), [expansion scope](PROJECT.md#expansion-scope). One release, v2.0.0, on a new world: add every approved candidate with a 26.3 Fabric build and its dependencies, update Distant Horizons to 3.4.1, remove Create Fly and Enderscape (with Enderscape's captured configuration), and add BetterEnd (BCLib), Nullscape and Moog's End Structures. Resolve exact versions, sides, licenses and dependencies; check duplicate skill trees, which mod shapes End terrain, and overlapping features. Stage and boot-test on a fresh world, then play-test with the development instance on Spock. Deploy in an announced maintenance window after a backup: set a new `level-name`, keeping the old world folder; then move the stable selector and tag v2.0.0 ([RELEASE](docs/RELEASE.md)). Configuration tuning beyond what is needed to start is separate. Keep unapproved candidates excluded.
 
 ## T-012 — Design profession skill trees
 

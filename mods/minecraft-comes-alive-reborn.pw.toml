@@ -1,0 +1,13 @@
+name = "MCA Reborn"
+filename = "mca-fabric-8.2.1+26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1W98a849/versions/HvfCu1O2/mca-fabric-8.2.1%2B26.3.jar"
+hash-format = "sha512"
+hash = "a9b5c01a93e84772d3b6b7f0ee05fe594d0ed8ba1512611c823debffbfe21543ae2364cfc17ea32a2f6bfbbdaa7cd9c12abf5ace9786c6732bb01f0cf49d8782"
+
+[update]
+[update.modrinth]
+mod-id = "1W98a849"
+version = "HvfCu1O2"

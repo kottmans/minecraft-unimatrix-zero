@@ -1,0 +1,13 @@
+name = "Village Quest"
+filename = "village-quest-2.6.5-mc26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eJsPPGy9/versions/g6eFNy3c/village-quest-2.6.5-mc26.3.jar"
+hash-format = "sha512"
+hash = "8a84ff5d559d71b2c9bca30e6119c9a06fedcc76d2380ac626297e449cd50ad97515c9e1b7f47a4f603e38065c72fceac1d8ff833df85e15304be622fd6268c2"
+
+[update]
+[update.modrinth]
+mod-id = "eJsPPGy9"
+version = "g6eFNy3c"

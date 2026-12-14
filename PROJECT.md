@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: audits before the expansion (T-010, T-015). Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production's JARs, restored from a nightly backup, match them. Nightly production backups are verified by an isolated restore drill and now stop the server cleanly ([T-008](COMPLETED_TASKS.md#t-008--verify-backup-and-restore)); production pins its image digest and Fabric launcher ([T-014](COMPLETED_TASKS.md#t-014--pin-the-fabric-launcher-in-production)). Version 1.0.0 is released: tag `v1.0.0` on `60ae15e`, with a Prism instance package for players, and the stable client follows the stable selector ([T-009](COMPLETED_TASKS.md#t-009--release-reproducible-baseline)). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The custom distribution hostname has unresolved GitHub DNS/HTTPS validation, which no longer gates release ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: the expansion on a fresh world ([T-011](TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world)). Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production's JARs, restored from a nightly backup, match them. Nightly production backups are verified by an isolated restore drill and now stop the server cleanly ([T-008](COMPLETED_TASKS.md#t-008--verify-backup-and-restore)); production pins its image digest and Fabric launcher ([T-014](COMPLETED_TASKS.md#t-014--pin-the-fabric-launcher-in-production)). Version 1.0.0 is released: tag `v1.0.0` on `60ae15e`, with a Prism instance package for players, and the stable client follows the stable selector ([T-009](COMPLETED_TASKS.md#t-009--release-reproducible-baseline)). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The custom distribution hostname has unresolved GitHub DNS/HTTPS validation, which no longer gates release ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ Accepted, 2026-12-14. Keep Squarespace registration and Cloudflare DNS; delegate
 
 ### DEC-004 — Gameplay boundaries
 
-Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below. Amended 2026-12-14: BetterEnd with Nullscape and Moog's End Structures is to replace Enderscape as the End overhaul, only after a content audit and copied-world test (T-015).
+Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below. Amended 2026-12-14: BetterEnd with Nullscape and Moog's End Structures is to replace Enderscape as the End overhaul, only after a content audit and copied-world test (T-015). Superseded in part by DEC-010: on a fresh world, Create Fly and Enderscape are removed without audits.
 
 ### DEC-005 — Documentation convention adoption
 
@@ -138,18 +138,35 @@ Accepted, 2026-12-14.
 - No off-host copy on Spock; backups stay on Picard. Losing the host (hardware
   failure, fire, theft, ransomware) would also lose the backups.
 
+### DEC-010 — Fresh world for the expansion
+
+Accepted, 2026-12-14.
+
+- The expanded pack (T-011) starts a new production world. The current world is
+  retired, not deleted: production switches `level-name` to a new folder, the old
+  `world` folder stays in the data directory and in backups, and it can be
+  restored or exported later. Player data is per world, so builds and
+  inventories do not carry over; whitelist, ops and LuckPerms permissions do.
+- Create Fly and Enderscape are removed, and BetterEnd (with BCLib), Nullscape
+  and Moog's End Structures added, in the same release. With no world to
+  migrate, the content audits (T-010, T-015) are not needed. This supersedes the
+  audit conditions in DEC-004.
+- All approved candidates with 26.3 Fabric builds are added together rather than
+  in batches, then staged and play-tested on Spock before production. The
+  release is v2.0.0, since it changes the world (RELEASE.md).
+
 ## Expansion scope
 
-Approved for investigation and compatibility testing, not an installation mandate. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
+Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); each still needs compatibility testing. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
 
 | Area | Approved candidates / intent |
 |---|---|
 | Progression and combat | Pufferfish's Skills and Attributes; Default Skill Trees; RPG Series Skill Tree; Spell Engine; Spell Power Attributes; Wizards; Archers; Paladins & Priests; Rogues & Warriors; Armory, Arsenal and Relics (RPG Series); Better Combat; Combat Roll; DragonLoot; The Leveling; RpgDifficulty; Nameplate |
 | Exploration and survival | Terralith (approved after baseline audit), Biomes O' Plenty, My Nether's Delight Refabricated, Moog's Nether Structures, Go Fish Rehooked, remaining compatible Animal Garden species, Lootr, Sparkles (resource pack) |
-| End | BetterEnd (requires BCLib), Nullscape and Moog's End Structures, replacing Enderscape (T-015) |
+| End | BetterEnd (requires BCLib), Nullscape and Moog's End Structures, replacing Enderscape (T-011) |
 | Villages | Village Quest and MCA Reborn; retain Epic Villages and Chef's Delight |
 | Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs |
-| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly removal requires safe migration; Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Other previously discussed optional candidates are not approved by default. |
+| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly is removed with the fresh world (DEC-010); Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Other previously discussed optional candidates are not approved by default. |
 
 Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. Profession trees may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
 
@@ -158,7 +175,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 1. Baseline capture, Git, hosting and client sync — implementation-verified.
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
 3. Controlled server staging, backup and restore, and baseline deployment/release — T-007, T-008, T-014 and T-009 complete.
-4. Safe Create Fly and Enderscape removal and incremental expansion — T-010, T-015 and T-011. Each batch must satisfy relevant compatibility gates.
+4. Expansion on a fresh world, including Create Fly and Enderscape removal — T-011 (DEC-010). Each batch must satisfy relevant compatibility gates.
 5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
 
 ## Testing and review policy

@@ -1,0 +1,13 @@
+name = "RpgDifficulty"
+filename = "rpgdifficulty-fabric-1.5.0+26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/G5AvCOPI/versions/jirVUwI7/rpgdifficulty-fabric-1.5.0%2B26.3.jar"
+hash-format = "sha512"
+hash = "1cbf767c9d4fcda4acc30fb3654a25e19809e1863d504f2415f2f1227b76b104fd15cb0d4e7b00362bd69c29708c976ca5f991a071ae6ff623ded5d15e7b800c"
+
+[update]
+[update.modrinth]
+mod-id = "G5AvCOPI"
+version = "jirVUwI7"

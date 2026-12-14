@@ -1,0 +1,13 @@
+name = "DragonLoot"
+filename = "dragonloot-fabric-1.2.0+26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EldwHO4Z/versions/TEbgsrWG/dragonloot-fabric-1.2.0%2B26.3.jar"
+hash-format = "sha512"
+hash = "cd154d81b02f7d17a00330188dd1fbf22341129ffaafb01a72749423cba592084dca9da22941e91c79ef935ae8b172a80f08cbc67f00002cf46d9760f6690371"
+
+[update]
+[update.modrinth]
+mod-id = "EldwHO4Z"
+version = "TEbgsrWG"

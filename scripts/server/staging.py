@@ -64,10 +64,14 @@ def safe_relative(path: object) -> PurePosixPath:
     return result
 
 
-def safe_filename(name: object) -> str:
-    if (not isinstance(name, str) or not name.endswith(".jar") or name.startswith(".")
+CLIENT_PACK_DIRS = {"resourcepacks", "shaderpacks"}
+
+
+def safe_filename(name: object, suffix: str = ".jar") -> str:
+    if (not isinstance(name, str) or not name.endswith(suffix) or name.startswith(".")
             or "/" in name or "\\" in name):
-        raise StagingError(f"unsafe or non-JAR filename: {name!r}")
+        kind = "JAR" if suffix == ".jar" else suffix
+        raise StagingError(f"unsafe or non-{kind} filename: {name!r}")
     return name
 
 
@@ -105,7 +109,7 @@ def check_download_url(url: object) -> str:
     return url
 
 
-def parse_metadata(path: PurePosixPath, data: bytes) -> dict:
+def parse_metadata(path: PurePosixPath, data: bytes, suffix: str = ".jar") -> dict:
     meta = load_toml(data, str(path))
     side = meta.get("side")
     if side not in SIDES:
@@ -118,7 +122,7 @@ def parse_metadata(path: PurePosixPath, data: bytes) -> dict:
     return {
         "metadata": str(path),
         "name": meta.get("name", ""),
-        "filename": safe_filename(meta.get("filename")),
+        "filename": safe_filename(meta.get("filename"), suffix),
         "side": side,
         "url": check_download_url(download.get("url")),
         "hash_format": fmt,
@@ -164,13 +168,16 @@ def plan_release(read, tree_paths: list[str]) -> dict:
         indexed.add(str(path))
         if not entry.get("metafile"):
             raise StagingError(f"{path}: indexed non-metadata files are not supported yet")
-        if path.parent != PurePosixPath("mods") or not path.name.endswith(".pw.toml"):
-            raise StagingError(f"{path}: only mods/*.pw.toml metadata is supported")
+        is_mod = path.parent == PurePosixPath("mods")
+        if not path.name.endswith(".pw.toml") or not (is_mod or str(path.parent) in CLIENT_PACK_DIRS):
+            raise StagingError(f"{path}: only mods/, resourcepacks/ and shaderpacks/ metadata is supported")
         data = read(str(path))
         fmt = entry.get("hash-format", default_fmt)
         if digest(fmt, data) != expect_hash(entry.get("hash"), fmt, str(path)):
             raise StagingError(f"{path} does not match {index_path}")
-        record = parse_metadata(path, data)
+        record = parse_metadata(path, data, ".jar" if is_mod else ".zip")
+        if not is_mod and record["side"] != "client":
+            raise StagingError(f"{path}: resource and shader packs must be client-side")
         (server if record["side"] in SERVER_SIDES else excluded).append(record)
 
     unindexed = sorted(p for p in tree_paths if p.endswith(".pw.toml") and p not in indexed)

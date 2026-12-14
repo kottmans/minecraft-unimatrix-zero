@@ -1,12 +1,13 @@
 name = "Distant Horizons"
-filename = "DistantHorizons-3.3.4-26.3-fabric-neoforge.jar"
+filename = "DistantHorizons-3.4.1-26.3-fabric-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/uCdwusMi/versions/TGgEbP9A/DistantHorizons-3.3.4-26.3-fabric-neoforge.jar"
+url = "https://cdn.modrinth.com/data/uCdwusMi/versions/IhoXrCRh/DistantHorizons-3.4.1-26.3-fabric-neoforge.jar"
 hash-format = "sha512"
-hash = "0b90b1b08d99974bfc3c8e86b2ceb252e2f91715ed66b925004c28335fb44e1bddbbb6b8043e4d4d53c87ed247789cd1788b1ba4e3f4394efe154e0c59cff236"
+hash = "0028faf112b8d06ce99796805aab8a32e7cc7c1054c0c1d12e62ce6a2ca00d78c60469e1e2fc93a4fbb78210a744c3078327fe588b9f1ada32641af8b3bec225"
 
+[update]
 [update.modrinth]
 mod-id = "uCdwusMi"
-version = "TGgEbP9A"
+version = "IhoXrCRh"

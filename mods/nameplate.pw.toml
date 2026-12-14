@@ -1,0 +1,13 @@
+name = "Nameplate"
+filename = "nameplate-fabric-1.2.0+26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9J82qMn9/versions/4kIUU6YF/nameplate-fabric-1.2.0%2B26.3.jar"
+hash-format = "sha512"
+hash = "87ae93a4a9fc05b32abd554111f258402861b7347611dbc786e0e91297044a1c12ccf1eaa9d9f86827a5e5e4b48d80e1ca4278b3790ddffe1098714fb5073f56"
+
+[update]
+[update.modrinth]
+mod-id = "9J82qMn9"
+version = "4kIUU6YF"

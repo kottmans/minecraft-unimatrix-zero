@@ -1,0 +1,13 @@
+name = "Pufferfish's Attributes"
+filename = "puffish_attributes-0.8.4-26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/FCFcFw09/versions/6bBHTcWa/puffish_attributes-0.8.4-26.3-fabric.jar"
+hash-format = "sha512"
+hash = "4f6a5135616f3b39ccdc50205028f595d8d2c05883eed2198f711faed6b10c944e5eebfbfbd1d04c5d4ad46497ab6943569f7eb9e6fda0716d688a3f6eb56176"
+
+[update]
+[update.modrinth]
+mod-id = "FCFcFw09"
+version = "6bBHTcWa"

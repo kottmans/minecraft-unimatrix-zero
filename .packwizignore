@@ -6,6 +6,7 @@
 /.github/
 README.md
 CHANGELOG.md
+LICENSE
 .gitignore
 .gitattributes
 

@@ -1,0 +1,13 @@
+name = "The Leveling"
+filename = "the-leveling-fabric-26.3-1.2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lUM7qbQQ/versions/fONcp0lG/the-leveling-fabric-26.3-1.2.0.jar"
+hash-format = "sha512"
+hash = "33e155f82fc1b28d40ac84af01ba69ee844a5b653a6ce62180b36c0370f2a0fa599ef00fdfa4c237fe4152b15c81da0957548f8ed1c5d01c2cb981ee2a6181dc"
+
+[update]
+[update.modrinth]
+mod-id = "lUM7qbQQ"
+version = "fONcp0lG"

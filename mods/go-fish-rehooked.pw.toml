@@ -1,0 +1,13 @@
+name = "Go Fish Rehooked"
+filename = "gofish-fabric-26.3-2.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/nGvPJWKu/versions/STRdF0U0/gofish-fabric-26.3-2.1.0.jar"
+hash-format = "sha512"
+hash = "c8702d00f5862bd6c9a4bbba688dddae5a0eb1716bac108e3571a47a96e526691f299b6dca2710ae6cfe986566fd37a8450633efa419a8dce460b5aa18e05f35"
+
+[update]
+[update.modrinth]
+mod-id = "nGvPJWKu"
+version = "STRdF0U0"

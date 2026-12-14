@@ -1,0 +1,13 @@
+name = "Sparkles: Stardust Labs Resourcepack"
+filename = "Sparkles_v1.1.12.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/HfNmMQ9E/versions/NdrflooY/Sparkles_v1.1.12.zip"
+hash-format = "sha512"
+hash = "aff10fd922c25a2317d1186359ee9ad9ccaf8082a3e2ee9cd0aded7b0663e7801faf02ffc905d7794e7ae01cbc052ef93621db90563f1414306027f8f47e84d7"
+
+[update]
+[update.modrinth]
+mod-id = "HfNmMQ9E"
+version = "NdrflooY"

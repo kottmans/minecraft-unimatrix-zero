@@ -267,3 +267,21 @@ The bootstrap installs the newest Packwiz installer release at each launch
 3.4.1 in game; players are told to decline it. The repository has no license
 file, so the release selector ships without one. Independent review not required
 under the DEC-005 amendment.
+
+## T-010 — Audit Create Fly removal
+
+Status: Superseded (not executed) | Closed: 2026-12-14 | Owner: Maintainer
+
+Scope was an audit of Create Fly dependencies and world content on a copied
+world before removal. The maintainer chose a fresh world for the expansion
+([DEC-010](PROJECT.md#dec-010--fresh-world-for-the-expansion)), so Create Fly is
+removed in T-011 with no world to migrate. No audit was performed.
+
+## T-015 — Replace Enderscape in the End
+
+Status: Superseded (not executed) | Closed: 2026-12-14 | Owner: Maintainer
+
+Scope was an audit of Enderscape content and a keep-or-regenerate decision for
+the End before replacing Enderscape with BetterEnd, Nullscape and Moog's End
+Structures. With the fresh world (DEC-010), the replacement moves into T-011 and
+no audit is needed. No audit was performed.

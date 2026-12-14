@@ -69,7 +69,7 @@ original distribution sources rather than stored here.
 
 ## Development Principles
 
-- Preserve existing worlds and player progression.
+- Retire a world only by deliberate decision, and keep it intact.
 - Test changes before deploying to production.
 - Keep Minecraft, Fabric, and mod versions compatible.
 - Maintain reproducible releases.
@@ -86,6 +86,13 @@ and boot-tested in isolation. Nightly server backups have
 passed an isolated restore test. Version 1.0.0, the
 existing baseline, is released with a Prism instance package.
 Migration audits come next, then the RPG expansion.
+
+## License
+
+This repository's own files (scripts, launcher helper, documentation and pack
+metadata) are under the [MIT License](LICENSE). Minecraft, the mods and other
+third-party software keep their own licenses; mods are downloaded from their
+original sources, not stored here.
 
 ## Project documentation
 

@@ -57,6 +57,21 @@ class PlanReleaseTest(unittest.TestCase):
         self.assertEqual([r["filename"] for r in plan["excluded"]], ["c.jar"])
         self.assertEqual(plan["runtime"], {"minecraft": "26.3", "fabric": "0.20.1"})
 
+    def test_client_resource_pack_excluded(self):
+        read, tree = pack({"mods/a.pw.toml": metadata("a.jar", project="A"),
+                           "resourcepacks/r.pw.toml": metadata("r.zip", "client", project="R")})
+        plan = staging.plan_release(read, tree)
+        self.assertEqual([r["filename"] for r in plan["server"]], ["a.jar"])
+        self.assertEqual([r["filename"] for r in plan["excluded"]], ["r.zip"])
+
+    def test_rejects_server_side_pack_and_other_directories(self):
+        read, tree = pack({"resourcepacks/r.pw.toml": metadata("r.zip", "both")})
+        with self.assertRaisesRegex(StagingError, "must be client-side"):
+            staging.plan_release(read, tree)
+        read, tree = pack({"config/x.pw.toml": metadata("x.jar")})
+        with self.assertRaisesRegex(StagingError, "only mods/, resourcepacks/"):
+            staging.plan_release(read, tree)
+
     def test_rejects_tampered_index(self):
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar")})
         files = {"pack.toml": read("pack.toml"), "index.toml": read("index.toml") + b"\n"}
