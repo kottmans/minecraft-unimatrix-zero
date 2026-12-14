@@ -2,7 +2,7 @@
 
 **Last documented:** 2026-12-14\
 **Scope:** Existing production Minecraft server, networking, modpack distribution, administration, troubleshooting and recovery.\
-**Status:** Production baseline operational when last tested; managed server deployment and formal release process still under development.
+**Status:** Production baseline operational when last tested and released as `v1.0.0`; the release procedure is in [RELEASE](RELEASE.md).
 
 > This document records the last known configuration, not a live inventory. Recheck actual settings before maintenance. Commands marked **Picard** run in the Unraid terminal; commands marked **Spock** run on the Fedora development machine. Minecraft commands are entered in the server console or authorized in-game chat as indicated. Examples are not instructions to change production immediately.
 
@@ -323,7 +323,7 @@ A private baseline snapshot preserved 54 server configuration files; the exact l
 - `main`: approved stable pack; publishes GitHub Pages on push. It is not itself a record that production was deployed.
 - `develop`: proposed changes and compatibility testing.
 - `test/packwiz-sync`: retained historical client synchronization test branch; do not merge its test history into production.
-- Formal `v1.0.0` tag/release: planned, not created at the last recorded checkpoint.
+- `v1.0.0`: annotated tag on `60ae15e` and GitHub release with the player package (2026-12-14). Release steps: [RELEASE](RELEASE.md).
 
 `pack.toml` defines pack identity, runtime versions and index hash; `index.toml` enumerates managed files; `mods/*.pw.toml` contains exact provider/download metadata and hashes. Git tracks metadata rather than redistributing third-party JARs. Use `packwiz refresh` after deliberate file changes, and review the manifest diffs. Preserve `.packwizignore` so operational docs, scripts and private material are not distributed as client pack content.
 
@@ -467,7 +467,7 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ## 9. Backups, deployment and disaster recovery
 
-**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Nightly backups run on Picard (section 9.2); one passed an isolated restore drill on 2026-12-14, and since that day their stop lets the server save. Off-host retention and a production deployment procedure have not been confirmed. Deployment and recovery steps below remain a proposed manual runbook until implemented and tested. Git is not a world backup.
+**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Nightly backups run on Picard (section 9.2); one passed an isolated restore drill on 2026-12-14, and since that day their stop lets the server save. There is no off-host retention (DEC-009). The deployment steps below have not yet been exercised with a content change; recovery steps beyond the restore drill remain untested. Git is not a world backup.
 
 ### 9.1 Before any production change
 
@@ -487,6 +487,8 @@ Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one con
 A backup is not proven until it restores. Compute the archive's SHA-256 on Picard, copy the archive to Spock with a `sha256sum`-format `ARCHIVE.sha256` beside it, and run the [restore drill](DEVELOPMENT.md#restore-drill), which boots it in isolation on production's image and compares its JARs with the release manifest.
 
 ### 9.3 Proposed release gate
+
+The release steps are in [RELEASE](RELEASE.md); these are the checks behind them.
 
 - Stage the exact release commit with `staging.py stage` (server-side JARs verified against pinned SHA-512, static dependency and side checks) and pass `boot-test` with the image digest intended for production. Before changing production, compare its JARs with the previous release manifest using `verify --listing`. Do not download over the live `mods/` directory.
 - Test a clean world and a separate copy of production; protect the live world during world-generation changes, mod removals and registry migrations.
@@ -511,7 +513,7 @@ The exact restore commands depend on actual backup layout, ownership and replace
 
 ### 9.5 Server artifact pins and rollback plan
 
-Proposed for T-009; not yet exercised on production.
+Not yet exercised on production: v1.0.0 needed no deployment, because production's live JARs already matched its manifest (2026-12-14).
 
 - **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1. Its 78 top-level JARs, restored from the 2026-12-14 nightly backup, match the `60ae15e` manifest.
 - **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
@@ -523,7 +525,7 @@ Proposed for T-009; not yet exercised on production.
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-At last check, HTTPS validation remained unresolved (section 4.4). Server artifact staging is available (section 9.3); controlled deployment, verified backup/restore and stable client cutover are still required before the formal baseline release. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
+At last check, HTTPS validation remained unresolved (section 4.4). Version 1.0.0 is released and stable clients follow the stable selector; the deployment procedure is first exercised by the next content release. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

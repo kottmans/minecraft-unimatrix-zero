@@ -83,9 +83,9 @@ The baseline server is operational at last verification.
 Client synchronization and the API-backed release selector
 are verified on Linux, and server releases can be staged
 and boot-tested in isolation. Nightly server backups have
-passed an isolated restore test. A production deployment
-procedure and stable client cutover remain before the first
-formal release and the RPG expansion.
+passed an isolated restore test. Version 1.0.0, the
+existing baseline, is released with a Prism instance package.
+Migration audits come next, then the RPG expansion.
 
 ## Project documentation
 

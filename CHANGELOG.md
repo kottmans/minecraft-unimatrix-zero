@@ -2,7 +2,7 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-14
 
 The existing server baseline, released as it runs. Release commit `60ae15e`.
 
@@ -17,6 +17,7 @@ The existing server baseline, released as it runs. Release commit `60ae15e`.
   each launch through the stable release selector
 
 ### Server
+- Production runs exactly this release's 78 server JARs (checked 2026-12-14)
 - Container image digest and Fabric launcher 1.1.2 pinned
 - Nightly backups verified by an isolated restore drill
 

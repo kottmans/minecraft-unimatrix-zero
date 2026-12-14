@@ -218,3 +218,52 @@ backup hold the previous template.
 Limits: the offline restart was tested in staging, not on production. Image
 updates are now deliberate: change the digest after a staging boot test.
 Independent review not required under the DEC-005 amendment.
+
+## T-009 — Release reproducible baseline
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: a versioned release of the existing baseline, a player installation
+package, and release and rollback procedures; no expansion mods. Procedure in
+[RELEASE](docs/RELEASE.md).
+
+Release: annotated tag `v1.0.0` on `60ae15e`, the commit the stable selector
+already served, and the GitHub release
+<https://github.com/kottmans/minecraft-unimatrix-zero/releases/tag/v1.0.0> with
+`unimatrix-zero-1.0.0-prism.zip` (SHA-256
+`d474ae0ed4d092c2875a8796a923cf9e84ccc963075b723e4214aa040788ea74`) and its
+checksum file. The public latest-release download served the same bytes. Managed
+files are identical in `c7a9c22`, `60ae15e` and `develop`, so neither the
+selector nor any client or server file changed.
+
+Server: no deployment was needed. Production's live `mods/` (`sha512sum` listing
+read on Picard by the maintainer) matched the `60ae15e` staging manifest: 78 of
+78 JARs, none missing or extra. Image digest and launcher pin are from T-014.
+
+Package: built by `scripts/client/package_instance.py` from `3f54c38`. It holds a
+Prism `instance.cfg` whose only override is the stable-selector pre-launch
+command, `mmc-pack.json` (Minecraft 26.3, Fabric Loader 0.20.1) copied from the
+tested instance, the Packwiz bootstrap v0.0.3 and installer v0.5.14 (MIT,
+identical to the copies in use, pinned by SHA-256, licenses in
+`THIRD-PARTY-NOTICES.txt`), and the release selector compiled with
+`javac --release 21`. Two working-tree builds and the build from the commit gave
+identical bytes. Unpacked into an empty directory, its pre-launch command
+selected `60ae15e` and installed 79 client JARs matching their SHA-512 pins,
+none missing or extra, in 7.7 seconds. The maintainer imported it into Prism,
+launched, joined and deleted the test instance. 8 offline tests pass.
+
+Client cutover: the stable Prism instance's pre-launch command was switched
+from the fixed `c7a9c22` Packwiz URL to the stable selector, with
+`release-selector.jar` added; its settings were backed up and only that line
+changed. It launched with its 79 JARs unchanged and joined through
+`mc.unimatrixzero.world`.
+
+Limits: Linux only; Windows and macOS untested. The LAN join was reported by the
+maintainer but is not in the stable instance's log. Prism's Java download was not
+exercised, since Spock already had Java 25. Release steps 5 and 6 (server
+deployment, selector move) were not exercised because v1.0.0 changed neither.
+The bootstrap installs the newest Packwiz installer release at each launch
+(v0.5.14, unchanged since 2024-04). Distant Horizons offers its own update to
+3.4.1 in game; players are told to decline it. The repository has no license
+file, so the release selector ships without one. Independent review not required
+under the DEC-005 amendment.
