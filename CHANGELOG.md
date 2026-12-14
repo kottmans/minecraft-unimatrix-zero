@@ -2,6 +2,38 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
+## [2.0.0] - 2026-12-14
+
+The RPG expansion, on a fresh world. The 1.0.0 world is retired and kept intact.
+
+### Added
+- Progression and combat: Pufferfish's Skills and Attributes, Default Skill
+  Trees, Skill Tree, Spell Engine, Spell Power, Wizards, Archers, Paladins &
+  Priests, Rogues & Warriors, Armory, Arsenal and Relics (RPG Series), Better
+  Combat, Combat Roll, DragonLoot, The Leveling, RpgDifficulty, Nameplate
+- Exploration: Terralith, Biomes O' Plenty, My Nether's Delight Refabricated,
+  Moog's Nether Structures, Go Fish Rehooked, Lootr, Sparkles resource pack
+- End: BetterEnd, Nullscape and Moog's End Structures
+- Villages: Village Quest and MCA Reborn
+- Building: Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings,
+  Doors and Trapdoors, Countered's Terrain Slabs
+- 19 supporting libraries, including TerraBlender
+
+### Removed
+- Create Fly and Enderscape
+
+### Updated
+- Distant Horizons 3.4.1, Iris 1.12.3, Sodium 0.9.3
+
+### Changed
+- The world is created with WorldWeaver's preset, so BetterEnd shapes the End
+- Everyone starts at the shared spawn (MCA's start-location choice is off)
+- First launch skips update prompts and the WorldWeaver welcome screen; Go Fish
+  telemetry is off on clients and the server
+
+### Not included
+- Chisels & Bits (no Minecraft 26.3 build)
+
 ## [1.0.0] - 2026-12-14
 
 The existing server baseline, released as it runs. Release commit `60ae15e`.
@@ -23,14 +55,6 @@ The existing server baseline, released as it runs. Release commit `60ae15e`.
 
 ## Planned
 
-- Character and profession progression
-- RPG combat and magic
-- Equipment leveling
-- Village quests and family mechanics
-- Terralith and Biomes O' Plenty compatibility testing
-- End overhaul: BetterEnd, Nullscape and Moog's End Structures replacing
-  Enderscape, after migration testing
-- Expanded farming, cooking, and fishing
-- Additional building and decoration content
+- Profession skill trees (mining, farming, cooking and more)
 - Alacrity resource pack integration
-- Removal of Create Fly following migration testing
+- Balance tuning from play-testing

@@ -8,7 +8,7 @@ multiplayer cooperation, and creative building.
 
 | Component | Version |
 |---|---|
-| Modpack | 1.0.0 |
+| Modpack | 2.0.0 |
 | Minecraft | 26.3 |
 | Fabric Loader | 0.20.1 |
 | Fabric API | 0.167.0+26.3 |
@@ -18,7 +18,7 @@ multiplayer cooperation, and creative building.
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your
    Microsoft account.
-2. Download `unimatrix-zero-1.0.0-prism.zip` from the
+2. Download `unimatrix-zero-2.0.0-prism.zip` from the
    [latest release](https://github.com/kottmans/minecraft-unimatrix-zero/releases/latest).
 3. In Prism, choose **Add Instance → Import** and select the zip.
 4. Launch the instance. Before each start it downloads and checks the approved
@@ -26,12 +26,15 @@ multiplayer cooperation, and creative building.
    download Java 25.
 5. Ask the server owner to add your Minecraft username to the whitelist, then
    connect to `mc.unimatrixzero.world`.
+6. On your first join, Minecraft Comes Alive asks who you are (name, gender
+   and look) for its villager relationships. Choose freely; everyone starts at
+   the same spawn.
 
 Your options, keybindings, resource packs, shaders and worlds stay yours; the
-pack does not replace them. If a mod such as Distant Horizons offers to update
-itself, choose **Don't show again**: the pack chooses mod versions to match the
-server, and a self-update leaves two copies that stop the game from starting. The package is tested on Linux; Windows and macOS
-are not yet tested.
+pack does not replace them. If a mod offers to update itself, choose **Don't
+show again**: the pack chooses mod versions to match the server, and a
+self-update leaves two copies that stop the game from starting. The package is
+tested on Linux; Windows and macOS are not yet tested.
 
 ## Project Goals
 
@@ -83,9 +86,10 @@ The baseline server is operational at last verification.
 Client synchronization and the API-backed release selector
 are verified on Linux, and server releases can be staged
 and boot-tested in isolation. Nightly server backups have
-passed an isolated restore test. Version 1.0.0, the
-existing baseline, is released with a Prism instance package.
-Migration audits come next, then the RPG expansion.
+passed an isolated restore test. Version 2.0.0 adds the RPG
+expansion (classes, spells, skill trees, new biomes, the End
+overhaul, villages and building blocks) on a fresh world.
+Profession skill trees and resource pack polish come next.
 
 ## License
 
