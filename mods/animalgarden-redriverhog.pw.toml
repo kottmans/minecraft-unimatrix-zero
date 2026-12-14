@@ -1,0 +1,12 @@
+name = "Animal Garden - redriverhog"
+filename = "animalgarden-redriverhog-1.0.0-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LnGMw7NO/versions/93XPrxAm/animalgarden-redriverhog-1.0.0-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "8b9a05e22153472ec70fb3e5c9c971932e2f1deea9fd961929f9dd23fdfce797606222969593c1ad26092faf9132a74a5c363dffa2750ab1035966d00783d6da"
+
+[update.modrinth]
+mod-id = "LnGMw7NO"
+version = "93XPrxAm"

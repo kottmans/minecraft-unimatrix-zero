@@ -1,0 +1,12 @@
+name = "Animal Garden - platypus"
+filename = "animalgarden-platypus-1.0.0-fabric-26.3-0.165.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7ZDSByou/versions/AQJ2GyaD/animalgarden-platypus-1.0.0-fabric-26.3-0.165.0.jar"
+hash-format = "sha512"
+hash = "2c7b8b228c3ea0faf92666df4d9e4a422b0ecb612a9137de6bc0d069cfcea6c9bc9eadc099d517836eeebca46376d3ef75e44ed72c3dcd378989f769e77609bd"
+
+[update.modrinth]
+mod-id = "7ZDSByou"
+version = "AQJ2GyaD"

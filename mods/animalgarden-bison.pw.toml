@@ -1,0 +1,12 @@
+name = "Animal Garden - bison"
+filename = "animalgarden-bison-1.0.0-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qDwwnqvr/versions/cUGZTolg/animalgarden-bison-1.0.0-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "1a3e95cd71d6d469e9d947734143371c9182bb882187600fcbbf388b67b439e74b2002d2ca6d9079f8c82779bf91a653a17f4ec8d81c35c8e26501abf78d329d"
+
+[update.modrinth]
+mod-id = "qDwwnqvr"
+version = "cUGZTolg"

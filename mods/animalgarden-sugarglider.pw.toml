@@ -1,0 +1,12 @@
+name = "Animal Garden - sugarglider"
+filename = "animalgarden-sugarglider-1.0.2-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WktWffF9/versions/JEUUdrHN/animalgarden-sugarglider-1.0.2-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "4f929042cc33c45d2d7419c49d70da036d2a0dd0ac5333bc6e24b4c20ca1cb6de451c823f77f3c517c1889eaa78de8c0051d79e8e0dc19bd5870478bfe4d2839"
+
+[update.modrinth]
+mod-id = "WktWffF9"
+version = "JEUUdrHN"

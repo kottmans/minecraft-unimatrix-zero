@@ -1,0 +1,10 @@
+/server/
+/scripts/
+/docs/
+/launcher/
+/custom/
+/.github/
+README.md
+CHANGELOG.md
+.gitignore
+.gitattributes

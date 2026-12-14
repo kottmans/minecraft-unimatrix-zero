@@ -1,0 +1,12 @@
+name = "Animal Garden - alligatorgar"
+filename = "animalgarden-alligatorgar-1.0.0-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bV68OKwf/versions/dWc6bHJV/animalgarden-alligatorgar-1.0.0-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "d590fde9a33c9f70cf3389d88beea37862a770d2eee7d5d38eb5b0274e69f40e91011ad7bbbd2c6e634011d450c7b1ea5dc14dfa3b05479c19e7103141d9eeb0"
+
+[update.modrinth]
+mod-id = "bV68OKwf"
+version = "dWc6bHJV"

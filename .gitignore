@@ -1,0 +1,42 @@
+
+# Private Distant Horizons server configuration
+/server/config/DistantHorizons.toml
+
+# Minecraft runtime files
+*.jar
+*.log
+*.log.gz
+/world/
+/world_nether/
+/world_the_end/
+/logs/
+/crash-reports/
+/saves/
+/screenshots/
+/backups/
+/cache/
+
+# Private server data
+server.properties
+ops.json
+whitelist.json
+usercache.json
+banned-players.json
+banned-ips.json
+luckperms/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.pem
+*.key
+
+# Development files
+__pycache__/
+.venv/
+.idea/
+.vscode/
+*.tmp
+*.zip
+*.mrpack

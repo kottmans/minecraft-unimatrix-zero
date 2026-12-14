@@ -1,0 +1,12 @@
+name = "Enchanting Infuser"
+filename = "enchantinginfuser-v26.3.1-mc26.3.x+fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ePv85y52/versions/ver4Ebe5/enchantinginfuser-v26.3.1-mc26.3.x%2Bfabric.jar"
+hash-format = "sha512"
+hash = "01a6b2c2b0141e39d48c12e655ddd689ce016d23f2d459b08d4138b8100e65ada8d6c0007542b99ddaa8873195cdef09117cb978c2ee4f6a7b108c18a41da33a"
+
+[update.modrinth]
+mod-id = "ePv85y52"
+version = "ver4Ebe5"

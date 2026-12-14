@@ -1,0 +1,13 @@
+name = "Unimatrix Zero"
+author = "kottmans"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "aff7147c7725a88fc5df87e33b268a34d0e288792690ba94a1a18d887c9371ba"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"

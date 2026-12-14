@@ -1,0 +1,12 @@
+name = "Biome Strongholds"
+filename = "biome-strongholds-1.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HEKh9dai/versions/XKRr7P4R/biome-strongholds-1.5.jar"
+hash-format = "sha512"
+hash = "68a1740ff07c984c1af1740bcbb76c7b6c0359556025db5d25a5fbed0693400ebe237cd877e4210a16b052e2d068cec13789f8ca3e20b206daf7d78c045153b7"
+
+[update.modrinth]
+mod-id = "HEKh9dai"
+version = "XKRr7P4R"

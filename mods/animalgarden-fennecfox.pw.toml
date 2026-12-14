@@ -1,0 +1,12 @@
+name = "Animal Garden - fennecfox"
+filename = "animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/BRO0Qo3Y/versions/iqy2nsHQ/animalgarden-fennecfox-1.0.2-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "49cad92946deb81337046478e7a55c30c96b78eb5f87179f87aef49718132cf129c3a703ff5a0d290a6f2ab97caad4a0bf288e1eb88e8610ee91b888811cb252"
+
+[update.modrinth]
+mod-id = "BRO0Qo3Y"
+version = "iqy2nsHQ"

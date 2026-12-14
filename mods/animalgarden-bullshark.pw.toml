@@ -1,0 +1,12 @@
+name = "Animal Garden - bullshark"
+filename = "animalgarden-bullshark-1.1.1-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/d83mmflQ/versions/JTMAYYXX/animalgarden-bullshark-1.1.1-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "355b04b4c08af0bf34eb74b69d72dae8464d105ee1bd5f2668bf846c9ac5a9bd4a650056355efac87f659bb8cce00222e887a7208fdea22740371a4c3f1b0d06"
+
+[update.modrinth]
+mod-id = "d83mmflQ"
+version = "JTMAYYXX"

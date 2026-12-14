@@ -1,0 +1,12 @@
+name = "Animal Garden - olivebaboon"
+filename = "animalgarden-olivebaboon-1.0.0-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MP3x3vuY/versions/h6zKBJSa/animalgarden-olivebaboon-1.0.0-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "7bae76b2a96bfd23c3a584ea212b832b18bf00cc8e78fc6eeb86ea1bfc36b1c112e3dc31ae5756fe42084e772e5bdbc8d1d16062b2eb16deb8adff4d99ef1b0f"
+
+[update.modrinth]
+mod-id = "MP3x3vuY"
+version = "h6zKBJSa"

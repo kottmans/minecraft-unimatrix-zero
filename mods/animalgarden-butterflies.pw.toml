@@ -1,0 +1,12 @@
+name = "Animal Garden - butterflies"
+filename = "animalgarden-butterflies-1.0.0-fabric-26.3-0.165.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/S12m8Wjc/versions/PkivzuAl/animalgarden-butterflies-1.0.0-fabric-26.3-0.165.2.jar"
+hash-format = "sha512"
+hash = "da8906120469c66f6fe57b16c100112365dc2d6f5c31fd405c3bff44053363eb1f9b497191b328e4d3aa9408d2cb26abce071547602b960fa3011cb76470c2d1"
+
+[update.modrinth]
+mod-id = "S12m8Wjc"
+version = "PkivzuAl"

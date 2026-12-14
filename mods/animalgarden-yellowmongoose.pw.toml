@@ -1,0 +1,12 @@
+name = "Animal Garden - yellowmongoose"
+filename = "animalgarden-yellowmongoose-1.0.0-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iIoMOJHK/versions/oOFb9f19/animalgarden-yellowmongoose-1.0.0-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "7cb878f7c16b8c5beb6b50d7e81b493ddb2e52a60ae282328ff95e9420236b3ca5ab058141eb49c0886961734af3eb96d13b7ac9b602dcc362db9f5d4a002142"
+
+[update.modrinth]
+mod-id = "iIoMOJHK"
+version = "oOFb9f19"

@@ -1,0 +1,12 @@
+name = "Aquarius Libs"
+filename = "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar"
+hash-format = "sha512"
+hash = "476b7f3903eb36398193ce2060e7d2c62cf3c3b80698c359718fad537c6618fc329dbf449ed1cb377bc1545ebbfa23107b260975fb40905748091d46c2a19e8d"
+
+[update.modrinth]
+mod-id = "KkHnyaL6"
+version = "ATIOZEGZ"

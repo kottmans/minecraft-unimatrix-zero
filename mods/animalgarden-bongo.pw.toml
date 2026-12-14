@@ -1,0 +1,12 @@
+name = "Animal Garden - bongo"
+filename = "animalgarden-bongo-1.0.1-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jLcflzN8/versions/F0rMIiDx/animalgarden-bongo-1.0.1-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "f6126acdcd6388d37416400dc2566ec52b9a0588576c577bcd6d10816d70356c57ee559bc510f21eaf9131bc9e243b47c6e8fe22c1768726056d842c462dae7c"
+
+[update.modrinth]
+mod-id = "jLcflzN8"
+version = "F0rMIiDx"

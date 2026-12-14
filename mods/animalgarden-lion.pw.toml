@@ -1,0 +1,12 @@
+name = "Animal Garden - lion"
+filename = "animalgarden-lion-1.0.3-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dA4X7lKe/versions/vyzcuOqz/animalgarden-lion-1.0.3-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "cddffcc72d99ea9e77b913212fea651cfdd68306b8b99fb5e4ab789d803bc811a02403bb445286f67239b1de024bf95e461d62a6a325aa479bb4175ac599a004"
+
+[update.modrinth]
+mod-id = "dA4X7lKe"
+version = "vyzcuOqz"

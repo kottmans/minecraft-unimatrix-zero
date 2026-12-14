@@ -1,0 +1,12 @@
+name = "Animal Garden - snowleopard"
+filename = "animalgarden-snowleopard-1.0.1-fabric-26.3-0.161.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dC08F5P8/versions/lZjdLL5m/animalgarden-snowleopard-1.0.1-fabric-26.3-0.161.0.jar"
+hash-format = "sha512"
+hash = "00b54bd6dfba9952b55aaf7c5e0fe0dc2bda4ab6dc27071bbe2cf82ae4ced93d69538906cf491a90d9fb4bf926bd1479eb1dc49fa516624e6ff5b0d7806f16ba"
+
+[update.modrinth]
+mod-id = "dC08F5P8"
+version = "lZjdLL5m"
