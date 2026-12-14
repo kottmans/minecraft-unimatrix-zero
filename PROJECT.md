@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: server staging and recovery. Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production has not been compared with them. Next: [T-008](TASKS.md#t-008--verify-backup-and-restore), pending approval. Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Production deployment, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: server staging and recovery. Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production has not been compared with them. Next: [T-008](TASKS.md#t-008--verify-backup-and-restore) backup and restore (approved), then [T-014](TASKS.md#t-014--pin-the-fabric-launcher-in-production). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation, which no longer gates release ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). Production deployment, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -104,6 +104,22 @@ read-only through a `sha512sum` listing. Deployment execution belongs to T-009;
 no tool or CI job writes to production. See
 [server staging](docs/DEVELOPMENT.md#server-staging).
 
+### DEC-008 — Release gating and Fabric launcher pin
+
+Accepted, 2026-12-14.
+
+- Custom-domain HTTPS (T-006) no longer gates the baseline release (T-009) or
+  stable client cutover. Clients use the API selector and immutable commit URLs
+  (DEC-006); GitHub Pages and `pack.unimatrixzero.world` are a legacy surface.
+  T-006 stays open to fix or retire that hostname, with no insecure bypass. This
+  supersedes HTTPS as a release gate in DEC-003 and the earlier T-006 scope.
+- Pin `FABRIC_LAUNCHER_VERSION=1.1.2` in the production container template so
+  restarts do not depend on `meta.fabricmc.net` (T-007 finding). Production
+  resolves `LATEST` to 1.1.2 today. Staging passed with the pin on production's
+  image digest, including a restart without network. Apply it in an announced
+  maintenance window after a verified backup (T-014). Change the pin only
+  deliberately, after a staging test.
+
 ## Expansion scope
 
 Approved for investigation and compatibility testing, not an installation mandate. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
@@ -122,7 +138,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 
 1. Baseline capture, Git, hosting and client sync — implementation-verified.
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
-3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 complete; T-008 and T-009 remain.
+3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 complete; T-008, T-014 and T-009 remain.
 4. Safe Create Fly audit/removal and incremental expansion — T-010/T-011. Each batch must satisfy relevant compatibility gates.
 5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
 

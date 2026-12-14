@@ -33,10 +33,9 @@ flowchart LR
     L[Local Minecraft players] --> S
     S --> W[Persistent /data and world]
     R[GitHub repository] --> A[GitHub Actions]
-    A --> H[GitHub Pages pack distribution]
-    H -. approved HTTPS endpoint planned .-> C[Prism + Packwiz clients]
-    R --> B[Pinned baseline / development pack]
-    B --> C
+    A --> H[GitHub Pages: legacy pack surface]
+    R --> B[Release selectors and immutable pack commits]
+    B --> C[Prism + release selector + Packwiz clients]
     B --> G[Spock: staged server artifact and isolated boot test]
     G -. controlled deployment planned .-> S
 ```
@@ -52,7 +51,7 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Squarespace Domains | Domain registrar |
 | Cloudflare | Authoritative DNS for the parent domain |
 | GitHub | Version control and modpack metadata |
-| GitHub Actions / Pages | Publication of stable pack files |
+| GitHub Actions / Pages | Legacy publication of stable pack files; not used by the release selector |
 | Prism Launcher / Packwiz | Client installation and synchronization |
 
 ## 2. Production server configuration
@@ -109,7 +108,7 @@ Recorded Extra Parameters:
 
 **Important startup decision:** `MODS_FILE` was removed because provider HTTP 500 errors caused startup failures even when all necessary mods were already on disk. `REMOVE_OLD_MODS` was not configured. A leftover `mods.txt` is not the live source of truth. Resolve and download updates separately; do not restore automatic boot-time mod downloads as a troubleshooting shortcut.
 
-**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). Pinning it is a template change for T-009 that needs maintainer approval. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
+**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). The pin `FABRIC_LAUNCHER_VERSION=1.1.2` is approved (DEC-008 in PROJECT.md) and pending application in T-014; add it to the recorded pins above once applied and verified. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
 
 ### 2.3 Read-only inventory (Picard)
 
@@ -179,7 +178,7 @@ The public Git repository contains pack metadata and deliberately selected confi
 | Public Minecraft | `mc.unimatrixzero.world` | Joined successfully without an explicit port |
 | Local Minecraft | `<PICARD_LAN_IP>:25565` | Previously joined successfully; actual IP kept in private notes |
 | Apex Minecraft alias | `unimatrixzero.world` | Previously worked; not retested after DNS migration |
-| Pack distribution | `https://pack.unimatrixzero.world/pack.toml` | Intended endpoint; TLS not yet valid at last check |
+| Pack distribution | `https://pack.unimatrixzero.world/pack.toml` | Legacy Pages hostname; TLS not yet valid at last check; not used by the release selector |
 | GitHub Pages default URL | `https://kottmans.github.io/minecraft-unimatrix-zero/pack.toml` | Initially verified; may redirect to custom domain now |
 
 Use the verified public Minecraft subdomain, not the pack distribution hostname, in the multiplayer server list. LAN clients can bypass Playit by using the reserved LAN address of Picard. Keep the exact LAN IP and router reservation details privately; verify them through Unraid/router administration.
@@ -411,8 +410,8 @@ In **Edit → Settings → Custom Commands**, enable the per-instance override a
 Development uses the permanent Java release selector. See
 [release selector instructions](DEVELOPMENT.md#release-selector) for the
 verified hook. Keep the stable baseline command above until
-approved cutover. Do not switch the stable profile to the custom distribution
-URL until HTTPS and release consistency are validated.
+approved cutover, which uses the stable API selector (DEC-008 in PROJECT.md). Do
+not point any profile at the custom distribution URL while its HTTPS is invalid.
 
 ### 7.2 Version changes and personal files
 
