@@ -101,10 +101,21 @@ class PlanReleaseTest(unittest.TestCase):
         with self.assertRaisesRegex(StagingError, "missing from the index"):
             staging.plan_release(read, tree)
 
-    def test_rejects_non_metadata_entries(self):
-        extra = '[[files]]\nfile = "config/x.json"\nhash = "' + "0" * 64 + '"\n'
+    def test_client_config_files_checked_and_excluded(self):
+        config = b'{"enable_telemetry": false}\n'
+        extra = ('[[files]]\nfile = "config/x.json"\nhash = "' + hashlib.sha256(config).hexdigest()
+                 + '"\npreserve = true\n')
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar")}, extra_index=extra)
-        with self.assertRaisesRegex(StagingError, "non-metadata"):
+        files = {"config/x.json": config}
+        plan = staging.plan_release(lambda p: files.get(p) or read(p), tree)
+        self.assertEqual([r["filename"] for r in plan["server"]], ["a.jar"])
+        with self.assertRaisesRegex(StagingError, "does not match index.toml"):
+            staging.plan_release(lambda p: b"tampered" if p == "config/x.json" else read(p), tree)
+
+    def test_rejects_non_metadata_entries_outside_config(self):
+        extra = '[[files]]\nfile = "options.txt"\nhash = "' + "0" * 64 + '"\n'
+        read, tree = pack({"mods/a.pw.toml": metadata("a.jar")}, extra_index=extra)
+        with self.assertRaisesRegex(StagingError, "only config/ files"):
             staging.plan_release(read, tree)
 
     def test_rejects_duplicate_projects(self):

@@ -1,6 +1,21 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/DistantHorizons.toml"
+hash = "4f2ac9e35e87a22c8b7efae979a45c89367a874711713bf6fad9bd4c4a5c1cd5"
+preserve = true
+
+[[files]]
+file = "config/gofish/telemetry-config.json"
+hash = "154d144485424366f765f7f33edf632b42b64eae3cc5a83bcffd794d7c03f4ea"
+preserve = true
+
+[[files]]
+file = "config/wover/client.json"
+hash = "a26bee438ccd42a4605b22a0ac03680e042cfd1b7ab87f60938d10d27314a2ca"
+preserve = true
+
+[[files]]
 file = "mods/animalgarden-alligatorgar.pw.toml"
 hash = "f2d6c7f564690db39c00d150ca261c8878962cdc17075afabddfa2ef8c78508e"
 metafile = true

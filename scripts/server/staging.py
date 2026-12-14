@@ -167,7 +167,13 @@ def plan_release(read, tree_paths: list[str]) -> dict:
             raise StagingError(f"{path} is indexed twice")
         indexed.add(str(path))
         if not entry.get("metafile"):
-            raise StagingError(f"{path}: indexed non-metadata files are not supported yet")
+            # Client defaults such as config/*.json: checked, never part of the server artifact.
+            if path.parts[0] != "config" or path.name.endswith(".pw.toml"):
+                raise StagingError(f"{path}: only config/ files may be indexed without metadata")
+            fmt = entry.get("hash-format", default_fmt)
+            if digest(fmt, read(str(path))) != expect_hash(entry.get("hash"), fmt, str(path)):
+                raise StagingError(f"{path} does not match {index_path}")
+            continue
         is_mod = path.parent == PurePosixPath("mods")
         if not path.name.endswith(".pw.toml") or not (is_mod or str(path.parent) in CLIENT_PACK_DIRS):
             raise StagingError(f"{path}: only mods/, resourcepacks/ and shaderpacks/ metadata is supported")

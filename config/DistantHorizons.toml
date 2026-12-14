@@ -1,0 +1,5 @@
+_version = 6
+
+[client.advanced.autoUpdater]
+	# Unimatrix Zero: the pack chooses mod versions to match the server.
+	enableAutoUpdater = false
