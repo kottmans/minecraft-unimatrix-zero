@@ -10,9 +10,11 @@ Scope: [OPERATIONS](docs/OPERATIONS.md#44-pack-https-troubleshooting). Retest Gi
 
 ## T-009 — Release reproducible baseline
 
-Status: Proposed | Priority: High | Risk: High | Depends on: T-005, T-007, T-008, T-014
+Status: In progress (approved 2026-12-14) | Priority: High | Risk: High | Depends on: T-005, T-007, T-008, T-014
 
 Scope: versioned release, player installation package, deployment and rollback procedures. Deploy from a T-007 staging artifact following the [rollback plan](docs/OPERATIONS.md#95-server-artifact-pins-and-rollback-plan); record the deployed image digest and keep the DEC-008 launcher pin. Verify server and client exact baseline, publish only with maintainer approval; coordinate stable selector and server readiness, smoke test LAN/public join, document actual procedure in docs/RELEASE.md and changelog. No expansion mods.
+
+Approach (approved 2026-12-14): tag `v1.0.0` on `60ae15e`, the commit the stable selector already serves and production runs, with no selector change; a Prism instance package for players; switch the stable instance to the stable selector; LAN and public join tests.
 
 ## T-010 — Audit Create Fly removal
 

@@ -88,7 +88,9 @@ jar --create --file "$BUILD/release-selector.jar" \
 Copy the built JAR to the intended instance's Minecraft directory alongside
 `packwiz-installer-bootstrap.jar`. The source is tracked; compiled JARs are not
 Packwiz payloads. The prototype was built with Java 21 and tested on Linux with
-Prism Java 25. Windows and reproducible installation packaging remain unverified.
+Prism Java 25. Players receive it in the Prism instance package built by
+`scripts/client/package_instance.py` ([RELEASE](RELEASE.md#player-package)).
+Windows and macOS remain unverified.
 
 Permanent selector URLs (published and verified):
 
@@ -101,7 +103,7 @@ Permanent development pre-launch command:
 "$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/development-commit.txt?ref=develop"
 ```
 
-Use the stable URL only when the maintainer authorizes client cutover. The helper
+The stable instance switched to the stable URL on 2026-12-14 (T-009). The helper
 makes an unauthenticated HTTPS request with `Accept: application/vnd.github.raw+json`
 and validates a 40-character lowercase commit SHA. It delegates to Packwiz at
 `https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/<sha>/pack.toml`

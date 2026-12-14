@@ -1,0 +1,83 @@
+# Unimatrix Zero — Release Procedure
+
+How an approved change becomes a release that the server runs and players
+receive. The maintainer approves each publishing and production step. Server
+details are in [OPERATIONS](OPERATIONS.md); tooling in [DEVELOPMENT](DEVELOPMENT.md).
+
+## Versions
+
+A release is one commit whose managed files (`pack.toml`, `index.toml`,
+`mods/`) production runs and the stable selector serves. Its `pack.toml`
+`version` and the Git tag `vX.Y.Z` on that commit name it.
+
+- **Major:** Minecraft, Fabric Loader or Java changes, or a change that resets or
+  regenerates world data.
+- **Minor:** mods added or removed.
+- **Patch:** mod updates and configuration fixes without new content.
+
+Never move or delete a published tag; release again instead.
+
+## Steps
+
+1. **Prepare on `develop`.** Make the approved change, run `packwiz refresh`,
+   review `git diff -- pack.toml index.toml mods/`, set the new `version` in
+   `pack.toml` and add a [CHANGELOG](../CHANGELOG.md) entry.
+2. **Stage and test** on Spock: `staging.py stage` and `boot-test` with
+   production's image digest. For changes that touch the world, also boot a copy
+   of production with `--restore-archive` and check it in game.
+3. **Play-test** with the development instance: point
+   `launcher/development-commit.txt` on `develop` at the candidate commit, in its
+   own commit.
+4. **Publish to `main`.** Merge `develop` into `main` so the candidate commit is
+   on `main`; it is the release commit.
+5. **Deploy the server** in an announced maintenance window, after a verified
+   backup: stop gracefully, replace top-level JARs from the staging artifact and
+   check them with `verify --listing`, apply recorded configuration changes,
+   start, and check health, LuckPerms and a join
+   ([OPERATIONS §9.5](OPERATIONS.md#95-server-artifact-pins-and-rollback-plan)).
+6. **Move players.** Once the server is ready, set `launcher/stable-commit.txt`
+   on `main` to the release commit, in its own commit, and merge `main` back into
+   `develop`. Clients pick it up at their next launch; the GitHub API may serve
+   the old value for about a minute.
+7. **Tag and announce.** Create the annotated tag `vX.Y.Z` on the release commit
+   and a GitHub release with the changelog entry, attaching the player package
+   when it was rebuilt.
+8. **Record** the deployment in [COMPLETED_TASKS](../COMPLETED_TASKS.md) and the
+   production pins in OPERATIONS.
+
+**Rollback.** If players have not moved yet, restore the server's previous JARs
+(OPERATIONS §9.5). If they have, point the stable selector back at the previous
+release commit and restore the server's JARs, configuration and pre-deployment
+world backup together (OPERATIONS §9.4).
+
+## Player package
+
+Players import a Prism Launcher instance from the GitHub release. Its
+pre-launch command runs the release selector against the stable channel, which
+installs the approved mods with Packwiz before every launch, so one package
+serves every release. Rebuild it only when Minecraft, Fabric Loader, the release
+selector or the Packwiz pins change.
+
+The zip holds `instance.cfg` (Prism defaults except the pre-launch command),
+`mmc-pack.json` from `launcher/prism/`, the Packwiz bootstrap v0.0.3 and
+installer v0.5.14 (MIT, pinned by SHA-256, with their licenses in
+`THIRD-PARTY-NOTICES.txt`) and the release selector compiled from
+`launcher/release-selector/`. It holds no mods, options, accounts or server list.
+
+```bash
+python3 scripts/client/package_instance.py --commit "$COMMIT" \
+    --output /tmp/uz-package --cache /tmp/uz-package-cache
+```
+
+The build reads its inputs from that commit, needs a JDK 21 or newer, and is
+deterministic: the same commit gives the same bytes. It writes the zip, its
+`.sha256` and `package-manifest.json`. Before publishing:
+
+- **Headless check:** unpack the zip into an empty directory and run its
+  pre-launch command there with `JAVA_TOOL_OPTIONS=-Djava.awt.headless=true`.
+  It must select the stable commit and install exactly that commit's client
+  JARs.
+- **Prism check:** import the zip into Prism, launch, join the server, then
+  delete the test instance.
+
+Offline tests: `cd scripts/client && python3 -m unittest test_package_instance`.

@@ -392,29 +392,18 @@ Other installations and platforms have different paths. Use **Folder** / Minecra
 
 | Instance | Channel |
 | --- | --- |
-| Unimatrix Zero | Stable, pinned baseline; connects to production |
+| Unimatrix Zero | Stable channel through the stable selector; connects to production |
 | Unimatrix Zero - Development | Experimental copy; permanent development API selector verified |
 
-In a new instance's Minecraft directory, download the bootstrap (Spock; verify the destination first):
+Players import the Prism instance package from the GitHub release, which sets up everything below ([player package](RELEASE.md#player-package)). It pins the Packwiz bootstrap v0.0.3 and installer v0.5.14 by SHA-256.
+
+To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `release-selector.jar` in its Minecraft directory, then in **Edit → Settings → Custom Commands** enable the per-instance override and set the pre-launch command. Stable channel (the stable instance switched to it on 2026-12-14, T-009):
 
 ```bash
-curl -fL https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar \
-  -o packwiz-installer-bootstrap.jar
+"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-commit.txt?ref=main"
 ```
 
-The `latest` bootstrap URL is mutable; archive the exact tested bootstrap and checksum for fully reproducible future installations. The tested installer version was `0.5.14`.
-
-In **Edit → Settings → Custom Commands**, enable the per-instance override and configure the pre-launch command. Stable baseline command:
-
-```bash
-"$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/c7a9c22324318252cf6e30952e9579c71b126b8a/pack.toml
-```
-
-Development uses the permanent Java release selector. See
-[release selector instructions](DEVELOPMENT.md#release-selector) for the
-verified hook. Keep the stable baseline command above until
-approved cutover, which uses the stable API selector (DEC-008 in PROJECT.md). Do
-not point any profile at the custom distribution URL while its HTTPS is invalid.
+The development instance uses the development selector ([release selector instructions](DEVELOPMENT.md#release-selector)). Do not point any profile at the custom distribution URL while its HTTPS is invalid.
 
 ### 7.2 Version changes and personal files
 

@@ -14,6 +14,25 @@ multiplayer cooperation, and creative building.
 | Fabric API | 0.167.0+26.3 |
 | Java | 25 |
 
+## Joining the Server
+
+1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your
+   Microsoft account.
+2. Download `unimatrix-zero-1.0.0-prism.zip` from the
+   [latest release](https://github.com/kottmans/minecraft-unimatrix-zero/releases/latest).
+3. In Prism, choose **Add Instance → Import** and select the zip.
+4. Launch the instance. Before each start it downloads and checks the approved
+   mods, so it needs an internet connection. If Prism asks for Java, let it
+   download Java 25.
+5. Ask the server owner to add your Minecraft username to the whitelist, then
+   connect to `mc.unimatrixzero.world`.
+
+Your options, keybindings, resource packs, shaders and worlds stay yours; the
+pack does not replace them. If a mod such as Distant Horizons offers to update
+itself, choose **Don't show again**: the pack chooses mod versions to match the
+server, and a self-update leaves two copies that stop the game from starting. The package is tested on Linux; Windows and macOS
+are not yet tested.
+
 ## Project Goals
 
 - Meaningful character and equipment progression
@@ -32,8 +51,9 @@ multiplayer cooperation, and creative building.
 | mods/ | Versioned Packwiz mod metadata |
 | pack.toml | Modpack definition |
 | index.toml | Packwiz file index |
-| launcher/ | Release channel selectors and launcher helper |
+| launcher/ | Release channel selectors, launcher helper and Prism instance template |
 | scripts/server/ | Server artifact staging and verification tooling |
+| scripts/client/ | Player instance package builder |
 | server/config/ | Captured server configuration snapshot (reference, not deployed automatically) |
 | server/templates/ | Sanitized server configuration templates |
 | docs/ | Operations runbook and development guide |
@@ -76,5 +96,6 @@ formal release and the RPG expansion.
 | [Completed tasks](COMPLETED_TASKS.md) | Historical implementation evidence |
 | [Operations](docs/OPERATIONS.md) | Server setup, networking, administration and recovery |
 | [Development](docs/DEVELOPMENT.md) | Exact mod updates, client synchronization and server staging |
+| [Release](docs/RELEASE.md) | Versions, release steps, rollback and the player package |
 | [Security](SECURITY.md) | Access, secrets and vulnerability reporting |
 | [Repository instructions](AGENTS.md) | Contributor scope and verification rules |
