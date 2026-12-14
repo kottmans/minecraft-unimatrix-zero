@@ -402,7 +402,7 @@ metafile = true
 
 [[files]]
 file = "mods/iris.pw.toml"
-hash = "f623dbf5d3db5698c066826d102925f4117ee719d09d43cfb353e371fe64cdd4"
+hash = "6577d3d37ef8fe58587cb9e79216e2c2b6ffb0b8d78e09ee36d1271e7c97984c"
 metafile = true
 
 [[files]]
@@ -587,7 +587,7 @@ metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
-hash = "d00b3a8ffc0f190fe7660fc2b0454ef310b1d776e5a9d130814f663476f0fe30"
+hash = "4efa5c428c12487bd6da07d525fb19af4f33ea3adf9bec94a0dedc8f77a08550"
 metafile = true
 
 [[files]]
@@ -602,7 +602,7 @@ metafile = true
 
 [[files]]
 file = "mods/structure-pool-api.pw.toml"
-hash = "f9490dcb132da23ac054c10daa8f644153075511890485c7d34e3945f4012ea2"
+hash = "7323d30598747e1fc777ef7749942453924b1a20f7d83f8a1cfb920194c6b15d"
 metafile = true
 
 [[files]]

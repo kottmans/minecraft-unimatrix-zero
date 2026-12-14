@@ -31,8 +31,9 @@ Never move or delete a published tag; release again instead.
 4. **Publish to `main`.** Merge `develop` into `main` so the candidate commit is
    on `main`; it is the release commit.
 5. **Deploy the server** in an announced maintenance window, after a verified
-   backup: stop gracefully, replace top-level JARs from the staging artifact and
-   check them with `verify --listing`, apply recorded configuration changes,
+   backup: stop gracefully, replace top-level JARs from the staging artifact
+   (owned by the server user, not root) and check them with `verify --listing`,
+   apply recorded configuration changes,
    start, and check health, LuckPerms and a join
    ([OPERATIONS §9.5](OPERATIONS.md#95-server-artifact-pins-and-rollback-plan)).
 6. **Move players.** Once the server is ready, set `launcher/stable-commit.txt`

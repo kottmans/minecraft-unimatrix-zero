@@ -93,6 +93,7 @@ TYPE=FABRIC
 VERSION=26.3
 FABRIC_LOADER_VERSION=0.20.1
 FABRIC_LAUNCHER_VERSION=1.1.2
+LEVEL_TYPE=wover:normal
 MEMORY=8G
 TZ=America/Chicago
 ```
@@ -156,7 +157,8 @@ Container replacement should leave the host bind mount intact. Removing the bind
 
 ```text
 /mnt/user/appdata/minecraft/       # host; mapped to /data
-├── world/                       # existing world, dimensions, player data
+├── world/                       # current world (v2, created 2026-12-14), dimensions, player data
+├── world-v1.0.0/                # retired v1.0.0 world, kept intact (DEC-010)
 │   └── datapacks/               # world-specific datapacks
 ├── mods/                        # actual production mod JARs
 │   └── luckperms/               # LuckPerms H2 permission database and libraries (confirmed 2026-12-14)
@@ -517,7 +519,7 @@ Not yet exercised on production: v1.0.0 needed no deployment, because production
 
 - **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1. Its 78 top-level JARs, restored from the 2026-12-14 nightly backup, match the `60ae15e` manifest.
 - **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
-- **Apply** (after a verified backup and graceful stop): move the current top-level JARs to a dated directory outside `mods/`, copy in the artifact's JARs, then check the result against the manifest with `verify --listing` before starting.
+- **Apply** (after a verified backup and graceful stop): move the current top-level JARs to a dated directory outside `mods/`, copy in the artifact's JARs, then check the result against the manifest with `verify --listing` before starting. Files copied as root on Picard are unreadable to the server, which then fails with `Mod discovery failed` (seen 2026-12-14); fix with `chown --reference=mods/luckperms mods/*.jar` and `chmod 644 mods/*.jar`.
 - **Roll back** a release that failed before the world ran on it: stop, restore the retained JARs (or re-stage the previous commit), verify them against the previous manifest and start. Keep or revert the stable selector so clients match the server. Once the new release has run against the world, restore JARs, configuration and the pre-deployment world backup together (section 9.4); JARs alone may not reverse registry or world-format changes.
 - **Configuration** changes are separate, recorded migrations. Artifacts never carry production configuration.
 

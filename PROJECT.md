@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: the expansion on a fresh world ([T-011](TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world)). Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production's JARs, restored from a nightly backup, match them. Nightly production backups are verified by an isolated restore drill and now stop the server cleanly ([T-008](COMPLETED_TASKS.md#t-008--verify-backup-and-restore)); production pins its image digest and Fabric launcher ([T-014](COMPLETED_TASKS.md#t-014--pin-the-fabric-launcher-in-production)). Version 1.0.0 is released: tag `v1.0.0` on `60ae15e`, with a Prism instance package for players, and the stable client follows the stable selector ([T-009](COMPLETED_TASKS.md#t-009--release-reproducible-baseline)). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The custom distribution hostname has unresolved GitHub DNS/HTTPS validation, which no longer gates release ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: the expansion is deployed on a fresh production world for play-testing ([T-011](TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world)); v2.0.0 is not yet tagged and stable clients stay on v1.0.0. Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production's JARs, restored from a nightly backup, match them. Nightly production backups are verified by an isolated restore drill and now stop the server cleanly ([T-008](COMPLETED_TASKS.md#t-008--verify-backup-and-restore)); production pins its image digest and Fabric launcher ([T-014](COMPLETED_TASKS.md#t-014--pin-the-fabric-launcher-in-production)). Version 1.0.0 is released: tag `v1.0.0` on `60ae15e`, with a Prism instance package for players, and the stable client follows the stable selector ([T-009](COMPLETED_TASKS.md#t-009--release-reproducible-baseline)). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The custom distribution hostname has unresolved GitHub DNS/HTTPS validation, which no longer gates release ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -143,9 +143,9 @@ Accepted, 2026-12-14.
 Accepted, 2026-12-14.
 
 - The expanded pack (T-011) starts a new production world. The current world is
-  retired, not deleted: production switches `level-name` to a new folder, the old
-  `world` folder stays in the data directory and in backups, and it can be
-  restored or exported later. Player data is per world, so builds and
+  retired, not deleted: its folder is renamed (`world-v1.0.0`) so the server
+  generates a new `world`; the old folder stays in the data directory and in
+  backups, and can be restored or exported later. Player data is per world, so builds and
   inventories do not carry over; whitelist, ops and LuckPerms permissions do.
 - Create Fly and Enderscape are removed, and BetterEnd (with BCLib), Nullscape
   and Moog's End Structures added, in the same release. With no world to
@@ -154,6 +154,9 @@ Accepted, 2026-12-14.
 - All approved candidates with 26.3 Fabric builds are added together rather than
   in batches, then staged and play-tested on Spock before production. The
   release is v2.0.0, since it changes the world (RELEASE.md).
+- New worlds are created with `level-type=wover:normal` (template variable
+  `LEVEL_TYPE`), WorldWeaver's preset, so BetterEnd's End and its Nether and End
+  biome layout apply; a world keeps the preset it was created with.
 
 ## Expansion scope
 
