@@ -356,3 +356,12 @@ untested. Windows and macOS clients are untested. The new mods' server
 configuration is not yet captured in `server/config/`. The client check is a
 scratch script, not part of the staging tool. Independent review not required
 under the DEC-005 amendment.
+
+## T-012 — Design profession skill trees
+
+Status: Not pursued | Closed: 2026-12-14 | Owner: Maintainer
+
+Scope was custom peaceful profession progression with Pufferfish's Skills,
+including XP triggers, caps, balance and multiplayer tests. The maintainer chose
+to use the skill trees shipped with v2.0.0 (Default Skill Trees and Skill Tree
+(RPG Series)) instead. No design work was done; the task can be reopened.

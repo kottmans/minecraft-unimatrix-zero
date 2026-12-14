@@ -45,7 +45,7 @@ Accepted, 2026-12-14. Keep Squarespace registration and Cloudflare DNS; delegate
 
 ### DEC-004 — Gameplay boundaries
 
-Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below. Amended 2026-12-14: BetterEnd with Nullscape and Moog's End Structures is to replace Enderscape as the End overhaul, only after a content audit and copied-world test (T-015). Superseded in part by DEC-010: on a fresh world, Create Fly and Enderscape are removed without audits.
+Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below. Amended 2026-12-14: BetterEnd with Nullscape and Moog's End Structures is to replace Enderscape as the End overhaul, only after a content audit and copied-world test (T-015). Superseded in part by DEC-010: on a fresh world, Create Fly and Enderscape are removed without audits. Amended 2026-12-14: custom profession skill trees are not pursued for now; the shipped Default Skill Trees and Skill Tree (RPG Series) are used, and how far they reward peaceful professions (REQ-004) has not been assessed.
 
 ### DEC-005 — Documentation convention adoption
 
@@ -171,7 +171,7 @@ Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); e
 | Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs |
 | Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly is removed with the fresh world (DEC-010); Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Other previously discussed optional candidates are not approved by default. |
 
-Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. Profession trees may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
+Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. If custom profession trees are reopened (T-012), they may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
 
 ## Implementation plan
 
@@ -179,7 +179,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
 3. Controlled server staging, backup and restore, and baseline deployment/release — T-007, T-008, T-014 and T-009 complete.
 4. Expansion on a fresh world, including Create Fly and Enderscape removal — T-011 complete (v2.0.0); follow-ups in T-016. Each batch must satisfy relevant compatibility gates.
-5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
+5. Alacrity compatibility — T-013; balance after testing. Custom profession skill trees (T-012) are not pursued: the shipped Default Skill Trees and Skill Tree (RPG Series) are used.
 
 ## Testing and review policy
 

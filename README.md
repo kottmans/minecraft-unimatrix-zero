@@ -89,7 +89,7 @@ and boot-tested in isolation. Nightly server backups have
 passed an isolated restore test. Version 2.0.0 adds the RPG
 expansion (classes, spells, skill trees, new biomes, the End
 overhaul, villages and building blocks) on a fresh world.
-Profession skill trees and resource pack polish come next.
+Resource pack polish comes next.
 
 ## License
 
