@@ -361,6 +361,11 @@ hash = "32bcfc65422985c0b915ed07b0ea59f3746ab1e41d384919674d39df48e142ce"
 metafile = true
 
 [[files]]
+file = "mods/mod-menu.pw.toml"
+hash = "6680a463ee425d9af04668ea7fe6861322fefed8a48b1c2766bcfb3dcbe3d266"
+metafile = true
+
+[[files]]
 file = "mods/more-delight.pw.toml"
 hash = "e354e2079197f8bf44e32c3e6a1eb53be69e242cf76c19c5c84cf05d6cf10a49"
 metafile = true
