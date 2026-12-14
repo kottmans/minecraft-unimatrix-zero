@@ -137,3 +137,84 @@ join; Linux only. Production JARs have not yet been compared with the manifest.
 Fabric version ranges are checked only by the loader at boot. No production change
 and no selector change. Independent review not required under the DEC-005
 amendment.
+
+## T-008 — Verify backup and restore
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: production backup coverage and retention, and an isolated restore with
+join and inventory checks; no production overwrite. Decision in
+[DEC-009](PROJECT.md#dec-009--production-backups-and-graceful-stop); procedure in
+[operations](docs/OPERATIONS.md#92-backups-picard) and the
+[restore drill](docs/DEVELOPMENT.md#restore-drill).
+
+Mechanism: production was already backed up nightly by Unraid's Appdata Backup
+plugin (configuration and logs read on Picard by the maintainer). It stops the
+container, archives the whole data directory including `mods/luckperms/` as a
+zstd tar, verifies the archive against the data, starts the container again and
+keeps seven days. Each run also saves the Unraid container templates, with a
+flash-drive backup beside it. Archives are on an array disk separate from the
+pool holding appdata; paths and schedule are recorded privately. The plugin does
+not update containers. A repository backup script with hot and cold modes was
+written and tested on Spock, then dropped before commit as redundant.
+
+Finding: the plugin stopped the server without saving. The template set
+`STOP_SERVER_ANNOUNCE_DELAY=30`, and Unraid's Docker manager passes Docker an
+explicit 10-second stop timeout (`DOCKER_TIMEOUT` default), which overrides a
+container's own `--stop-timeout`. On 2026-12-14 the image announced the shutdown
+at 03:00:02 and the container was running again by 03:00:23; neither the console
+nor the log file had `Stopping server` or `Saving worlds`. Archives therefore held
+the world as of its last autosave. A manual stop with a 120-second timeout showed
+the save itself takes under 2 seconds.
+
+Restore drill: the 2026-12-14 03:00 archive (2.09 GB) was copied to Spock and
+matched the SHA-256 computed on Picard. Its members were stored under
+`mnt/user/appdata/minecraft/`. It held `level.dat`, 321 region files and the
+LuckPerms H2 database, and its 78 top-level JARs matched the `60ae15e` manifest,
+the first comparison of production with a release. On production's image digest
+with the launcher pinned to 1.1.2, the first boot (ready in 26.2 s), a restart
+(31.0 s) and a `--network=none` restart (26.6 s) each passed health, console,
+unchanged-mods and clean-stop checks, and Fabric loaded every restored mod ID.
+The maintainer joined the restored copy and found the world and inventory as
+expected. The only ERROR was the Distant Horizons update check while offline. The
+drill first counted 0 joins because 26.3 logs `System Chat: NAME joined the
+game`; the pattern was corrected and counts the join. The drill now reads zstd
+archives and nested data directories; 22 offline unit tests pass.
+
+Fix: with T-014 the maintainer removed `STOP_SERVER_ANNOUNCE_DELAY` from the
+template. Afterwards `docker stop -t 10`, the timeout the plugin uses, took 2.6 s
+with exit 0 and `Saving worlds` logged.
+
+Limits: the first nightly backup after the fix was not yet observed (due
+2026-12-15 03:00). The drilled archive was taken after a kill, not a clean stop.
+No off-host copy, by maintainer decision: losing Picard loses the backups. The
+drill checked one player's inventory, not every chunk or player file.
+`DOCKER_TIMEOUT` is unchanged. Independent review not required under the DEC-005
+amendment.
+
+## T-014 — Pin the Fabric launcher in production
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: the [DEC-008](PROJECT.md#dec-008--release-gating-and-fabric-launcher-pin)
+launcher pin in the production template, after a verified backup (T-008's
+restore-drilled 03:00 archive).
+
+On 2026-12-14 the maintainer stopped production cleanly (`save-all flush`,
+`docker stop -t 120`; `Saving worlds` logged, exit 0) and edited the Unraid
+template: Repository `itzg/minecraft-server@sha256:024db339…`, the digest already
+running, so Apply did not pull the newer `java25` build;
+`FABRIC_LAUNCHER_VERSION=1.1.2`; and, for T-008, removal of
+`STOP_SERVER_ANNOUNCE_DELAY`. After Apply the container ran the pinned digest
+with the launcher variable set and the delay variable gone. The log reported
+`Fabric launcher for minecraft 26.3 loader 0.20.1 is already available` and
+reached `Done (2.193s)` with no ERROR lines in its last 400, and `mc-health`
+reported 26.3. The maintainer joined through the normal connection path and
+found the world as expected. After the 12:48 restart, LuckPerms 5.5.85 loaded
+its H2 storage and enabled in 224 ms.
+Rollback: each nightly backup set and the flash
+backup hold the previous template.
+
+Limits: the offline restart was tested in staging, not on production. Image
+updates are now deliberate: change the digest after a staging boot test.
+Independent review not required under the DEC-005 amendment.

@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import tomllib
@@ -490,6 +491,7 @@ MOD_LINE = re.compile(r"^\s+(?:-|\|--|\\--)\s+([a-z][a-z0-9_-]*)\s")
 # Minecraft 26.3 logs "Stopping server", "Saving players", "Saving worlds" on shutdown.
 SAVED = re.compile(r"\]: Saving worlds")
 DOWNLOAD_LINE = re.compile(r"download", re.IGNORECASE)
+JOINED = re.compile(r"\]: (?:[\w ]+: )?\S+ joined the game\s*$", re.MULTILINE)  # 26.3 logs "System Chat: NAME joined the game"
 
 
 def podman(*args: str, check: bool = True) -> subprocess.CompletedProcess:
@@ -551,6 +553,66 @@ def available_memory() -> int | None:
     return None
 
 
+def verify_archive_checksum(archive: Path) -> str:
+    """Check a backup archive against `<archive>.sha256` beside it, in sha256sum format."""
+    sidecar = archive.with_name(archive.name + ".sha256")
+    try:
+        value, _, name = sidecar.read_text(encoding="utf-8").strip().partition("  ")
+    except OSError as error:
+        raise StagingError(f"checksum file not found: {sidecar}") from error
+    if name != archive.name:
+        raise StagingError(f"{sidecar.name} describes {name!r}, not {archive.name}")
+    hasher = hashlib.sha256()
+    try:
+        with archive.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                hasher.update(chunk)
+    except OSError as error:
+        raise StagingError(f"cannot read {archive}: {error}") from error
+    if hasher.hexdigest() != value.lower():
+        raise StagingError(f"{archive.name} does not match its checksum")
+    return hasher.hexdigest()
+
+
+def extract_archive(archive: Path, target: Path) -> None:
+    """Extract a backup archive, refusing members that would escape the target.
+
+    Compression is detected; zstd needs Python 3.14 or later.
+    """
+    try:
+        with tarfile.open(archive, "r:*") as tar:
+            if hasattr(tarfile, "data_filter"):
+                tar.extractall(target, filter="data")
+                return
+            for member in tar.getmembers():
+                name = PurePosixPath(member.name)
+                if name.is_absolute() or ".." in name.parts or not (member.isfile() or member.isdir()):
+                    raise StagingError(f"unsafe archive member: {member.name}")
+            tar.extractall(target)
+    except (OSError, tarfile.TarError) as error:
+        raise StagingError(f"cannot extract {archive.name}: {error}") from error
+
+
+def find_data_root(extracted: Path) -> Path:
+    """Return the shallowest directory holding server.properties; archives may nest it."""
+    roots = sorted((path.parent for path in extracted.rglob("server.properties") if path.is_file()),
+                   key=lambda path: (len(path.parts), str(path)))
+    if not roots:
+        raise StagingError("restored archive has no server.properties")
+    if len(roots) > 1 and len(roots[1].parts) == len(roots[0].parts):
+        raise StagingError("restored archive has more than one server data directory")
+    return roots[0]
+
+
+def server_property(data: Path, key: str) -> str | None:
+    try:
+        lines = (data / "server.properties").read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    values = [line.split("=", 1)[1].strip() for line in lines if line.startswith(f"{key}=")]
+    return values[-1] if values else None
+
+
 def apply_server_config(repo: Path, commit: str, data: Path) -> int:
     """Copy the captured server configuration at the commit, checked against its snapshot."""
     def show(path: str) -> bytes:
@@ -605,12 +667,52 @@ def command_boot_test(args: argparse.Namespace) -> int:
 
     commit = manifest["commit"]
     runtime = manifest["runtime"]
+    restore = args.restore_archive.expanduser().resolve() if args.restore_archive else None
+    archive_hash = verify_archive_checksum(restore) if restore else None
+    if args.join_port is not None and not 1024 <= args.join_port <= 65535:
+        raise StagingError("join port must be between 1024 and 65535")
     workdir.mkdir()
     data = workdir / "data"
-    data.mkdir()
-    shutil.copytree(artifact / "mods", data / "mods")
-    config_count = apply_server_config(repo, commit, data)
-    expected_ids = {f["fabric_id"] for f in manifest["files"] if f["environment"] != "client"}
+    pre_checks: list[tuple[str, bool, str, bool]] = []
+    restore_report: dict = {}
+    if restore:
+        extracted = workdir / "extracted"
+        extracted.mkdir()
+        extract_archive(restore, extracted)
+        root = find_data_root(extracted)
+        archive_root = root.relative_to(extracted).as_posix()
+        root.rename(data)
+        shutil.rmtree(extracted, ignore_errors=True)
+        config_count = None
+        level = server_property(data, "level-name") or "world"
+        if not (data / level / "level.dat").is_file():
+            raise StagingError(f"restored archive has no {level}/level.dat")
+        baseline = hash_mods_dir(data / "mods")
+        matches = report_comparison(expected, baseline, "Restored mods vs manifest")
+        expected_ids = set()
+        for jar in sorted((data / "mods").glob("*.jar")):
+            info = inspect_jar(jar.read_bytes(), jar.name)
+            if info and info["environment"] != "client":
+                expected_ids.add(info["id"])
+        regions = sum(1 for _ in (data / level).rglob("*.mca"))
+        pre_checks += [
+            ("Archive checksum", True, archive_hash[:16] + "…", True),
+            ("Restored world present", True, f"{level}/level.dat, {regions} region files", True),
+            ("Restored mods match manifest", matches, f"{len(baseline)} JARs", False),
+        ]
+        if "luckperms" in expected_ids:
+            database = data / "mods" / "luckperms" / "luckperms-h2-v2.mv.db"
+            pre_checks.append(("LuckPerms database restored", database.is_file(),
+                               str(database.relative_to(data)), True))
+        restore_report = {"restore_archive": restore.name, "archive_sha256": archive_hash,
+                          "archive_root": archive_root, "level": level,
+                          "region_files": regions, "restored_mods_match_manifest": matches}
+    else:
+        data.mkdir()
+        shutil.copytree(artifact / "mods", data / "mods")
+        config_count = apply_server_config(repo, commit, data)
+        baseline = expected
+        expected_ids = {f["fabric_id"] for f in manifest["files"] if f["environment"] != "client"}
 
     env = {
         "EULA": "TRUE",
@@ -642,6 +744,8 @@ def command_boot_test(args: argparse.Namespace) -> int:
                    "--userns=keep-id", "--memory", f"{limit_mib}m", "--volume", f"{data}:/data:Z"]
         if offline:
             command.append("--network=none")
+        elif args.join_port is not None:
+            command += ["--publish", f"127.0.0.1:{args.join_port}:25565"]
         for key, value in env.items():
             command += ["--env", f"{key}={value}"]
         created.append(name)  # before run, so a container that fails to start is still removed
@@ -658,7 +762,7 @@ def command_boot_test(args: argparse.Namespace) -> int:
         record(f"{label}: mc-health", health.returncode == 0, health.stdout.strip()[-200:], required)
         players = podman("exec", name, "rcon-cli", "list", check=False)
         record(f"{label}: console (rcon-cli list)", players.returncode == 0, players.stdout.strip(), required)
-        matched = not any(compare(expected, hash_mods_dir(data / "mods")))
+        matched = not any(compare(baseline, hash_mods_dir(data / "mods")))
         record(f"{label}: mods unchanged after boot", matched, "", required)
         return True
 
@@ -678,7 +782,10 @@ def command_boot_test(args: argparse.Namespace) -> int:
         "server_config_files": config_count,
         "expected_jars": len(expected),
         "env": env,
+        **restore_report,
     }
+    for check in pre_checks:
+        record(*check)
     try:
         name = f"{base}-a"
         start(name, offline=False)
@@ -688,6 +795,11 @@ def command_boot_test(args: argparse.Namespace) -> int:
             missing = sorted(expected_ids - ids)
             record("Fabric loaded every staged mod", count is not None and not missing,
                    f"Loader reported {count} mods including nested and built-in; missing: {missing or 'none'}")
+            if args.join_port is not None and args.join_wait > 0:
+                print(f"Join test: connect to 127.0.0.1:{args.join_port}; waiting {args.join_wait}s", flush=True)
+                time.sleep(args.join_wait)
+                joins = len(JOINED.findall(container_logs(name)))
+                record("Join test", joins > 0, f"{joins} join(s); player names stay in the local log", False)
             report["loader_mod_count"] = count
             java = podman("exec", name, "java", "-version", check=False).stdout.strip().splitlines()
             report["java"] = java[0] if java else ""
@@ -750,6 +862,11 @@ def main(argv: list[str] | None = None) -> int:
     boot.add_argument("--timeout", type=int, default=900, help="seconds to wait for each boot")
     boot.add_argument("--skip-offline", action="store_true", help="skip the --network=none restart")
     boot.add_argument("--keep-containers", action="store_true")
+    boot.add_argument("--restore-archive", type=Path,
+                      help="boot a backup of the server data directory (tar, optionally gzip or zstd, with ARCHIVE.sha256) "
+                           "instead of the artifact; the manifest stays the baseline")
+    boot.add_argument("--join-port", type=int, help="publish the game port on 127.0.0.1:PORT for a join test")
+    boot.add_argument("--join-wait", type=int, default=0, help="seconds to hold the first boot open for joining")
 
     args = parser.parse_args(argv)
     handlers = {"stage": command_stage, "verify": command_verify, "boot-test": command_boot_test}

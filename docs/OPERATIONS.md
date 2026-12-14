@@ -60,10 +60,10 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 
 | Setting | Value |
 | --- | --- |
-| Host OS | Unraid (exact release to verify locally) |
+| Host OS | Unraid 7.2.8 (flash backup name, 2026-12-14) |
 | CPU / system RAM | Intel Core i7-13700K / approximately 64 GB |
 | Container name | `itzg-minecraft-server` |
-| Image | `itzg/minecraft-server:java25` |
+| Image | `itzg/minecraft-server@sha256:024db339…` (pinned 2026-12-14; full digest below) |
 | Minecraft | `26.3` |
 | Loader | Fabric `0.20.1` |
 | Fabric API | `0.167.0+26.3` (last recorded) |
@@ -82,16 +82,17 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Timezone | `America/Chicago` |
 | Baseline server mods | 78 JARs |
 
-The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. On 2026-12-14 production reported `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5` (built 2026-12-13). T-007 staging tested that digest and the newer `java25` build `sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
+The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. On 2026-12-14 production reported `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5` (built 2026-12-13). T-007 staging tested that digest and the newer `java25` build `sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`. Since T-014 (2026-12-14) the template's Repository is pinned to the production digest, so Apply does not change the image; update it deliberately after a staging boot test. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
 
 ### 2.2 Docker template
 
-In Unraid, open **Docker → itzg-minecraft-server → Edit**. These are the recorded runtime pins, not a complete replacement template:
+In Unraid, open **Docker → itzg-minecraft-server → Edit**. Repository: `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5`. These are the recorded runtime pins, not a complete replacement template:
 
 ```dotenv
 TYPE=FABRIC
 VERSION=26.3
 FABRIC_LOADER_VERSION=0.20.1
+FABRIC_LAUNCHER_VERSION=1.1.2
 MEMORY=8G
 TZ=America/Chicago
 ```
@@ -108,7 +109,9 @@ Recorded Extra Parameters:
 
 **Important startup decision:** `MODS_FILE` was removed because provider HTTP 500 errors caused startup failures even when all necessary mods were already on disk. `REMOVE_OLD_MODS` was not configured. A leftover `mods.txt` is not the live source of truth. Resolve and download updates separately; do not restore automatic boot-time mod downloads as a troubleshooting shortcut.
 
-**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). The pin `FABRIC_LAUNCHER_VERSION=1.1.2` is approved (DEC-008 in PROJECT.md) and pending application in T-014; add it to the recorded pins above once applied and verified. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
+**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). Production has pinned `FABRIC_LAUNCHER_VERSION=1.1.2` since T-014 (DEC-008 in PROJECT.md); its first start logged `Fabric launcher for minecraft 26.3 loader 0.20.1 is already available`. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
+
+**Stop timeout** (found and fixed 2026-12-14): the template set `STOP_SERVER_ANNOUNCE_DELAY=30`, so on a stop signal the image announces the shutdown in game and waits 30 seconds before stopping the server. Unraid's Docker manager, used by the web interface and the Appdata Backup plugin, passes Docker an explicit stop timeout (`DOCKER_TIMEOUT`, 10 seconds unless set), which overrides any `--stop-timeout` on the container. Those stops killed the server before it saved. The variable was removed with T-014 (DEC-009 in PROJECT.md); afterwards a 10-second stop took 2.6 seconds with `Saving worlds` logged. Do not reintroduce a stop delay unless `DOCKER_TIMEOUT` exceeds it plus the save time.
 
 ### 2.3 Read-only inventory (Picard)
 
@@ -475,7 +478,7 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ## 9. Backups, deployment and disaster recovery
 
-**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Automated backup scheduling, off-host retention, a production deployment procedure and a restore drill have not been confirmed. Deployment and recovery steps below remain a proposed manual runbook until implemented and tested. Git is not a world backup.
+**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Nightly backups run on Picard (section 9.2); one passed an isolated restore drill on 2026-12-14, and since that day their stop lets the server save. Off-host retention and a production deployment procedure have not been confirmed. Deployment and recovery steps below remain a proposed manual runbook until implemented and tested. Git is not a world backup.
 
 ### 9.1 Before any production change
 
@@ -486,35 +489,13 @@ Do not preemptively reduce generation, view distance or thread settings without 
 5. Resume the unchanged server if the backup or staging plan fails. Do not proceed without a usable recovery point.
 6. Stage and boot-test the new pack on Spock (`staging.py stage` and `boot-test`), which uses its own data directory and publishes no port; never bind a staging server to the live data directory.
 
-### 9.2 Manual cold backup example (Picard)
+### 9.2 Backups (Picard)
 
-The destination below is a placeholder, not an existing configured backup location. Mount and verify a separate backup device/share first. Do not write backups inside the Minecraft data directory. Run the stop procedure in §8.2 before executing the following. Review the actual environment and stop if any command fails.
+Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one container at a time. It stops the container, archives the whole data directory as `itzg-minecraft-server.tar.zst` (world and dimensions, configuration, `mods/` including `mods/luckperms/`, whitelist, ops and server properties), verifies the archive against the data, and starts the container again. Each run's folder also holds the Unraid container templates, and a flash-drive backup is kept beside it. Players are disconnected for about a minute. The backups are on an array disk separate from the pool that holds appdata; destination, schedule and retention are recorded privately (section 11). Parity is not a backup, and there is no off-host copy (DEC-009 in PROJECT.md). Archives contain private data (player data, whitelist, ops, RCON settings); keep them on restricted storage.
 
-```bash
-(
-  set -euo pipefail
-  MC=itzg-minecraft-server
-  DATA=/mnt/user/appdata/minecraft
-  BACKUP_DIR=/path/to/verified-independent-backup-storage
-  STAMP=$(date +%Y%m%d-%H%M%S)
-  ARCHIVE="$BACKUP_DIR/unimatrix-zero-$STAMP.tar.gz"
+**Graceful stop:** the plugin stops the container with Unraid's 10-second timeout (section 2.2). Until 2026-12-14 a 30-second shutdown announcement made it kill the server before it saved, so earlier archives hold the world as of its last autosave. Check occasionally that the plugin's `backup.log` reports the Minecraft stop well inside the timeout and that the server log for that night shows `Saving worlds`.
 
-  test "$(docker inspect --format '{{.State.Status}}' "$MC")" = exited
-  test -d "$DATA/world"
-  test -d "$BACKUP_DIR"
-  test -w "$BACKUP_DIR"
-  test ! -e "$ARCHIVE"
-  umask 077
-  df -h "$DATA" "$BACKUP_DIR"
-  tar -C "$DATA" -czf "$ARCHIVE" .
-  tar -tzf "$ARCHIVE" >/dev/null
-  sha256sum "$ARCHIVE" > "$ARCHIVE.sha256"
-  sha256sum -c "$ARCHIVE.sha256"
-  printf 'Backup written: %s\n' "$ARCHIVE"
-)
-```
-
-The stopped-container check is a guard, not a lock against another operator or automation restarting it. Confirm the destination really is independent storage; `df` and a writable directory alone are not proof. The example archives the Minecraft data directory only. Separately back up the Unraid template and any external databases, Playit agent configuration and private recovery information. Store sensitive backups with restricted access and appropriate encryption. Verify an actual restore into a disposable directory and start an isolated test server before relying on this process.
+A backup is not proven until it restores. Compute the archive's SHA-256 on Picard, copy the archive to Spock with a `sha256sum`-format `ARCHIVE.sha256` beside it, and run the [restore drill](DEVELOPMENT.md#restore-drill), which boots it in isolation on production's image and compares its JARs with the release manifest.
 
 ### 9.3 Proposed release gate
 
@@ -543,7 +524,7 @@ The exact restore commands depend on actual backup layout, ownership and replace
 
 Proposed for T-009; not yet exercised on production.
 
-- **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1; its JAR hashes have not yet been compared with a manifest.
+- **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1. Its 78 top-level JARs, restored from the 2026-12-14 nightly backup, match the `60ae15e` manifest.
 - **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
 - **Apply** (after a verified backup and graceful stop): move the current top-level JARs to a dated directory outside `mods/`, copy in the artifact's JARs, then check the result against the manifest with `verify --listing` before starting.
 - **Roll back** a release that failed before the world ran on it: stop, restore the retained JARs (or re-stage the previous commit), verify them against the previous manifest and start. Keep or revert the stable selector so clients match the server. Once the new release has run against the world, restore JARs, configuration and the pre-deployment world backup together (section 9.4); JARs alone may not reverse registry or world-format changes.

@@ -3,8 +3,11 @@
 import hashlib
 import io
 import json
+import tarfile
+import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 import staging
 from staging import StagingError
@@ -142,6 +145,89 @@ class VerifyTest(unittest.TestCase):
         log = ("[main/INFO]: Loading 4 mods:\n\t- fabricloader 0.20.1\n\t- outer 1.0\n"
                "\t   \\-- inner-lib 2.0\n\t- java 25\n[main/INFO]: next\n")
         self.assertEqual(staging.loaded_mod_ids(log), (4, {"fabricloader", "outer", "inner-lib", "java"}))
+
+
+class RestoreTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def archive(self, members, name="backup.tar.gz", mode="w:gz"):
+        path = self.root / name
+        with tarfile.open(path, mode) as tar:
+            for member, data in members.items():
+                info = tarfile.TarInfo(member)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        (self.root / f"{name}.sha256").write_text(f"{digest}  {name}\n")
+        return path
+
+    def test_checksum_verified_and_tampering_rejected(self):
+        path = self.archive({"./world/level.dat": b"x"})
+        self.assertEqual(len(staging.verify_archive_checksum(path)), 64)
+        with path.open("ab") as handle:
+            handle.write(b"tampered")
+        with self.assertRaisesRegex(StagingError, "does not match its checksum"):
+            staging.verify_archive_checksum(path)
+
+    def test_missing_checksum_rejected(self):
+        path = self.archive({"./world/level.dat": b"x"})
+        (self.root / "backup.tar.gz.sha256").unlink()
+        with self.assertRaisesRegex(StagingError, "checksum file not found"):
+            staging.verify_archive_checksum(path)
+
+    def test_extract_rejects_path_traversal(self):
+        path = self.archive({"../escape.txt": b"x"})
+        target = self.root / "data"
+        target.mkdir()
+        with self.assertRaises(StagingError):
+            staging.extract_archive(path, target)
+        self.assertFalse((self.root / "escape.txt").exists())
+
+    def test_extract_and_read_properties(self):
+        path = self.archive({"./world/level.dat": b"x", "./server.properties": b"level-name=a\nlevel-name=world\n"})
+        target = self.root / "data"
+        target.mkdir()
+        staging.extract_archive(path, target)
+        self.assertTrue((target / "world" / "level.dat").is_file())
+        self.assertEqual(staging.server_property(target, "level-name"), "world")
+        self.assertIsNone(staging.server_property(target, "missing"))
+
+    @unittest.skipUnless("zst" in tarfile.TarFile.OPEN_METH, "tarfile has no zstd support")
+    def test_extract_nested_zstd_archive(self):
+        prefix = "/mnt/user/appdata/minecraft"
+        path = self.archive({f"{prefix}/server.properties": b"level-name=world\n",
+                             f"{prefix}/world/level.dat": b"x"}, "minecraft.tar.zst", "w:zst")
+        staging.verify_archive_checksum(path)
+        target = self.root / "extracted"
+        target.mkdir()
+        staging.extract_archive(path, target)
+        root = staging.find_data_root(target)
+        self.assertEqual(root.relative_to(target).as_posix(), prefix.lstrip("/"))
+        self.assertTrue((root / "world" / "level.dat").is_file())
+
+    def test_join_pattern(self):
+        log = ("[12:00:00] [Server thread/INFO]: System Chat: Steve joined the game\n"
+               "[12:00:01] [Server thread/INFO]: Alex joined the game\n"
+               "[12:00:02] [Server thread/INFO]: <Steve> we joined the game\n"
+               "[12:00:03] [Server thread/INFO]: System Chat: Steve left the game\n")
+        self.assertEqual(len(staging.JOINED.findall(log)), 2)
+
+    def test_find_data_root(self):
+        for relative in ("a/server.properties", "a/backups/old/server.properties"):
+            (self.root / relative).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / relative).write_text("level-name=world\n")
+        self.assertEqual(staging.find_data_root(self.root), self.root / "a")
+        (self.root / "b").mkdir()
+        (self.root / "b" / "server.properties").write_text("")
+        with self.assertRaisesRegex(StagingError, "more than one"):
+            staging.find_data_root(self.root)
+        with self.assertRaisesRegex(StagingError, "no server.properties"):
+            staging.find_data_root(self.root / "a" / "backups" / "missing")
 
 
 if __name__ == "__main__":

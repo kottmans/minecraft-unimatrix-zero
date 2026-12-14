@@ -62,9 +62,10 @@ original distribution sources rather than stored here.
 The baseline server is operational at last verification.
 Client synchronization and the API-backed release selector
 are verified on Linux, and server releases can be staged
-and boot-tested in isolation. Verified backup and restore,
-a production deployment procedure and stable client cutover
-remain before the first formal release and the RPG expansion.
+and boot-tested in isolation. Nightly server backups have
+passed an isolated restore test. A production deployment
+procedure and stable client cutover remain before the first
+formal release and the RPG expansion.
 
 ## Project documentation
 

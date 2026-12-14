@@ -205,6 +205,41 @@ the digest, and `--image REPOSITORY@sha256:…` repeats a test exactly. Spock's
 memory suits `--heap 3G`; production uses 8G. Delete boot-test directories when
 finished. These commands stage and test; they are not a deployment procedure.
 
+### Restore drill
+
+`boot-test --restore-archive ARCHIVE` boots a backup of the server data
+directory instead of the artifact, such as the nightly
+`itzg-minecraft-server.tar.zst` from Picard ([OPERATIONS](OPERATIONS.md#92-backups-picard)).
+It checks the archive against `ARCHIVE.sha256` in `sha256sum` format (compute it
+on Picard), extracts it with path checks into the new work directory, and uses
+the shallowest directory holding `server.properties` as the data directory.
+Compression is detected; zstd needs Python 3.14 or later. It requires
+`level.dat` and, when LuckPerms is installed, its H2 database. It compares the restored top-level JARs with the
+artifact manifest; this check is informational, and a difference means
+production differs from that release. Restored JARs must be unchanged after
+boot, and Fabric must load every restored mod ID. `--join-port PORT --join-wait
+SECONDS` publishes the game port on `127.0.0.1` only and holds the first boot
+open, so the maintainer can join from a matching client and check their
+inventory. The report counts joins without recording names.
+
+```bash
+python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
+    --fabric-launcher 1.1.2 --image "docker.io/itzg/minecraft-server@$DIGEST" \
+    --artifact "$S/artifacts/${SHA:0:12}" --restore-archive "$ARCHIVE" \
+    --workdir "$S/restore-tests/$(date +%Y%m%d-%H%M%S)" \
+    --join-port 25599 --join-wait 600
+```
+
+A production archive holds private data: player data, whitelist, ops and RCON
+settings. Keep it and the work directory outside Git, and delete the restored
+`data/` after the drill. In the 2026-12-14 self-test, a hot archive of a staging
+server (production image, 445 MiB) restored, booted, restarted and restarted
+offline with every check passing, and its JARs matched the manifest. That
+archive was a `tar.gz` taken with saving paused by a script since replaced by
+the Appdata Backup plugin. On the same day a production archive from that plugin
+(members stored under `mnt/user/appdata/minecraft/`) passed the drill, including
+a join.
+
 ## Change gate
 
 Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. When server artifacts or staging tooling change, run the staging tests, `stage` and `boot-test`. Production deployment and formal releases remain pending; do not treat these development commands as a live deployment procedure.
