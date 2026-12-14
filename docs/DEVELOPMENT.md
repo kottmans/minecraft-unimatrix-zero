@@ -4,7 +4,7 @@ Owner: Implementer / Maintainer. Update when verified development commands or va
 
 ## Environment and branches
 
-Use Git, authenticated GitHub CLI, Packwiz CLI, Python 3 (3.11+ for tomllib) and Prism Launcher. Production runtime pins and the stable/development Prism setup are in [operations](OPERATIONS.md). Use one checkout on `develop` for normal work; `main` publishes stable content. Isolated test branch `test/packwiz-sync` contains historical synchronization experiments; do not merge it. Create another branch only for an approved isolation need. Never point experimental changes at the production world.
+Use Git, authenticated GitHub CLI, Packwiz CLI, Python 3 (3.11+ for tomllib), Prism Launcher and, for server boot tests, rootless Podman. Production runtime pins and the stable/development Prism setup are in [operations](OPERATIONS.md). Use one checkout on `develop` for normal work; `main` publishes stable content. Isolated test branch `test/packwiz-sync` contains historical synchronization experiments; do not merge it. Create another branch only for an approved isolation need. Never point experimental changes at the production world.
 
 ```bash
 git status --short --branch
@@ -142,6 +142,69 @@ stale clients. A push to either branch alone must not change its selected SHA.
   Clean player packaging and production activation remain separate. No production
   server or stable instance changes were made.
 
+## Server staging
+
+`scripts/server/staging.py` builds and checks a server artifact from one exact
+commit. It uses only the Python standard library, Git and, for boot tests,
+rootless Podman, and never contacts production. Keep artifacts, the download
+cache and boot-test data outside the repository; on Spock use
+`/mnt/storage/minecraft_projects/unimatrix-staging/`.
+
+```bash
+S=/mnt/storage/minecraft_projects/unimatrix-staging
+SHA=$(git rev-parse --verify "$REVISION^{commit}")
+python3 -m unittest discover -s scripts/server
+python3 scripts/server/staging.py stage --commit "$SHA" \
+    --output "$S/artifacts/${SHA:0:12}" --cache "$S/cache"
+python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
+    --artifact "$S/artifacts/${SHA:0:12}" \
+    --workdir "$S/boot-tests/${SHA:0:12}-$(date +%Y%m%d-%H%M%S)"
+```
+
+`stage` reads `pack.toml`, `index.toml` and metadata from the commit, not the
+working tree, and fails closed. Index and metadata hashes must match. The pack
+must pin exactly Minecraft and Fabric, and every `.pw.toml` must be indexed.
+Downloads must be HTTPS from `cdn.modrinth.com`, filenames plain `.jar` names,
+and Modrinth projects and Fabric mod IDs unique. Indexed non-metadata files and
+metadata outside `mods/` are rejected until the tool supports them. It selects
+`both` and `server` entries and verifies each download against its pinned
+SHA-512, using a hash-keyed cache. It then reads each JAR's `fabric.mod.json`:
+every required mod ID must come from the staged set, a nested JAR or the loader,
+and client-environment JARs are reported. Fabric Loader at boot remains
+authoritative for version ranges. Output goes to a temporary sibling directory
+and is renamed only after all checks pass. It contains `mods/`,
+`server-manifest.json` (commit, index hash, runtime pins, per-file SHA-512 and
+provider IDs) and `SHA512SUMS`. The same commit gives a byte-identical manifest.
+
+`verify --manifest FILE --mods-dir DIR` or `--listing FILE` compares top-level
+`*.jar` files, or `sha512sum` output such as the
+[runbook inventory](OPERATIONS.md#23-read-only-inventory-picard), with a
+manifest. It reports missing, unexpected and mismatched JARs and exits non-zero
+on any difference.
+
+`boot-test` needs `--accept-eula`. It rechecks the artifact, pulls the image and
+runs it by digest. A new data directory receives the artifact's mods, the
+commit's `server/config` (checked against `server/config-snapshot.sha256`) and
+the sanitized Distant Horizons template. The world is fresh, with online mode
+and an enforced, empty whitelist. No ports are published and no mod-download
+variables are set. Containers are named `uz-staging-*`, labelled
+`unimatrix-zero.staging=true`, use `--userns=keep-id`, an SELinux-private volume
+and a memory limit of heap plus 2 GiB, and are removed afterwards. Required
+checks for the first boot and a restart: server ready, `mc-health`, console via
+`rcon-cli`, mods directory unchanged, and clean stop with world save. The first
+boot must also load every staged Fabric mod ID. A final restart with
+`--network=none` is informational. `--fabric-launcher VERSION` sets
+`FABRIC_LAUNCHER_VERSION`. Unset mirrors production, whose image asks
+`meta.fabricmc.net` for the latest launcher at every start, so the offline
+restart is expected to fail without it. The mods check covers top-level JARs
+only. At first boot LuckPerms creates `mods/luckperms/`, holding its database
+and downloaded libraries. Distant Horizons checks Modrinth for updates but does
+not install them on a dedicated server. Results go to `boot-report.json`, with
+`online.log` and `offline.log`. The `java25` tag is mutable: the report records
+the digest, and `--image REPOSITORY@sha256:…` repeats a test exactly. Spock's
+memory suits `--heap 3G`; production uses 8G. Delete boot-test directories when
+finished. These commands stage and test; they are not a deployment procedure.
+
 ## Change gate
 
-Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. Server deployment tooling and formal releases remain pending; do not treat these development commands as a live deployment procedure.
+Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. When server artifacts or staging tooling change, run the staging tests, `stage` and `boot-test`. Production deployment and formal releases remain pending; do not treat these development commands as a live deployment procedure.

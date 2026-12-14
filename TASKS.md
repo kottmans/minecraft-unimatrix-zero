@@ -8,23 +8,17 @@ Status: Blocked (external DNS validation at last check) | Priority: Medium | Ris
 
 Scope: [OPERATIONS](docs/OPERATIONS.md#44-pack-https-troubleshooting). Retest GitHub health and certificate, resolve NXDOMAIN diagnostic without disrupting game delegation; require successful TLS verification and enforce HTTPS. Keep stable client pinned until T-005 and this task pass. No insecure bypass.
 
-## T-007 — Stage server releases and validate artifacts
-
-Status: Ready | Priority: High | Risk: High | Depends on: T-005
-
-Scope: scripts/server tooling and staging. Resolve exact server-side JARs, verify hashes and dependencies, test isolated startup without boot-time mod downloads. Exclude client-only artifacts; preserve private configuration. No live deployment. Record version pins and rollback plan.
-
 ## T-008 — Verify backup and restore
 
 Status: Proposed | Priority: High | Risk: Critical | Depends on: T-004
 
-Scope: [OPERATIONS](docs/OPERATIONS.md#9-backups-deployment-and-disaster-recovery). Establish private backup destination, schedule, retention, world/config/permissions coverage, and a successful isolated restore with inventory and join checks. Verify free space and recoverability; no production overwrite. Record evidence privately where sensitive.
+Scope: [OPERATIONS](docs/OPERATIONS.md#9-backups-deployment-and-disaster-recovery). Establish private backup destination, schedule, retention, world/config/permissions coverage (production's LuckPerms H2 database is in `mods/luckperms/`), and a successful isolated restore with inventory and join checks. Verify free space and recoverability; no production overwrite. Record evidence privately where sensitive.
 
 ## T-009 — Release reproducible baseline
 
 Status: Proposed | Priority: High | Risk: High | Depends on: T-005, T-006, T-007, T-008
 
-Scope: versioned release, player installation package, deployment and rollback procedures. Verify server and client exact baseline, publish only with maintainer approval; coordinate stable selector and server readiness, smoke test LAN/public join, document actual procedure in docs/RELEASE.md and changelog. No expansion mods.
+Scope: versioned release, player installation package, deployment and rollback procedures. Deploy from a T-007 staging artifact following the [rollback plan](docs/OPERATIONS.md#95-server-artifact-pins-and-rollback-plan); record the production image digest and decide whether to pin `FABRIC_LAUNCHER_VERSION`, since startup otherwise needs `meta.fabricmc.net`. Verify server and client exact baseline, publish only with maintainer approval; coordinate stable selector and server readiness, smoke test LAN/public join, document actual procedure in docs/RELEASE.md and changelog. No expansion mods.
 
 ## T-010 — Audit Create Fly removal
 

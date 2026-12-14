@@ -30,10 +30,14 @@ multiplayer cooperation, and creative building.
 | Path | Purpose |
 |---|---|
 | mods/ | Versioned Packwiz mod metadata |
-| server/config/ | Managed server configurations |
-| server/templates/ | Reusable server configuration templates |
 | pack.toml | Modpack definition |
 | index.toml | Packwiz file index |
+| launcher/ | Release channel selectors and launcher helper |
+| scripts/server/ | Server artifact staging and verification tooling |
+| server/config/ | Captured server configuration snapshot (reference, not deployed automatically) |
+| server/templates/ | Sanitized server configuration templates |
+| docs/ | Operations runbook and development guide |
+| .github/workflows/ | GitHub Pages publication |
 
 ## Modpack Management
 
@@ -55,9 +59,12 @@ original distribution sources rather than stored here.
 
 ## Project Status
 
-The initial baseline is under development.
-Client synchronization and server deployment automation
-will be implemented before the expanded RPG release.
+The baseline server is operational at last verification.
+Client synchronization and the API-backed release selector
+are verified on Linux, and server releases can be staged
+and boot-tested in isolation. Verified backup and restore,
+a production deployment procedure and stable client cutover
+remain before the first formal release and the RPG expansion.
 
 ## Project documentation
 
@@ -67,8 +74,6 @@ will be implemented before the expanded RPG release.
 | [Active tasks](TASKS.md) | Unfinished work and acceptance criteria |
 | [Completed tasks](COMPLETED_TASKS.md) | Historical implementation evidence |
 | [Operations](docs/OPERATIONS.md) | Server setup, networking, administration and recovery |
-| [Development](docs/DEVELOPMENT.md) | Exact mod updates and client synchronization checks |
+| [Development](docs/DEVELOPMENT.md) | Exact mod updates, client synchronization and server staging |
 | [Security](SECURITY.md) | Access, secrets and vulnerability reporting |
 | [Repository instructions](AGENTS.md) | Contributor scope and verification rules |
-
-The current baseline is operational at last verification. The API-backed release selector and permanent endpoints are verified on Linux. Stable client cutover and verified server recovery remain pending.

@@ -37,7 +37,8 @@ flowchart LR
     H -. approved HTTPS endpoint planned .-> C[Prism + Packwiz clients]
     R --> B[Pinned baseline / development pack]
     B --> C
-    B -. controlled staging and deployment planned .-> S
+    B --> G[Spock: staged server artifact and isolated boot test]
+    G -. controlled deployment planned .-> S
 ```
 
 The Minecraft connection and the HTTP(S) modpack distribution are separate services. An outage of GitHub Pages should not require restarting Minecraft. Likewise, a Playit connection failure does not necessarily indicate a modpack hosting problem.
@@ -82,7 +83,7 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Timezone | `America/Chicago` |
 | Baseline server mods | 78 JARs |
 
-The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
+The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. On 2026-12-14 production reported `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5` (built 2026-12-13). T-007 staging tested that digest and the newer `java25` build `sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
 
 ### 2.2 Docker template
 
@@ -107,6 +108,8 @@ Recorded Extra Parameters:
 `-it` enables interactive console attachment; `OpenStdin=true` and `TTY=true` were previously confirmed.
 
 **Important startup decision:** `MODS_FILE` was removed because provider HTTP 500 errors caused startup failures even when all necessary mods were already on disk. `REMOVE_OLD_MODS` was not configured. A leftover `mods.txt` is not the live source of truth. Resolve and download updates separately; do not restore automatic boot-time mod downloads as a troubleshooting shortcut.
+
+**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). Pinning it is a template change for T-009 that needs maintainer approval. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
 
 ### 2.3 Read-only inventory (Picard)
 
@@ -134,6 +137,8 @@ Inspect selected non-secret server properties (do not publish the entire file):
 grep -E '^(online-mode|white-list|enforce-whitelist|gamemode|difficulty|max-players|view-distance|simulation-distance|level-name|server-port|enable-rcon|rcon.port)=' "$DATA/server.properties"
 ```
 
+To compare production with a staged release, save the `sha512sum` output above to a file, copy it to Spock and run `staging.py verify --manifest … --listing …` ([server staging](DEVELOPMENT.md#server-staging)). The listing holds only public mod file names and hashes; it is still read-only output, not a change.
+
 To identify the installed image for future recovery:
 
 ```bash
@@ -152,6 +157,7 @@ Container replacement should leave the host bind mount intact. Removing the bind
 ├── world/                       # existing world, dimensions, player data
 │   └── datapacks/               # world-specific datapacks
 ├── mods/                        # actual production mod JARs
+│   └── luckperms/               # LuckPerms H2 permission database and libraries (confirmed 2026-12-14)
 ├── config/                      # runtime mod configuration
 ├── logs/                        # server log files
 ├── server.properties            # server configuration; may contain secrets
@@ -160,7 +166,7 @@ Container replacement should leave the host bind mount intact. Removing the bind
 └── ...                          # LuckPerms data, generated files, loader files
 ```
 
-The tree is illustrative, not an exhaustive inventory. Locate the actual LuckPerms storage and any external database before designing backups. Preserve all relevant world/dimension data, player inventories, statistics, advancements, datapacks and configuration. Do not change `level-name` or select a blank world to solve a startup problem.
+The tree is illustrative, not an exhaustive inventory. Locate the actual LuckPerms storage and any external database before designing backups. Production LuckPerms uses `storage-method = "h2"`; its database `luckperms-h2-v2.mv.db`, `contexts.json` and downloaded `libs/` are in `mods/luckperms/` (confirmed 2026-12-14). Back up and preserve that directory with the world. Preserve all relevant world/dimension data, player inventories, statistics, advancements, datapacks and configuration. Do not change `level-name` or select a blank world to solve a startup problem.
 
 The public Git repository contains pack metadata and deliberately selected configuration material, not private player/world data. The host's appdata share and Unraid template must be backed up independently of Git. Parity protection, if present, is not a backup.
 
@@ -327,7 +333,7 @@ git status --short --branch
 git log -5 --oneline --decorate
 ```
 
-For an approved, reviewed mod change on an appropriate development branch:
+For an approved mod change on an appropriate development branch:
 
 ```bash
 packwiz refresh
@@ -450,7 +456,7 @@ If a command fails, inspect the state/logs instead of continuing blindly. The co
 
 | Symptom | First checks | Avoid |
 | --- | --- | --- |
-| Server fails to start | Docker state/logs, free space, bind mount, Fabric/Java pins, incompatible dependencies | Deleting world or updating every mod |
+| Server fails to start | Docker state/logs, free space, bind mount, Fabric/Java pins, Fabric metadata reachability (`install-fabric-loader` error, section 2.2), incompatible dependencies | Deleting world or updating every mod |
 | Local connection fails | Server running/healthy, wake from pause, LAN address, published port, matching game profile | Disabling authentication or whitelist |
 | LAN works, remote fails | Playit agent/tunnel, endpoint and SRV/NS delegation, actual Minecraft join | Changing modpack hosting DNS |
 | Remote TCP works but join fails | Client/server versions, disconnect message, whitelist, logs, shared mod hashes | Assuming tunnel connectivity proves compatibility |
@@ -470,7 +476,7 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ## 9. Backups, deployment and disaster recovery
 
-**Status:** automated backup scheduling, off-host retention, staged production deployment scripts and a restore drill have not been confirmed. This section is a proposed manual runbook until those are implemented and tested. Git is not a world backup.
+**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Automated backup scheduling, off-host retention, a production deployment procedure and a restore drill have not been confirmed. Deployment and recovery steps below remain a proposed manual runbook until implemented and tested. Git is not a world backup.
 
 ### 9.1 Before any production change
 
@@ -479,7 +485,7 @@ Do not preemptively reduce generation, view distance or thread settings without 
 3. Announce maintenance; flush world saves and stop gracefully.
 4. Create a full backup of the bind-mounted data and any external permission database or other external state. Keep it on independent storage; verify archive integrity and available space.
 5. Resume the unchanged server if the backup or staging plan fails. Do not proceed without a usable recovery point.
-6. Test the new pack in an isolated server with its own data directory and port; never bind a staging server to the live data directory.
+6. Stage and boot-test the new pack on Spock (`staging.py stage` and `boot-test`), which uses its own data directory and publishes no port; never bind a staging server to the live data directory.
 
 ### 9.2 Manual cold backup example (Picard)
 
@@ -513,7 +519,7 @@ The stopped-container check is a guard, not a lock against another operator or a
 
 ### 9.3 Proposed release gate
 
-- Resolve and download exact server-side and shared mod files into staging. Verify SHA-512 against pinned metadata and validate dependency, side and runtime compatibility. Do not download over the live `mods/` directory.
+- Stage the exact release commit with `staging.py stage` (server-side JARs verified against pinned SHA-512, static dependency and side checks) and pass `boot-test` with the image digest intended for production. Before changing production, compare its JARs with the previous release manifest using `verify --listing`. Do not download over the live `mods/` directory.
 - Test a clean world and a separate copy of production; protect the live world during world-generation changes, mod removals and registry migrations.
 - Verify startup, existing chunks, inventories, dimensions, permissions, gameplay, restart persistence and multiplayer from a matching client.
 - During a maintenance window, back up production, stop it, apply the approved files and config migrations, restart and verify health and actual multiplayer.
@@ -534,11 +540,21 @@ For a full recovery on a replacement host:
 
 The exact restore commands depend on actual backup layout, ownership and replacement host. Do not extract an archive over a running world. The current backup destination, schedule, retention and tested recovery point must be recorded privately when implemented.
 
+### 9.5 Server artifact pins and rollback plan
+
+Proposed for T-009; not yet exercised on production.
+
+- **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1; its JAR hashes have not yet been compared with a manifest.
+- **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
+- **Apply** (after a verified backup and graceful stop): move the current top-level JARs to a dated directory outside `mods/`, copy in the artifact's JARs, then check the result against the manifest with `verify --listing` before starting.
+- **Roll back** a release that failed before the world ran on it: stop, restore the retained JARs (or re-stage the previous commit), verify them against the previous manifest and start. Keep or revert the stable selector so clients match the server. Once the new release has run against the world, restore JARs, configuration and the pre-deployment world backup together (section 9.4); JARs alone may not reverse registry or world-format changes.
+- **Configuration** changes are separate, recorded migrations. Artifacts never carry production configuration.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-At last check, HTTPS validation remained unresolved (section 4.4). Consistent stable distribution, controlled deployment and verified backup/restore are still required before the formal baseline release. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
+At last check, HTTPS validation remained unresolved (section 4.4). Server artifact staging is available (section 9.3); controlled deployment, verified backup/restore and stable client cutover are still required before the formal baseline release. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

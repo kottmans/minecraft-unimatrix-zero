@@ -75,3 +75,65 @@ API updates are instantaneous or that full world rollback was tested.
 Custom-domain HTTPS remains T-006; server staging/recovery and coordinated
 release activation remain T-007 through T-009. Independent review not
 required under the DEC-005 amendment. See [development](docs/DEVELOPMENT.md#release-selector).
+
+## T-007 — Stage server releases and validate artifacts
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: server staging tooling and isolated validation; no live deployment.
+Design in [DEC-007](PROJECT.md#dec-007--server-staging-artifacts); usage in
+[server staging](docs/DEVELOPMENT.md#server-staging); pins and rollback plan in
+[operations](docs/OPERATIONS.md#95-server-artifact-pins-and-rollback-plan).
+
+Implementation: `scripts/server/staging.py` (`stage`, `verify`, `boot-test`)
+with 15 offline unit tests, all passing. The artifact for stable selector commit
+`60ae15eeae72145bf32093654d78dd437d4f1868` holds 78 server JARs (76 both, 2
+server-only), each verified against its pinned SHA-512. Iris, Sodium and Mod Menu
+were excluded. Static checks found no missing required mod IDs (22 required, 146
+provided including nested JARs), no duplicate Fabric IDs and no client-environment
+JARs. Re-staging gave a byte-identical manifest, and `develop` `71e4efe` gave the
+same file set. Guards refused output inside the repository, an existing output
+directory and a boot test without EULA acceptance. `verify` reported a removed,
+an added and an altered JAR, and matched a runbook-style `sha512sum` listing.
+
+Tested pins: Minecraft 26.3, Fabric Loader 0.20.1, Fabric launcher 1.1.2, Fabric
+API 0.167.0+26.3 and OpenJDK 25.0.5.1. Two `itzg/minecraft-server` images were
+tested: production's digest
+`sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5`
+(built 2026-12-13, read on Picard by the maintainer) and the newer `java25` build
+`sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`
+(2026-12-14). Fabric loaded 137 mods, counting nested and built-in ones,
+including every staged mod ID.
+
+Boot tests used a fresh world, the 54 captured configurations (snapshot-checked)
+and the sanitized Distant Horizons template. Online mode and an empty enforced
+whitelist were on, no ports were published, and the heap was 3G. On the newer
+image with production's unpinned launcher setting, the first boot and a restart
+each passed ready, `mc-health`, `rcon-cli`, unchanged mods and a clean stop with
+world save; the logs had no ERROR lines. With `FABRIC_LAUNCHER_VERSION=1.1.2`, both
+images also passed a `--network=none` restart. Offline, the only ERROR was the
+Distant Horizons update check.
+
+Findings:
+
+- Unpinned, the image asks `meta.fabricmc.net` for the Fabric launcher at every
+  start; offline, it failed before Minecraft started. Production has
+  `FABRIC_LAUNCHER_VERSION=` (empty). The image script treats that as `LATEST`,
+  which was 1.1.2 on this date. A metadata outage may therefore block a production
+  restart (inferred, not tested on production). Pinning is a separate production
+  template decision.
+- LuckPerms H2 storage keeps its database and downloaded libraries in
+  `mods/luckperms/`. Staging created that directory at first boot, and the
+  maintainer confirmed production uses `storage-method = "h2"` with
+  `luckperms-h2-v2.mv.db` there. Deployments must replace top-level JARs only.
+- Distant Horizons 3.3.4 checks Modrinth at boot and reports 3.4.1. It installs
+  nothing on a dedicated server, and offline the check fails without blocking.
+- The first run's save check failed because 26.3 logs `Saving worlds` rather than
+  the older message. Exit codes were 0; the check was corrected and re-run.
+
+Limits: rootless Podman on Spock, not Docker on Picard; 3G heap against production's
+8G; fresh world only, with no copied production world (needs T-008); no player
+join; Linux only. Production JARs have not yet been compared with the manifest.
+Fabric version ranges are checked only by the loader at boot. No production change
+and no selector change. Independent review not required under the DEC-005
+amendment.

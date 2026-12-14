@@ -4,7 +4,7 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
-As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: server staging and recovery. Immediate work: [T-007](TASKS.md#t-007--stage-server-releases-and-validate-artifacts). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: server staging and recovery. Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production has not been compared with them. Next: [T-008](TASKS.md#t-008--verify-backup-and-restore), pending approval. Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Production deployment, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
 
 ## Requirements
 
@@ -24,6 +24,7 @@ Initial infrastructure milestone: a reproducible baseline release with working c
 - Git stores Packwiz manifests and exact provider metadata, selected sanitized server configuration, documentation and development tooling. Third-party JARs and live data are not tracked. `develop` integrates proposed work; `main` publishes approved stable content through GitHub Pages. A branch push is not proof of server deployment.
 - Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Stable and development selectors are separate, on `main` and `develop` respectively. The helper and permanent endpoints are verified on Linux. The development instance uses its permanent hook; the existing stable client stays pinned pending authorized cutover. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
 - Production is an Unraid Docker-hosted Fabric service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
+- Server releases are staged on Spock, never on Picard. `scripts/server/staging.py` resolves the server-side JARs of one commit, verifies them against pinned SHA-512 and boot-tests them in a disposable rootless Podman container using the production image family. Artifacts and test data stay outside Git. See [DEC-007](#dec-007--server-staging-artifacts).
 - Production world and per-player data, permission database, secrets and private config are operator-owned, outside Git. Client personal files are client-owned. Packwiz metadata defines only the approved managed files. Never assume a repository copy is deployed.
 
 ## Decisions
@@ -87,6 +88,22 @@ selector only after server readiness and maintainer approval. Account for cache
 lag during maintenance. No CI server administration or production cutover in
 this test. See [development procedures](docs/DEVELOPMENT.md#release-selector).
 
+### DEC-007 — Server staging artifacts
+
+Accepted, 2026-12-14. Stage server releases on Spock, not Picard, with
+`scripts/server/staging.py`: Python standard library, Git and rootless Podman,
+no new dependencies. An artifact is built from one exact commit and holds only
+the server-side JARs (`both` and `server`), a manifest and `SHA512SUMS`. Staging
+fails closed on hash mismatches, unindexed or unsupported metadata, download
+hosts other than `cdn.modrinth.com` and unsafe filenames. Captured server
+configuration is applied only to disposable staging data; production and
+private configuration are never part of an artifact, and configuration changes
+need their own migration step. Boot tests run the production image family by
+digest, with no published ports or mod-download settings. Production is compared
+read-only through a `sha512sum` listing. Deployment execution belongs to T-009;
+no tool or CI job writes to production. See
+[server staging](docs/DEVELOPMENT.md#server-staging).
+
 ## Expansion scope
 
 Approved for investigation and compatibility testing, not an installation mandate. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
@@ -105,7 +122,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 
 1. Baseline capture, Git, hosting and client sync — implementation-verified.
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; resolve HTTPS independently (T-006).
-3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 through T-009.
+3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 complete; T-008 and T-009 remain.
 4. Safe Create Fly audit/removal and incremental expansion — T-010/T-011. Each batch must satisfy relevant compatibility gates.
 5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
 
@@ -119,4 +136,4 @@ The maintainer authorizes production changes and releases.
 When an independent review is performed, preserve its actual
 findings and provenance. Create review records only when needed.
 
-Checks: `git diff --check`; verify links and task IDs/placement; inspect staged files for secrets; run `packwiz refresh` and inspect exact index/manifest changes when managed files change (documentation-only changes must leave pack unchanged). Validate SHA hashes, duplicate project IDs, side, exact game/loader dependencies and licensing. Use isolated Prism smoke/update checks and copied server/world compatibility tests as relevant. Production releases require verified backup/restore, staged health and join, permissions, data persistence, coordinated release activation and rollback plan; no destructive live verification. See [DEVELOPMENT](docs/DEVELOPMENT.md) and [OPERATIONS](docs/OPERATIONS.md).
+Checks: `git diff --check`; verify links and task IDs/placement; inspect staged files for secrets; run `packwiz refresh` and inspect exact index/manifest changes when managed files change (documentation-only changes must leave pack unchanged). Validate SHA hashes, duplicate project IDs, side, exact game/loader dependencies and licensing. Use isolated Prism smoke/update checks, server staging (`stage`, `boot-test`) and copied server/world compatibility tests as relevant. Production releases require verified backup/restore, staged health and join, permissions, data persistence, coordinated release activation and rollback plan; no destructive live verification. See [DEVELOPMENT](docs/DEVELOPMENT.md) and [OPERATIONS](docs/OPERATIONS.md).
