@@ -69,7 +69,7 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Fabric API | `0.167.0+26.3` (last recorded) |
 | Java | 25 |
 | Java heap | `8G` |
-| Host data path | `/mnt/user/appdata/minecraft/` |
+| Host data path | `/mnt/applications/appdata/minecraft/` (pool path, since 2026-12-14; same files as `/mnt/user/appdata/minecraft/`) |
 | Container data path | `/data` |
 | Networking | Docker bridge |
 | Minecraft TCP port | `25565` |
@@ -98,7 +98,7 @@ MEMORY=8G
 TZ=America/Chicago
 ```
 
-Bind mount `/mnt/user/appdata/minecraft/` to `/data` with write access. Keep the existing identity, permissions and port mappings; confirm `EULA` acceptance as applicable when recreating the container.
+Bind mount `/mnt/applications/appdata/minecraft/` (the `applications` pool directly) to `/data` with write access; Curseforge Manual Downloads uses `/mnt/applications/appdata/minecraft/downloads/`. Do not use `/mnt/user/...`: Unraid's FUSE layer (`fuse.shfs`) corrupted Distant Horizons' SQLite database in WAL mode within minutes on 2026-12-14. The `appdata` share is pool-only (`shareUseCache="only"`), so the direct path always holds the files. Keep the existing identity, permissions and port mappings; confirm `EULA` acceptance as applicable when recreating the container.
 
 Recorded Extra Parameters:
 
@@ -156,7 +156,7 @@ Keep complete Docker inspection output private; it may contain credentials. The 
 Container replacement should leave the host bind mount intact. Removing the bind-mounted data, however, can permanently destroy the world.
 
 ```text
-/mnt/user/appdata/minecraft/       # host; mapped to /data
+/mnt/applications/appdata/minecraft/   # host (pool path); mapped to /data
 ├── world/                       # current world (v2, created 2026-12-14), dimensions, player data
 ├── world-v1.0.0/                # retired v1.0.0 world, kept intact (DEC-010)
 │   └── datapacks/               # world-specific datapacks
@@ -482,7 +482,7 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ### 9.2 Backups (Picard)
 
-Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one container at a time. It stops the container, archives the whole data directory as `itzg-minecraft-server.tar.zst` (world and dimensions, configuration, `mods/` including `mods/luckperms/`, whitelist, ops and server properties), verifies the archive against the data, and starts the container again. Each run's folder also holds the Unraid container templates, and a flash-drive backup is kept beside it. Players are disconnected for about a minute. The backups are on an array disk separate from the pool that holds appdata; destination, schedule and retention are recorded privately (section 11). Parity is not a backup, and there is no off-host copy (DEC-009 in PROJECT.md). Archives contain private data (player data, whitelist, ops, RCON settings); keep them on restricted storage.
+Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one container at a time. It stops the container, archives the whole data directory as `itzg-minecraft-server.tar.zst` (world and dimensions, configuration, `mods/` including `mods/luckperms/`, whitelist, ops and server properties), verifies the archive against the data, and starts the container again. Each run's folder also holds the Unraid container templates, and a flash-drive backup is kept beside it. Players are disconnected for about a minute. The plugin's allowed source paths include `/mnt/applications/appdata/minecraft`, the container's direct pool mapping (section 2.2). The backups are on an array disk separate from the pool that holds appdata; destination, schedule and retention are recorded privately (section 11). Parity is not a backup, and there is no off-host copy (DEC-009 in PROJECT.md). Archives contain private data (player data, whitelist, ops, RCON settings); keep them on restricted storage.
 
 **Graceful stop:** the plugin stops the container with Unraid's 10-second timeout (section 2.2). Until 2026-12-14 a 30-second shutdown announcement made it kill the server before it saved, so earlier archives hold the world as of its last autosave. Check occasionally that the plugin's `backup.log` reports the Minecraft stop well inside the timeout and that the server log for that night shows `Saving worlds`.
 
