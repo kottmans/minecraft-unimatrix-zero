@@ -8,3 +8,12 @@ README.md
 CHANGELOG.md
 .gitignore
 .gitattributes
+
+# Project coordination and security documentation (not client pack content)
+/AGENTS.md
+/PROJECT.md
+/TASKS.md
+/COMPLETED_TASKS.md
+/SECURITY.md
+/REVIEWS.md
+/reviews/

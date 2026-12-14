@@ -58,3 +58,17 @@ original distribution sources rather than stored here.
 The initial baseline is under development.
 Client synchronization and server deployment automation
 will be implemented before the expanded RPG release.
+
+## Project documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Project](PROJECT.md) | Requirements, architecture, decisions, roadmap and testing policy |
+| [Active tasks](TASKS.md) | Unfinished work and acceptance criteria |
+| [Completed tasks](COMPLETED_TASKS.md) | Historical implementation evidence |
+| [Operations](docs/OPERATIONS.md) | Server setup, networking, administration and recovery |
+| [Development](docs/DEVELOPMENT.md) | Exact mod updates and client synchronization checks |
+| [Security](SECURITY.md) | Access, secrets and vulnerability reporting |
+| [Repository instructions](AGENTS.md) | Contributor scope and verification rules |
+
+The current baseline is operational at last verification; automatic production release selection and verified server recovery remain under development.

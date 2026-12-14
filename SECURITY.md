@@ -1,0 +1,21 @@
+# Security
+
+## Supported versions
+
+The only currently supported production baseline is Minecraft 26.3 / Fabric 0.20.1 / Java 25 with the exact approved Packwiz metadata. There is no formal release tag yet. Development/test revisions are not supported production releases. Update this section when production support changes.
+
+## Reporting
+
+Report vulnerabilities privately to the server maintainer using an existing trusted contact channel. Do not post credentials, exploitable private configuration, player data or world files in a public issue. If no trusted channel is available, request a private reporting channel without disclosing sensitive details. No response-time guarantee is established.
+
+## Access and data
+
+- Online authentication and whitelist are mandatory. Least privilege: owner administration, explicit trusted group, ordinary survival without command teleportation. Verify saved LuckPerms grants and non-OP behavior; granular restrictions not yet confirmed.
+- Keep RCON, SSH, Unraid administration and other management interfaces private. Verify actual exposure; only intended game traffic should be tunneled. CI must not have administrative access to production.
+- Keep RCON passwords, Playit credentials, account keys, private player names/UUIDs, whitelist/ops lists, permission databases, seeds, world files, raw config exports and complete environment dumps outside public Git. Restrict access to backups and logs; redact private identifiers and tokens before sharing. Do not treat gitignore as a substitute for reviewing staged changes.
+- Preserve world/player data; use private backups and approved recovery operations. A backup retention and deletion policy is still to be implemented. No claim of tested recovery until a restore drill passes.
+- Verify provider provenance, SHA hashes, dependencies, side, licenses and compatibility before accepting changes. No unapproved binary redistribution or untrusted update URLs. HTTPS verification is required for the permanent distribution endpoint; no insecure bypass.
+
+## Threats and incident handling
+
+Primary risks: unauthorized command privileges, exposed management ports/credentials, malicious or compromised dependencies, mismatched releases, world corruption/data loss and unintended exposure of player data. If suspected, stop unsafe publication or deployment, preserve relevant evidence privately, restrict affected access and notify the maintainer. Rotate exposed credentials and revoke access where appropriate; do not assume deleting a public commit revokes a secret. Recover only from a verified compatible backup and retest authentication, permissions and health before resuming. See [operations](docs/OPERATIONS.md) for diagnostic and recovery procedures; production actions require maintainer authorization.

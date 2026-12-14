@@ -1,4 +1,4 @@
-# Unimatrix Zero — Server Setup & Operations Runbook
+# Unimatrix Zero — Operations Runbook
 
 **Last documented:** 2026-12-14\
 **Scope:** Existing production Minecraft server, networking, modpack distribution, administration, troubleshooting and recovery.\
@@ -314,7 +314,7 @@ A private baseline snapshot preserved 54 server configuration files; the exact l
 
 - `main`: approved stable pack; publishes GitHub Pages on push. It is not itself a record that production was deployed.
 - `develop`: proposed changes and compatibility testing.
-- `test/packwiz-sync`: temporary client synchronization test branch; never merge its test removals into production.
+- `test/packwiz-sync`: retained historical client synchronization test branch; do not merge its test history into production.
 - Formal `v1.0.0` tag/release: planned, not created at the last recorded checkpoint.
 
 `pack.toml` defines pack identity, runtime versions and index hash; `index.toml` enumerates managed files; `mods/*.pw.toml` contains exact provider/download metadata and hashes. Git tracks metadata rather than redistributing third-party JARs. Use `packwiz refresh` after deliberate file changes, and review the manifest diffs. Preserve `.packwizignore` so operational docs, scripts and private material are not distributed as client pack content.
@@ -408,7 +408,7 @@ Normal development command (use in development only):
 "$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/develop/pack.toml
 ```
 
-The development profile temporarily uses `test/packwiz-sync/pack.toml` for update experiments. Restore its normal development URL after the test. Do not switch the stable profile to the custom distribution URL until HTTPS and release consistency are validated.
+The development profile used test-branch and immutable commit URLs for isolated experiments. Verify the normal `develop` URL has been restored after testing. Do not switch the stable profile to the custom distribution URL until HTTPS and release consistency are validated.
 
 ### 7.2 Version changes and personal files
 
@@ -416,7 +416,7 @@ An installer prompt changed the launcher components during initial testing; the 
 
 Personal options, keybindings, graphics settings, shaders, resource packs, screenshots, local worlds and unmanaged configurations should remain outside pack management. Alacrity is the preferred resource pack; Distant Horizons is used on both sides. Respect redistribution permissions for resource packs and mods.
 
-Automatic removal and reinstallation of Mod Menu were verified in the development instance; the stable instance retained its JAR. Personal-file preservation, automatic replacement with a different mod version, and complete rollback testing are not yet signed off. Test marker files do not establish that an actual modded save is safe across a mod or Minecraft upgrade.
+Automatic removal, reinstallation, version replacement (21.0.1 to 21.0.3) and JAR rollback were implementation-verified in development. The stable instance retained its original JAR. Direct Packwiz installation preserved options.txt byte-for-byte; Minecraft itself added only the new unassigned Mod Menu keybinding. Four unmanaged marker files survived synchronization. See [completed test evidence](../COMPLETED_TASKS.md#t-003--verify-client-synchronization) and [development commands](DEVELOPMENT.md). These bounded checks do not establish full world migration or runtime rollback safety.
 
 ## 8. Routine operations and troubleshooting
 
@@ -538,23 +538,9 @@ The exact restore commands depend on actual backup layout, ownership and replace
 
 ## 10. Outstanding work and known issues
 
-| Item | State on 2026-12-14 |
-| --- | --- |
-| Baseline pack and config capture | Completed |
-| Fresh client install and multiplayer join | Verified |
-| Mod Menu automatic removal/reinstall | Verified in development |
-| Independent raw manifest caching | Reproduced; release consistency design pending |
-| Personal file preservation test | In progress; result not yet recorded |
-| Mod version replacement / client rollback | Pending |
-| `pack.unimatrixzero.world` HTTPS | Blocked by GitHub DNS validation at last check |
-| Full staged server deployment / rollback | Pending |
-| Independent backup / restore drill | Not verified |
-| Formal baseline release/tag | Pending |
-| RPG expansion and custom skill trees | Approved design; not deployed |
-| Create Fly removal | Planned; needs dependency and existing-world content audit |
-| Alacrity compatibility / new worldgen | Planned; test against copies before deployment |
+Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Current production deliberately remains on the existing 26.3 Fabric baseline. The fantasy expansion is separate from infrastructure work. In particular, retain Enchanting Infuser and Enchants Plus, and do not remove Create Fly or add new world-generation mods without a world-copy compatibility test and verified backup. Preserve normal survival permissions.
+At last check, HTTPS validation remained unresolved (section 4.4). Consistent stable distribution, controlled deployment and verified backup/restore are still required before the formal baseline release. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

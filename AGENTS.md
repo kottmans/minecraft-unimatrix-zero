@@ -1,0 +1,18 @@
+# Repository instructions
+
+## Start here
+
+Read [PROJECT.md](PROJECT.md) for purpose, current architecture, decisions, status and testing policy. Read [TASKS.md](TASKS.md) for the approved task, then only its linked context. Use [COMPLETED_TASKS.md](COMPLETED_TASKS.md) for historical implementation evidence, not current policy. Operators use [docs/OPERATIONS.md](docs/OPERATIONS.md); modpack developers use [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). [SECURITY.md](SECURITY.md) governs secrets and access. The README is the player-facing entry point.
+
+## Authority and scope
+
+- Maintainer instructions govern approved scope and Git permissions, subject to safety and security invariants. These instructions govern repository work; PROJECT governs requirements, architecture, decisions and testing policy; TASKS governs current task scope. Operational procedures and security policy govern their own subjects. Manifests are authoritative for exact managed versions and hashes; inspect the running service before assuming deployed state. Report conflicts rather than silently overriding rules.
+- One owner per subject. Planner maintains requirements and task proposals; Implementer changes only approved task surfaces; Documentation Maintainer updates affected canonical docs; Coordinator/Integrator owns task transfers and integration; Reviewer owns actual review findings; Release Manager stages and verifies releases. The maintainer may fill several roles but implementation checks are not independent review. Only the maintainer accepts scope, risk, production actions and publication.
+- Serial work on `develop`; `main` is the production publication branch. No new branches/worktrees without a concrete isolation need and authorization. No parallel workers by default. Obtain explicit approval to switch, merge, rebase, delete branches/worktrees, commit, push, tag or publish unless already authorized for the task. One commit per task; imperative subjects; no tool attribution trailers. Do not rewrite published history.
+- Do not change unrelated mods, dependencies, versions, permissions or gameplay settings. Resolve exact compatible releases and dependencies; verify side, project ID, license and hashes. No bulk latest-version update. Keep documentation and private operational files outside Packwiz distribution.
+- Never reset or overwrite production world data. No production modification, restart, destructive cleanup, backup restore or public release without maintainer approval and applicable gates. Test risky changes in a separate instance/world copy. No GitHub Actions administrative access to the server. Keep authentication and whitelist enabled; ordinary players do not receive command teleportation.
+- Do not publish credentials, private player identifiers, seeds, raw world data, private configs or full environment dumps. Do not change existing historical captures; formatter controls must be outside and narrowly scoped to captured evidence. Keep maintained examples checked.
+
+## Verification and completion
+
+Independent reviews are optional. Follow [testing and review policy](PROJECT.md#testing-and-review-policy). Run applicable checks, state actual results and limits, and do not claim independent approval without its record. Update current truth, decisions when warranted, task state and release notes when applicable in the same change. Move closed tasks into the single running COMPLETED_TASKS file; preserve IDs, scope and evidence. Keep review records at stable paths when created. Report changed files, commands/checks, blockers, assumptions and remaining risks. No silent scope expansion or unverified completion.

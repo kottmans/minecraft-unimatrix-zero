@@ -1,0 +1,103 @@
+# Unimatrix Zero — Project
+
+Maintainer: repository owner. Scope: modpack, persistent multiplayer service and supporting tooling.
+
+## Current status
+
+As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Current phase: production release distribution. Immediate work after documentation adoption: [T-005](TASKS.md#t-005--consistent-release-distribution). The stable client remains pinned; the custom distribution hostname has unresolved GitHub DNS/HTTPS validation. Server deployment automation, restore drill and formal baseline release are not completed. No expansion mods have been deployed as part of this work.
+
+## Requirements
+
+- REQ-001: Provide a persistent, whitelisted Java Edition survival experience for friends; preserve existing worlds, dimensions, inventories, player progress and permissions.
+- REQ-002: Routine client updates should happen at launch, preserving unmanaged personal files, settings, resource packs, shaders and saves. Runtime upgrades require separate verification.
+- REQ-003: Keep exact compatible client/server versions and side assignments; stage and validate before production. Prevent clients receiving an incompatible release before the server is ready.
+- REQ-004: Build a cohesive fantasy RPG survival experience with combat/magic, equipment progression, exploration, village quests, marriage/family, farming, cooking and building. No mandatory classes or level-based equipment locks. Reward peaceful professions as well as combat. Prefer geographic difficulty scaling rather than server-age scaling; balance settings remain subject to testing.
+- REQ-005: Retain ordinary survival travel and existing permission boundaries. No default command teleportation, including future home/warp/spawn/back/request commands. Keep online authentication and whitelist.
+- REQ-006: Keep Alacrity as the preferred visual style; develop compatible models/textures where permitted. Do not redistribute assets without permission.
+- NFR-001: Reproducible pinned releases, integrity checks, safe backups and verified recovery; no routine boot-time remote mod downloads. Measure performance before limiting Distant Horizons or other features.
+- NFR-002: Public-ready metadata and documentation without credentials, player identities or private world data. No direct CI administration of the production server.
+
+Initial infrastructure milestone: a reproducible baseline release with working client install/update, controlled deployment and recovery. Expansion follows that milestone. Out of scope: world reset, forced Minecraft downgrade, wholesale unrelated mod updates, unapproved mod substitutions, public server administration, and automatic deployment directly from a Git push.
+
+## Architecture
+
+- Git stores Packwiz manifests and exact provider metadata, selected sanitized server configuration, documentation and development tooling. Third-party JARs and live data are not tracked. `develop` integrates proposed work; `main` publishes approved stable content through GitHub Pages. A branch push is not proof of server deployment.
+- Prism invokes the Packwiz installer before game launch. Production currently uses an immutable baseline commit; mutable raw branch URLs are only for development convenience, not consistent release snapshots. Proposed stable selector resolves once to an immutable release, with server/client promotion coordinated; not yet implemented.
+- Production is an Unraid Docker-hosted Fabric service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
+- Production world and per-player data, permission database, secrets and private config are operator-owned, outside Git. Client personal files are client-owned. Packwiz metadata defines only the approved managed files. Never assume a repository copy is deployed.
+
+## Decisions
+
+Dated records below are rationale; current requirements/architecture above remain authoritative. New decisions preserve previous records and identify superseded choices.
+
+### DEC-001 — Pinned baseline and controlled deployment
+
+Accepted, 2026-12-13 to 14. Reproduce the existing mod inventory instead of upgrading everything. Use Packwiz/Git/Prism; stage releases outside production, keep boot independent of remote mod downloads, and preserve the world. Remote provider failure previously blocked startup with `MODS_FILE`; it was removed. A fresh world or automatic latest updates would lose reproducibility or risk progress. Evidence: [T-001](COMPLETED_TASKS.md#t-001--capture-baseline).
+
+### DEC-002 — Separate integration and production
+
+Accepted, 2026-12-14. Serial `develop` integration and `main` publication, with isolated test branches for risky experiments. No per-task branch ceremony by default. Stable clients must only receive a release compatible with deployed production. GitHub Actions may publish files but not administer the live server.
+
+### DEC-003 — DNS and distribution consistency
+
+Accepted, 2026-12-14. Keep Squarespace registration and Cloudflare DNS; delegate the game hostname to Playit. Keep pack hostname DNS-only until valid HTTPS. Raw branch caching produced mismatched manifest freshness; use full commit URLs for reproducible tests. A stable selector for immutable release files is proposed; design and verification belong to T-005, not a completed feature.
+
+### DEC-004 — Gameplay boundaries
+
+Accepted, 2026-12-13 to 14. Preserve Enchanting Infuser and Enchants Plus; remove Create Fly only after dependency/content audit and backup/copy test. Exclude Copycats+ CreateFly Port. Village Quest remains primary village/quest system with MCA Reborn marriage/family subject to actual compatibility. Incendium remains primary Nether overhaul. No forced substitutions or downgrade for RPG Enchanting. See expansion scope below.
+
+### DEC-005 — Documentation convention adoption
+
+Approved direction, 2026-12-14; adoption verification tracked in T-004.
+
+- Source: https://github.com/kottmans/project-standards (private canonical source).
+- Revision: `2026-09-08.5`; source commit: `fbc46867bcb80a047e02fd3b5d8dea7bfec86131`.
+- Convention: https://github.com/kottmans/project-standards/blob/fbc46867bcb80a047e02fd3b5d8dea7bfec86131/CONVENTION.md
+- Profiles: Lean + Operational/service; no Web companion. Delivery: installed modpack and self-hosted service. Serial, integration `develop`, production `main`.
+- Root Lean coordination documents; operational runbook and development guidance under `docs/`. Release and formal review files created only when their procedures/records exist. No duplicated standards copy or private source dependency in routine work.
+- No relaxation of independent review or safety gates approved. Historical implementation checks predate adoption; record them as such, without inventing approval. The maintainer must verify exact source revision and fresh-session routing before closing T-004.
+
+#### DEC-005 amendment — Simplified verification
+
+Accepted, 2026-12-14. Independent reviews are optional for
+Unimatrix Zero. Routine work requires implementation checks
+and maintainer acceptance, not formal review cycles.
+The separate cold-start acceptance test is deferred.
+
+Production safety, backup and recovery, compatibility,
+integrity verification and documentation requirements remain
+in effect. Never claim verification that was not performed.
+
+## Expansion scope
+
+Approved for investigation and compatibility testing, not an installation mandate. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
+
+| Area | Approved candidates / intent |
+|---|---|
+| Progression and combat | Pufferfish's Skills and Attributes; Default Skill Trees; RPG Series Skill Tree; Spell Engine; Spell Power Attributes; Wizards; Archers; Paladins & Priests; Rogues & Warriors; Armory, Arsenal and Relics (RPG Series); Better Combat; Combat Roll; DragonLoot; The Leveling; RpgDifficulty; Nameplate |
+| Exploration and survival | Terralith (approved after baseline audit), Biomes O' Plenty, My Nether's Delight Refabricated, Moog's Nether Structures, Go Fish Rehooked, remaining compatible Animal Garden species, Lootr, Sparkles (resource pack) |
+| Villages | Village Quest and MCA Reborn; retain Epic Villages and Chef's Delight |
+| Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs |
+| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly removal requires safe migration; Copycats+ excluded. Other previously discussed optional candidates are not approved by default. |
+
+Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. Profession trees may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
+
+## Implementation plan
+
+1. Baseline capture, Git, hosting and client sync — implementation-verified.
+2. Documentation retrofit, consistent release selector and publishing — T-004/T-005; resolve HTTPS independently (T-006).
+3. Controlled server staging, backup and restore, and baseline deployment/release — T-007 through T-009.
+4. Safe Create Fly audit/removal and incremental expansion — T-010/T-011. Each batch must satisfy relevant compatibility gates.
+5. Custom profession progression and Alacrity compatibility — T-012/T-013; balance after testing.
+
+## Testing and review policy
+
+Formal independent reviews are optional.
+Verify each task against its acceptance criteria, record actual
+results and limitations, and update the relevant documentation.
+The maintainer authorizes production changes and releases.
+
+When an independent review is performed, preserve its actual
+findings and provenance. Create review records only when needed.
+
+Checks: `git diff --check`; verify links and task IDs/placement; inspect staged files for secrets; run `packwiz refresh` and inspect exact index/manifest changes when managed files change (documentation-only changes must leave pack unchanged). Validate SHA hashes, duplicate project IDs, side, exact game/loader dependencies and licensing. Use isolated Prism smoke/update checks and copied server/world compatibility tests as relevant. Production releases require verified backup/restore, staged health and join, permissions, data persistence, coordinated release activation and rollback plan; no destructive live verification. See [DEVELOPMENT](docs/DEVELOPMENT.md) and [OPERATIONS](docs/OPERATIONS.md).
