@@ -192,14 +192,15 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 ## Ambience and effects
 
 Mostly visual and sound effects that make the world feel alive. Several touch
-the same things, such as falling leaves (Rustling Leaves and Falling Leaves
-Plus), weather (Particle Rain, ImmersiveVFX and Subtle Effects) or fog and sky
+the same things, such as moving grass (Interactive Foliage and Grassier Grass),
+falling leaves (Rustling Leaves and Falling Leaves Plus), weather (Particle Rain, ImmersiveVFX and Subtle Effects) or fog and sky
 (ImmersiveVFX); each one can be tuned or switched off in **Mod Menu**.
 
 | Mod | What it does |
 |---|---|
 | Living Wind | A wind system that moves particles, mobs, foliage, signs and chimes, and adds kites, flags, pinwheels, wind vanes, an anemometer and balloons |
 | Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only)* |
+| Grassier Grass | Flat grass blocks become lush, moving fields of grass; costs some frame rate *(players only)* |
 | Rustling Leaves | Physically simulated falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds |
 | Falling Leaves Plus | Falling leaves that match each tree, with twigs, acorns, cones and more *(players only)* |
 | Weather Glass | Rain drops, snow, frost and condensation on windows *(players only)* |
@@ -332,6 +333,7 @@ changing them later does not overwrite anyone's own settings.
 | WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
 | BetterEnd | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](#known-issues)); from 3.0.0, for new installs | [`config/betterend/client.json`](../config/betterend/client.json) |
+| Cinematic Interactions | `multiplayer.serverHintSeen` | `true` (`false`) | Skips its first-start question about a client-only mode: our server has the mod, so the full mode applies (`clientOnlyMode` stays `false`) | [`config/cinematic-client.json`](../config/cinematic-client.json) |
 
 ### Planned for 3.0.0 (being tested on the live server)
 

@@ -11,6 +11,11 @@ hash = "77768c02b91f14441603938c23f8d78fe512d1a895e5daad64a37299e48e5ceb"
 preserve = true
 
 [[files]]
+file = "config/cinematic-client.json"
+hash = "8d1efc6e2c62a640161b9197c27f929d5ebcde693e55ca2e3e6bb237e905af95"
+preserve = true
+
+[[files]]
 file = "config/gofish/telemetry-config.json"
 hash = "154d144485424366f765f7f33edf632b42b64eae3cc5a83bcffd794d7c03f4ea"
 preserve = true
@@ -498,6 +503,11 @@ metafile = true
 [[files]]
 file = "mods/go-fish-rehooked.pw.toml"
 hash = "88a4b90bf73535fb7c5c0aac90d3c305952d9ce749e370362d960f3a33847578"
+metafile = true
+
+[[files]]
+file = "mods/grassier-grass.pw.toml"
+hash = "2d61f332a2aae5c73bc0ed75ee74227882489ea6bf524cc5e2f5dc3b394f5c3d"
 metafile = true
 
 [[files]]

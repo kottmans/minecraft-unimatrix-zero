@@ -24,8 +24,8 @@ deleted; `world-v1.0.0` is kept.
   Structures & Ruins and Moog's Soaring Structures
 - Travel and gear: Icy's Better Horses, Do a Barrel Roll, Better Nether
   Portals and Elytra Trims; Pulse Trims for players only
-- Slabbed (alpha) and Subtle Effects; Particle Rain and World Alive for
-  players only
+- Slabbed (alpha) and Subtle Effects; Particle Rain, World Alive and Grassier
+  Grass for players only
 - Libraries: Fabric Language Kotlin, Fzzy Config, Modonomicon and CICADA
 
 ### Changed
@@ -36,6 +36,8 @@ deleted; `world-v1.0.0` is kept.
   the terrain; existing installs keep their setting
 - Terralith's Overworld terrain is kept over Wet Sand's copy of the same
   file, so Wet Sand's pre-soaked beaches do not generate
+- New installs skip Cinematic Interactions' first-start question about a
+  client-only mode; the server has the mod, so its full mode is used
 
 ### Not included
 - When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and
