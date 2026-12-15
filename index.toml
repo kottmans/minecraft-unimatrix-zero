@@ -16,6 +16,11 @@ hash = "a26bee438ccd42a4605b22a0ac03680e042cfd1b7ab87f60938d10d27314a2ca"
 preserve = true
 
 [[files]]
+file = "mods/addonslib.pw.toml"
+hash = "d1937ba97ee3263982febcc00434cf7c1caffbd5fa59f28b6bb4c1eed7a29213"
+metafile = true
+
+[[files]]
 file = "mods/animalgarden-alligatorgar.pw.toml"
 hash = "f2d6c7f564690db39c00d150ca261c8878962cdc17075afabddfa2ef8c78508e"
 metafile = true
@@ -341,6 +346,11 @@ hash = "8d2abdc69fb89ed3c3ea67871679db611ff3487b3e3889b78789b02fbea68f79"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
 file = "mods/enchanting-infuser.pw.toml"
 hash = "77f5b82680df08609af63c3d776d152f4e1434bb28442d55a2da252fe0742a7c"
 metafile = true
@@ -348,6 +358,11 @@ metafile = true
 [[files]]
 file = "mods/enchants-plus.pw.toml"
 hash = "fac8e5b7a5c17dd1eb8eff61fef031d3486889f178ce5119b129f3b002059e70"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "776163886f16a283c807b51dc8be1a544c90a4c7eec92a4cc435db71f339a5eb"
 metafile = true
 
 [[files]]
@@ -386,6 +401,11 @@ hash = "6e74b73d14ac89b59b60302377d2784de7eb2061811cc008da886d894631cd1b"
 metafile = true
 
 [[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
+metafile = true
+
+[[files]]
 file = "mods/forge-config-api-port.pw.toml"
 hash = "a5fc0dbca4de67526ac3750775a06befa7ccbcb2cc2e456516c48677f5abe203"
 metafile = true
@@ -411,6 +431,11 @@ hash = "88a4b90bf73535fb7c5c0aac90d3c305952d9ce749e370362d960f3a33847578"
 metafile = true
 
 [[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "640dda7b799a6ac12a7c78878faf1cfcaa5c8bd1bff5135a245c1bb1a968ca44"
+metafile = true
+
+[[files]]
 file = "mods/incendium.pw.toml"
 hash = "8adc4815d4931d414d43ba44433571aead44f38d1e4e462c0e1de25d19f313da"
 metafile = true
@@ -418,6 +443,11 @@ metafile = true
 [[files]]
 file = "mods/iris.pw.toml"
 hash = "6577d3d37ef8fe58587cb9e79216e2c2b6ffb0b8d78e09ee36d1271e7c97984c"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "da92c42765679eaa6ace02c4b5eae83a923e0436f2421b6b5c8a79d52fe83256"
 metafile = true
 
 [[files]]
@@ -433,6 +463,11 @@ metafile = true
 [[files]]
 file = "mods/luckperms.pw.toml"
 hash = "be78c5742d51c99c35416a8860a0466a25d725d955fd8261ea063c37316da66b"
+metafile = true
+
+[[files]]
+file = "mods/macaws-biomes-o-plenty.pw.toml"
+hash = "e7f4d290dbabeff7d2ffee9c61f5ea0a77db114938b9eb61aa95e4b09e3230d8"
 metafile = true
 
 [[files]]
@@ -453,6 +488,11 @@ metafile = true
 [[files]]
 file = "mods/macaws-furniture.pw.toml"
 hash = "188294b63e554179a07568ab380852411856633159e86aa5f2fb3e3d4b60b04f"
+metafile = true
+
+[[files]]
+file = "mods/macaws-holidays.pw.toml"
+hash = "59ad293d3603acd564aa6bff0dfcddf221562b56ffe0c2d0636781aafad9fc8b"
 metafile = true
 
 [[files]]

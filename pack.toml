@@ -1,12 +1,12 @@
 name = "Unimatrix Zero"
 author = "kottmans"
-version = "2.0.0"
+version = "2.1.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "5540bb1623777775caec8605886e88782f85f3f31850c51d3a94ef7607c92386"
+hash = "73e590f0cfde57cf0433f135d1ee1856ba0a8b60da060a87b190368dae53714a"
 
 [versions]
 fabric = "0.20.1"

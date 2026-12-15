@@ -2,6 +2,17 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
+## [2.1.0] - Unreleased
+
+New building blocks and performance mods, on the current world.
+
+### Added
+- Building: Macaw's Holidays and Macaw's Biomes O' Plenty (Macaw's blocks in
+  Biomes O' Plenty woods), with its library AddonsLib
+- Performance: FerriteCore (less memory, clients and server); ImmediatelyFast,
+  Entity Culling and Dynamic FPS (rendering, clients only); Lithium (server
+  ticking, server only)
+
 ## [2.0.0] - 2026-12-14
 
 The RPG expansion, on a fresh world. The 1.0.0 world is retired and kept intact.
