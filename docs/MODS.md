@@ -23,8 +23,8 @@ is updated with each release.
 [Animals](#animals) · [Building and decoration](#building-and-decoration) ·
 [Performance and graphics](#performance-and-graphics) ·
 [Interface and administration](#interface-and-administration) ·
-[Resource pack](#resource-pack) · [Libraries](#libraries) ·
-[Settings we change](#settings-we-change)
+[Resource pack](#resource-pack) · [Optional extras](#optional-extras) ·
+[Libraries](#libraries) · [Settings we change](#settings-we-change)
 
 ## Classes, magic and combat
 
@@ -198,6 +198,17 @@ which ordinary players cannot use.
 | Pack | What it does |
 |---|---|
 | Sparkles | Textures and translations for Incendium and other Stardust Labs mods, and biome names on minimaps *(players only)* |
+
+## Optional extras
+
+Not part of the pack: add them yourself if you like. In Prism, select the
+instance, choose **Edit**, then **Resource packs** or **Shader packs** and
+**Download**. Your own choices are never overwritten by the pack.
+
+| Pack | What it is | Notes |
+|---|---|---|
+| Alacrity | 32× resource pack, the server's preferred look | A player uses it with Solas; version 39 supports 26.3 |
+| Solas Shader | Stylised fantasy shader pack for Iris | A player uses it with Alacrity; version 3.9 supports 26.3 and lists Distant Horizons as compatible. Shaders are demanding: press **K** in game to switch them off |
 
 ## Libraries
 
