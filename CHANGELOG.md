@@ -38,6 +38,10 @@ deleted; `world-v1.0.0` is kept.
   file, so Wet Sand's pre-soaked beaches do not generate
 - New installs skip Cinematic Interactions' first-start question about a
   client-only mode; the server has the mod, so its full mode is used
+- Players no longer download 13 mods their game does not need (about 53 MB):
+  Terralith, Lithostitched, Nullscape, Incendium, Biome Strongholds, the five
+  Epic structure mods, Enchants Plus, Default Skill Trees and Placeholder API
+  now run on the server only
 
 ### Not included
 - When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and

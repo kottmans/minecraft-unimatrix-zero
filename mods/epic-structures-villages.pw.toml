@@ -1,6 +1,6 @@
 name = "Epic Structures Villages"
 filename = "epic-structures-villages-2.0.0.jar"
-side = "both"
+side = "server"
 
 [download]
 url = "https://cdn.modrinth.com/data/4OeMBkiG/versions/hCRa4eFr/epic-structures-villages-2.0.0.jar"

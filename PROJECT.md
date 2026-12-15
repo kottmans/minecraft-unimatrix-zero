@@ -219,6 +219,26 @@ Accepted, 2026-12-15 (maintainer).
 - First used for Weather Glass, Cinematic Interactions, ImmersiveVFX,
   Swinging Hanging Signs and Living Wind (T-022).
 
+### DEC-013 — Players install only what their game needs
+
+Accepted, 2026-12-15 (maintainer).
+
+- A mod goes on players' games (`both` or `client`) only when their game needs
+  it or works noticeably better with it: it adds blocks, items, entities or
+  other registry content the server syncs; it draws something (textures,
+  models, sounds, shaders, particles, screens); it has client code that
+  players benefit from; or a mod players need requires it. Mods that run better
+  with both sides installed stay on both.
+- Everything else is `server`: world generation, structures, data-only mods
+  (enchantments, skill trees, loot) and server libraries, whatever their
+  Modrinth page allows. Text a server-only mod needs on players' screens must
+  come from a client resource (such as Sparkles for Stardust Labs biome names).
+- Check before choosing: the author's client setting, the JAR's assets,
+  entrypoints, client mixins and `environment`, and which client mods depend on
+  it. When a mod moves off players' games, test a join from a game without it
+  before publishing. Procedure: [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
+- First applied in T-025: 13 mods moved to server only.
+
 ## Expansion scope
 
 Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); each still needs compatibility testing. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.

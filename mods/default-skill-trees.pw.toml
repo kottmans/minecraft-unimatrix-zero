@@ -1,6 +1,6 @@
 name = "Default Skill Trees"
 filename = "default_skill_trees-1.1-1.21.9.jar"
-side = "both"
+side = "server"
 
 [download]
 url = "https://cdn.modrinth.com/data/4w7YR25f/versions/qq3rD8sL/default_skill_trees-1.1-1.21.9.jar"

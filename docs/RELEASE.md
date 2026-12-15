@@ -20,7 +20,9 @@ Never move or delete a published tag; release again instead.
 ## Steps
 
 1. **Prepare on `develop`.** Make the approved change, run `packwiz refresh`,
-   review `git diff -- pack.toml index.toml mods/`, set the new `version` in
+   review `git diff -- pack.toml index.toml mods/`, check each new or changed
+   mod's side by [choosing a side](DEVELOPMENT.md#choosing-a-side) (players get
+   only what their game needs), set the new `version` in
    `pack.toml` and add a [CHANGELOG](../CHANGELOG.md) entry. When mods are
    added or removed, or a mod or world setting changes, update the
    [mod list](MODS.md) and its [settings table](MODS.md#settings-we-change).

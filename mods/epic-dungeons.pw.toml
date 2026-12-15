@@ -1,6 +1,6 @@
 name = "Epic Dungeons"
 filename = "Epic Dungeons v1.2.6 (26.3).jar"
-side = "both"
+side = "server"
 
 [download]
 url = "https://cdn.modrinth.com/data/t0YT91nL/versions/NK6Uptyi/Epic%20Dungeons%20v1.2.6%20%2826.3%29.jar"

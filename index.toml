@@ -302,7 +302,7 @@ metafile = true
 
 [[files]]
 file = "mods/biome-strongholds.pw.toml"
-hash = "49a9d2ebf0edd40301c3a38733734d19899a9c597cc3eabfbfd1f78b1176b05d"
+hash = "fb8ec9ed8e84fc2c750b8b025568d1cd391eff15ed2751ea92daad13e02917cc"
 metafile = true
 
 [[files]]
@@ -367,7 +367,7 @@ metafile = true
 
 [[files]]
 file = "mods/default-skill-trees.pw.toml"
-hash = "8bc4931e32bfdffd18ed383876c22e636991fc483934f09f0aa5e4a6785df3ce"
+hash = "c99538b059efe56d0c7a8923adc885e1a5180423644a608ecf39577c4d2f1dab"
 metafile = true
 
 [[files]]
@@ -412,7 +412,7 @@ metafile = true
 
 [[files]]
 file = "mods/enchants-plus.pw.toml"
-hash = "fac8e5b7a5c17dd1eb8eff61fef031d3486889f178ce5119b129f3b002059e70"
+hash = "a8ab6599b5eefcddedc015828fe61d14d705a41e9d1451631bd85b22ec1823df"
 metafile = true
 
 [[files]]
@@ -422,27 +422,27 @@ metafile = true
 
 [[files]]
 file = "mods/epic-dungeons.pw.toml"
-hash = "5543cc69e02db3bcc0d4ae3f78f9265136db8e067db2431701b13f49dec37391"
+hash = "c7276ab788b5c735af8b52ecb1dbe78ab039b23c2d3b9c4ab1e2c01cea0db224"
 metafile = true
 
 [[files]]
 file = "mods/epic-jungle-temples.pw.toml"
-hash = "c19924a72664e4269420864cbd6f2f2e79da6175f0b0a6599a099767e0c834cb"
+hash = "f7a14b775559fa288ef29400ae3cd07945a987dd34969b2b25c891bead1a6cc3"
 metafile = true
 
 [[files]]
 file = "mods/epic-structures-igloo.pw.toml"
-hash = "93d54df26f5cdcbdbdeb83542aa2bbd42fc33576a2a93f788a13733e0c52fbd8"
+hash = "1aecc00769a35bd6850f5dc7deb562b3e1fad33ecd8dc0adbfb9d683c51f091c"
 metafile = true
 
 [[files]]
 file = "mods/epic-structures-villages.pw.toml"
-hash = "cbceda34e56b1fe143ce2026f38a20b661d95cfb9727b2068101b0508da96d39"
+hash = "c114611ab81c165b02a97b3b3852e18e017def7b5ef8dd349a0a74f820c7d506"
 metafile = true
 
 [[files]]
 file = "mods/epic-witch-huts.pw.toml"
-hash = "612a302b9a3d4fcba3adcc32753844bf6554b4c5d4f8ae995389fec88c8a157e"
+hash = "c5d25645ab4ac0dd7d71a4d380d1b1484418fb55cfd46bffe7e727957c37a58e"
 metafile = true
 
 [[files]]
@@ -532,7 +532,7 @@ metafile = true
 
 [[files]]
 file = "mods/incendium.pw.toml"
-hash = "8adc4815d4931d414d43ba44433571aead44f38d1e4e462c0e1de25d19f313da"
+hash = "1ac76bc575e0c33e1b71b399a8e967abaa5d1f2aabf788424c57ea8811fc17fe"
 metafile = true
 
 [[files]]
@@ -547,7 +547,7 @@ metafile = true
 
 [[files]]
 file = "mods/lithostitched.pw.toml"
-hash = "321a4b1dde15950235ac7f7130de7c32fa32fa98fc660e217433f6dc3466ad26"
+hash = "dea442372ddd3477e99711526a1ee67d8502cb861535be937fb1df7c00a05a51"
 metafile = true
 
 [[files]]
@@ -702,7 +702,7 @@ metafile = true
 
 [[files]]
 file = "mods/nullscape.pw.toml"
-hash = "5b6531cb49ccb6d2c07a9cfe992260e5bcfbdf3d8de3a87d58217fba95e277da"
+hash = "aeb3af5723d5e979645709325f52b030b4b3198af83ed2c77d37dfd90b1508f6"
 metafile = true
 
 [[files]]
@@ -722,7 +722,7 @@ metafile = true
 
 [[files]]
 file = "mods/placeholder-api.pw.toml"
-hash = "0b8965916dc556d9707c26dec9df657e6c531e498591444dfbc07fc300b8b853"
+hash = "60d5b5db5628e15a80d71f63d5c56bdc2d7a8dec29c8ce29f4ab20c174bcc602"
 metafile = true
 
 [[files]]
@@ -852,7 +852,7 @@ metafile = true
 
 [[files]]
 file = "mods/terralith.pw.toml"
-hash = "11753ff4740122b98d7b0aae3eccda9a4ff289c23448c7abfd0c8dbc425b10c7"
+hash = "595beba38aa39d2a82da2d050514eab8c88f923175a2ddb70d5a69a65436451d"
 metafile = true
 
 [[files]]

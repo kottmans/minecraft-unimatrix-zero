@@ -53,7 +53,17 @@ PY
 
 This checks only Modrinth project IDs, not internal Fabric mod IDs or other providers. Verify those separately when introduced.
 
-`packwiz modrinth add` also adds or replaces declared dependencies: adding Chimes once raised Fabric API from 0.167.0 to 0.169.4. Read `git status` after every add, revert dependency changes you did not intend, and add a needed library first, at the version you chose, so packwiz finds it present. Side comes from Modrinth's metadata; values packwiz does not know (such as `client_only_server_optional`) become `both`. Set the side from the mod's documentation and its JAR (environment, entrypoints, mixin targets).
+`packwiz modrinth add` also adds or replaces declared dependencies: adding Chimes once raised Fabric API from 0.167.0 to 0.169.4. Read `git status` after every add, revert dependency changes you did not intend, and add a needed library first, at the version you chose, so packwiz finds it present. Side comes from Modrinth's metadata; values packwiz does not know (such as `client_only_server_optional`) become `both`. Set the side yourself, by the rule below.
+
+### Choosing a side
+
+Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013--players-install-only-what-their-game-needs)). For each new mod, and for each mod whose role changes:
+
+1. Read the author's client and server settings (Modrinth `client_side` and `server_side`, or the CurseForge page).
+2. Open the JAR: `environment` and entrypoints in `fabric.mod.json`, client mixin configs, and `assets/` beyond `lang/` (textures, models, blockstates, items, sounds, particles, shaders). Blocks, items or entities registered in code, and network payloads, mean both sides.
+3. Check which mods on players' games depend on it; Fabric Loader refuses to start a game with a missing dependency.
+4. Choose: `client` for players-only effects and tools; `both` when players' games need it or work noticeably better with it; otherwise `server`. World generation, structures and data-only mods (enchantments, skill trees, loot tables) are `server`. Biome and item names for server-only mods must still reach players, for example through the Sparkles resource pack.
+5. When a mod leaves players' games, test a join from a game without it (a boot test with `--join-port`, the test server's whitelist set over its console) before publishing.
 
 ### CurseForge-only mods
 

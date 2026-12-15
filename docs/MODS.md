@@ -60,7 +60,7 @@ you play.
 |---|---|
 | Pufferfish's Skills | Skill trees: earn points by playing and spend them on bonuses |
 | Pufferfish's Attributes | Extra character stats that skills can raise |
-| Default Skill Trees | The general-purpose skill trees for Pufferfish's Skills |
+| Default Skill Trees | The general-purpose skill trees for Pufferfish's Skills *(server only)* |
 | Skill Tree (RPG Series) | Class-themed skill trees that shape how you fight |
 | The Leveling | Weapons and armour gain levels as you fight with them |
 | RpgDifficulty | Mobs grow stronger the farther they are from spawn, and can also scale with time |
@@ -71,7 +71,7 @@ you play.
 | Mod | What it does |
 |---|---|
 | Enchanting Infuser | A new enchanting table: choose your enchantments at fair prices, without the randomness |
-| Enchants Plus | 20 vanilla-style enchantments and 5 new curses |
+| Enchants Plus | 20 vanilla-style enchantments and 5 new curses *(server only)* |
 | Lootr | Loot chests are per player, so everyone gets their own loot from each chest |
 | DragonLoot | Better rewards for defeating the Ender Dragon |
 
@@ -81,19 +81,19 @@ you play.
 
 | Mod | What it does |
 |---|---|
-| Terralith | Almost 100 new biomes, from realistic to lightly fantastical, built from vanilla blocks |
+| Terralith | Almost 100 new biomes, from realistic to lightly fantastical, built from vanilla blocks *(server only)* |
 | Biomes O' Plenty | More than 50 new biomes with new trees, flowers and plants |
 | Wilder Wild | Overhauls existing biomes, with new mobs, trees and more |
 | Wilder Flowers | Wildflowers, clover patches and flower garlands |
 | Countered's Terrain Slabs | Smoother terrain, with natural slabs on slopes |
 | Wet Sand | Sand next to water slowly turns wet; wet sand does not fall and grows sugar cane without water nearby. Its pre-soaked beaches are switched off to keep Terralith's terrain (see [settings](#planned-for-300-being-tested-on-the-live-server)) |
-| Biome Strongholds | Strongholds that change with the biome, with new layouts and challenges |
+| Biome Strongholds | Strongholds that change with the biome, with new layouts and challenges *(server only)* |
 
 ### Nether
 
 | Mod | What it does |
 |---|---|
-| Incendium | Nether biome overhaul with tough structures, unique weapons and tricky mobs |
+| Incendium | Nether biome overhaul with tough structures, unique weapons and tricky mobs *(server only)* |
 | Moog's Nether Structures | Many vanilla-style Nether structures with loot and enemies *(server only)* |
 
 ### End
@@ -101,7 +101,7 @@ you play.
 | Mod | What it does |
 |---|---|
 | BetterEnd | New End biomes, mobs and mysterious rituals |
-| Nullscape | Reshapes the End into surreal, alien terrain |
+| Nullscape | Reshapes the End into surreal, alien terrain *(server only)* |
 | Moog's End Structures | Vanilla-style structures that bring the End to life *(server only)* |
 
 ### The Sift
@@ -114,10 +114,10 @@ you play.
 
 | Mod | What it does |
 |---|---|
-| Epic Dungeons | Dungeons of various sizes and rarities |
-| Epic Jungle Temples | Sprawling jungle temples |
-| Epic Witch Huts | Replaces witch huts with more beautiful ones |
-| Epic Structures Igloo | Cozy igloos of various sizes; large ones hide an underground room |
+| Epic Dungeons | Dungeons of various sizes and rarities *(server only)* |
+| Epic Jungle Temples | Sprawling jungle temples *(server only)* |
+| Epic Witch Huts | Replaces witch huts with more beautiful ones *(server only)* |
+| Epic Structures Igloo | Cozy igloos of various sizes; large ones hide an underground room *(server only)* |
 | Moog's Voyager Structures | Over a hundred vanilla-style Overworld structures to discover *(server only)* |
 | Moog's Soaring Structures | Vanilla-style floating islands full of loot, mobs and dungeons *(server only)* |
 | Dungeons and Taverns | Dungeons, taverns and many other structures to find while exploring, including jungle and swamp villages |
@@ -129,7 +129,7 @@ you play.
 |---|---|
 | Village Quest | Villages become RPG communities: NPCs, quests, growing settlements, regional trade and diplomacy |
 | MCA Reborn | Villagers you can talk to, befriend, marry and start a family with |
-| Epic Structures Villages | Replaces villages with sprawling medieval towns and cities |
+| Epic Structures Villages | Replaces villages with sprawling medieval towns and cities *(server only)* |
 | Chef's Delight | Two new villager professions: Chef and Cook |
 
 ## Food, farming and fishing
@@ -294,11 +294,11 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Fusion (Connected Textures) | Rechiseled |
 | Fzzy Config | Subtle Effects |
 | GlitchCore | Biomes O' Plenty, Macaw's Biomes O' Plenty |
-| Lithostitched | Terralith |
+| Lithostitched | Terralith *(server only)* |
 | MidnightLib | Countered's Terrain Slabs |
 | Modonomicon | Icy's Better Horses (its guide book) |
 | Moog's Structure Lib | Moog's Voyager, Soaring, Nether and End Structures *(server only)* |
-| Placeholder API | Mod Menu |
+| Placeholder API | No mod here requires it; a server-side text library *(server only)* |
 | Player Animation Library | Better Combat, Combat Roll, Spell Engine |
 | Puzzles Lib | Enchanting Infuser, Falling Leaves Plus |
 | Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics, Skill Tree) |
