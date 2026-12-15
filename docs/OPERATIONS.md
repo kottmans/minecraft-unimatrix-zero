@@ -183,7 +183,7 @@ The public Git repository contains pack metadata and deliberately selected confi
 | Public Minecraft | `mc.unimatrixzero.world` | Joined successfully without an explicit port |
 | Local Minecraft | `<PICARD_LAN_IP>:25565` | Previously joined successfully; actual IP kept in private notes |
 | Apex Minecraft alias | `unimatrixzero.world` | Previously worked; not retested after DNS migration |
-| Pack distribution | `https://pack.unimatrixzero.world/pack.toml` | Legacy Pages hostname; TLS not yet valid at last check; not used by the release selector |
+| Pack distribution | `https://pack.unimatrixzero.world/pack.toml` | Legacy Pages hostname serving `main`; HTTPS valid and enforced since 2026-12-14; not used by the release selector |
 | GitHub Pages default URL | `https://kottmans.github.io/minecraft-unimatrix-zero/pack.toml` | Initially verified; may redirect to custom domain now |
 
 Use the verified public Minecraft subdomain, not the pack distribution hostname, in the multiplayer server list. LAN clients can bypass Playit by using the reserved LAN address of Picard. Keep the exact LAN IP and router reservation details privately; verify them through Unraid/router administration.
@@ -221,9 +221,9 @@ An SRV target and port may differ from the local Minecraft port; use the returne
 
 ### 4.4 Pack HTTPS troubleshooting
 
-The last diagnostic on 2026-12-14 returned HTTP 200 for the custom pack URL over plain HTTP, but HTTPS failed with a certificate hostname mismatch. Both Cloudflare nameservers and public recursive resolvers returned the correct CNAME. No parent DS record was found, and the CAA lookup through the CNAME permitted Let's Encrypt. GitHub's completed health response nevertheless reported `dns_resolves: false`, `InvalidDNSError` and `caa_error: Dnsruby::NXDomain`.
+**Resolved 2026-12-14 (T-006).** About a day after the nameserver move, the Pages health check reported the domain valid and HTTPS-eligible, but no certificate had been requested. Removing and re-adding the custom domain once (Pages settings or `PUT repos/kottmans/minecraft-unimatrix-zero/pages` with `cname`) triggered a Let's Encrypt certificate within a minute; **Enforce HTTPS** is on, and the edge served it consistently after about ten minutes. The original diagnosis follows. The first diagnostic on 2026-12-14 returned HTTP 200 for the custom pack URL over plain HTTP, but HTTPS failed with a certificate hostname mismatch. Both Cloudflare nameservers and public recursive resolvers returned the correct CNAME. No parent DS record was found, and the CAA lookup through the CNAME permitted Let's Encrypt. GitHub's completed health response nevertheless reported `dns_resolves: false`, `InvalidDNSError` and `caa_error: Dnsruby::NXDomain`.
 
-Stale resolver/delegation or negative caching after the nameserver migration is a hypothesis, not a confirmed root cause. The current working configuration was left in place. Do not repeatedly reset the custom domain or disable TLS verification.
+Stale resolver/delegation or negative caching after the nameserver migration was the cause: it cleared within a day. The current working configuration was left in place. Do not repeatedly reset the custom domain or disable TLS verification.
 
 ```bash
 dig @serenity.ns.cloudflare.com pack.unimatrixzero.world CNAME +norecurse
@@ -406,7 +406,7 @@ To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `releas
 "$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-commit.txt?ref=main"
 ```
 
-The development instance uses the development selector ([release selector instructions](DEVELOPMENT.md#release-selector)). Do not point any profile at the custom distribution URL while its HTTPS is invalid.
+The development instance uses the development selector ([release selector instructions](DEVELOPMENT.md#release-selector)). Do not point profiles at the custom distribution URL: it serves the `main` branch rather than an immutable release.
 
 ### 7.2 Version changes and personal files
 
@@ -528,7 +528,7 @@ v1.0.0 needed no deployment, because production's live JARs already matched its 
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-At last check, HTTPS validation remained unresolved (section 4.4). Version 2.0.0 is released and deployed, and stable clients follow it; follow-ups are in T-016. The current production server deliberately remains on its existing 26.3 Fabric baseline. Preserve normal survival permissions and the existing world; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.0.0 is released and deployed on Minecraft 26.3 / Fabric 0.20.1, and stable clients follow it; follow-ups are in T-016. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

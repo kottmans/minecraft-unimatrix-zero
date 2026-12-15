@@ -2,12 +2,6 @@
 
 Unfinished work only. See [completed tasks](COMPLETED_TASKS.md) for historical evidence. Owner is Maintainer / assigned capability role unless stated otherwise. Sequence by dependencies; scope changes require approval. Establish exact review base before implementation; no implied permission to publish or modify production.
 
-## T-006 — Resolve pack hostname HTTPS
-
-Status: Blocked (external DNS validation at last check) | Priority: Medium | Risk: Medium
-
-Scope: [OPERATIONS](docs/OPERATIONS.md#44-pack-https-troubleshooting). Retest GitHub health and certificate, resolve NXDOMAIN diagnostic without disrupting game delegation; require successful TLS verification and enforce HTTPS, or retire the hostname. Does not gate T-009 or stable cutover ([DEC-008](PROJECT.md#dec-008--release-gating-and-fabric-launcher-pin)). No insecure bypass.
-
 ## T-016 — Follow up the v2.0.0 release
 
 Status: Proposed | Priority: High | Risk: Medium | Depends on: T-011

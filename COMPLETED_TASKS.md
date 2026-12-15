@@ -365,3 +365,30 @@ Scope was custom peaceful profession progression with Pufferfish's Skills,
 including XP triggers, caps, balance and multiplayer tests. The maintainer chose
 to use the skill trees shipped with v2.0.0 (Default Skill Trees and Skill Tree
 (RPG Series)) instead. No design work was done; the task can be reopened.
+
+## T-006 — Resolve pack hostname HTTPS
+
+Status: Complete (bounded implementation verification) | Completed: 2026-12-14 | Owner: Maintainer
+
+Scope: [OPERATIONS §4.4](docs/OPERATIONS.md#44-pack-https-troubleshooting):
+valid, enforced HTTPS for `pack.unimatrixzero.world` without disturbing the
+Playit delegation of `mc`, or retiring the hostname. No insecure bypass.
+
+On retest, authoritative and public resolvers returned the `pack` CNAME to
+`kottmans.github.io`, with no DS record and no CAA restriction. GitHub's Pages
+health check, which earlier reported `dns_resolves: false`, `InvalidDNSError`
+and a CAA NXDomain, now reported `dns_resolves: true`, `is_valid: true` and
+`is_https_eligible: true`, confirming the earlier failure was stale DNS caching
+after the nameserver move. Pages still had no certificate (`https_certificate:
+null`) because none had been requested while DNS failed. With the maintainer's
+approval the custom domain was removed and re-added through the Pages API; the
+certificate went from `authorization_pending` to `approved` within about a
+minute (Let's Encrypt, `CN=pack.unimatrixzero.world`, expires 2027-03-14,
+renewed by GitHub). **Enforce HTTPS** was then enabled. After the edge rollout,
+ten consecutive checks returned 200 over HTTPS for `pack.toml` and `index.toml`
+and 301 from HTTP to HTTPS; both files matched `main`. The `mc` delegation was
+not touched.
+
+Limits: the hostname remains a legacy surface serving the `main` branch, not an
+immutable release; clients keep using the API selector. Independent review not
+required under the DEC-005 amendment.
