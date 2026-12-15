@@ -32,10 +32,16 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
-ALLOWED_DOWNLOAD_HOSTS = frozenset({"cdn.modrinth.com"})
-SUPPORTED_HASHES = {"sha256": 64, "sha512": 128}
+MODRINTH_HOST = "cdn.modrinth.com"
+# CurseForge files are resolved from their pinned file ID; edge.forgecdn.net redirects here.
+CURSEFORGE_HOST = "mediafilez.forgecdn.net"
+ALLOWED_DOWNLOAD_HOSTS = frozenset({MODRINTH_HOST, CURSEFORGE_HOST})
+SUPPORTED_HASHES = {"sha1": 40, "sha256": 64, "sha512": 128}
+# URL entries must use a strong hash; packwiz pins CurseForge files by the SHA-1 CurseForge publishes.
+URL_HASHES = frozenset({"sha256", "sha512"})
+CURSEFORGE_HASHES = frozenset({"sha1"})
 SIDES = frozenset({"both", "server", "client"})
 SERVER_SIDES = frozenset({"both", "server"})
 # Mod IDs supplied by Fabric Loader itself rather than by a JAR in mods/.
@@ -44,6 +50,8 @@ MANIFEST_NAME = "server-manifest.json"
 SUMS_NAME = "SHA512SUMS"
 USER_AGENT = "Unimatrix-Zero-ServerStaging/1.0"
 MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
+HEALTH_ATTEMPTS = 7
+HEALTH_RETRY_SECONDS = 5
 DEFAULT_IMAGE = "docker.io/itzg/minecraft-server:java25"
 HEX = re.compile(r"[0-9a-f]+")
 
@@ -97,16 +105,25 @@ def load_toml(data: bytes, label: str) -> dict:
         raise StagingError(f"{label}: invalid TOML: {error}") from error
 
 
-def check_download_url(url: object) -> str:
+def check_download_url(url: object, hosts: frozenset[str] = ALLOWED_DOWNLOAD_HOSTS) -> str:
     try:
         parts = urlsplit(url) if isinstance(url, str) else None
         port = parts.port if parts else None
     except ValueError:
         parts = None
-    if (parts is None or parts.scheme != "https" or parts.hostname not in ALLOWED_DOWNLOAD_HOSTS
+    if (parts is None or parts.scheme != "https" or parts.hostname not in hosts
             or parts.username or parts.password or port not in (None, 443)):
         raise StagingError(f"download URL is not an allowed HTTPS host: {url!r}")
     return url
+
+
+def positive_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def curseforge_url(file_id: int, filename: str) -> str:
+    """CurseForge's CDN path for a file: /files/<id // 1000>/<id % 1000>/<name>."""
+    return f"https://{CURSEFORGE_HOST}/files/{file_id // 1000}/{file_id % 1000}/{quote(filename)}"
 
 
 def parse_metadata(path: PurePosixPath, data: bytes, suffix: str = ".jar") -> dict:
@@ -114,21 +131,38 @@ def parse_metadata(path: PurePosixPath, data: bytes, suffix: str = ".jar") -> di
     side = meta.get("side")
     if side not in SIDES:
         raise StagingError(f"{path}: unknown side {side!r}")
+    filename = safe_filename(meta.get("filename"), suffix)
     download = meta.get("download") or {}
-    if download.get("mode", "url") != "url":
-        raise StagingError(f"{path}: unsupported download mode {download.get('mode')!r}")
     fmt = download.get("hash-format")
-    modrinth = (meta.get("update") or {}).get("modrinth") or {}
+    update = meta.get("update") or {}
+    modrinth = update.get("modrinth") or {}
+    curseforge = update.get("curseforge") or {}
+    mode = download.get("mode", "url")
+    if mode == "url":
+        if fmt not in URL_HASHES:
+            raise StagingError(f"{path}: unsupported hash format {fmt!r} for a URL download")
+        url = check_download_url(download.get("url"), frozenset({MODRINTH_HOST}))
+        curseforge = {}
+    elif mode == "metadata:curseforge":
+        if fmt not in CURSEFORGE_HASHES:
+            raise StagingError(f"{path}: unsupported hash format {fmt!r} for a CurseForge download")
+        if not (positive_int(curseforge.get("project-id")) and positive_int(curseforge.get("file-id"))):
+            raise StagingError(f"{path}: CurseForge metadata needs a numeric project-id and file-id")
+        url = curseforge_url(curseforge["file-id"], filename)
+    else:
+        raise StagingError(f"{path}: unsupported download mode {mode!r}")
     return {
         "metadata": str(path),
         "name": meta.get("name", ""),
-        "filename": safe_filename(meta.get("filename"), suffix),
+        "filename": filename,
         "side": side,
-        "url": check_download_url(download.get("url")),
+        "url": url,
         "hash_format": fmt,
         "hash": expect_hash(download.get("hash"), fmt, str(path)),
         "modrinth_project": modrinth.get("mod-id"),
         "modrinth_version": modrinth.get("version"),
+        "curseforge_project": curseforge.get("project-id"),
+        "curseforge_file": curseforge.get("file-id"),
     }
 
 
@@ -191,6 +225,7 @@ def plan_release(read, tree_paths: list[str]) -> dict:
         raise StagingError("metadata missing from the index (run packwiz refresh): " + ", ".join(unindexed))
     reject_duplicates(server, "filename", "server filename")
     reject_duplicates(server + excluded, "modrinth_project", "Modrinth project")
+    reject_duplicates(server + excluded, "curseforge_project", "CurseForge project")
     return {
         "pack": {
             "name": pack.get("name", ""),
@@ -450,6 +485,8 @@ def command_stage(args: argparse.Namespace) -> int:
                 "url": record["url"],
                 "modrinth_project": record["modrinth_project"],
                 "modrinth_version": record["modrinth_version"],
+                "curseforge_project": record["curseforge_project"],
+                "curseforge_file": record["curseforge_file"],
                 "fabric_id": info["id"] if info else None,
                 "fabric_version": info["version"] if info else None,
                 "environment": info["environment"] if info else None,
@@ -802,8 +839,15 @@ def command_boot_test(args: argparse.Namespace) -> int:
             record(f"{label}: server ready", False, str(error), required)
             return False
         record(f"{label}: server ready", True, f"{seconds}s", required)
-        health = podman("exec", name, "mc-health", check=False)
-        record(f"{label}: mc-health", health.returncode == 0, health.stdout.strip()[-200:], required)
+        # A fresh world can refuse status pings for a few seconds after "Done"
+        # (about 2 s with v3.0.0's mods); a server that never answers still fails.
+        for attempt in range(1, HEALTH_ATTEMPTS + 1):
+            health = podman("exec", name, "mc-health", check=False)
+            if health.returncode == 0 or attempt == HEALTH_ATTEMPTS:
+                break
+            time.sleep(HEALTH_RETRY_SECONDS)
+        record(f"{label}: mc-health", health.returncode == 0,
+               f"{health.stdout.strip()[-200:]} (attempt {attempt})", required)
         players = podman("exec", name, "rcon-cli", "list", check=False)
         record(f"{label}: console (rcon-cli list)", players.returncode == 0, players.stdout.strip(), required)
         matched = not any(compare(baseline, hash_mods_dir(data / "mods")))

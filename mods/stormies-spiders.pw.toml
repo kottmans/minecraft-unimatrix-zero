@@ -1,0 +1,13 @@
+name = "Stormie's Spiders"
+filename = "stormiespiders-fabric-26.3-3.3.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3dsI6Hle/versions/rXVDOFVt/stormiespiders-fabric-26.3-3.3.3.jar"
+hash-format = "sha512"
+hash = "ee22ed1a52fa9608c34bc8fea3b1f88e20dcef87448d8e4af12fdff0988717843b6dcedca0b4db9bafeb586bb9d3eae0d40ed2528e005b1f353cef2cfbf2d0fd"
+
+[update]
+[update.modrinth]
+mod-id = "3dsI6Hle"
+version = "rXVDOFVt"

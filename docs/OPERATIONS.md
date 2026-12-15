@@ -495,7 +495,7 @@ A backup is not proven until it restores. Compute the archive's SHA-256 on Picar
 
 The release steps are in [RELEASE](RELEASE.md); these are the checks behind them.
 
-- Stage the exact release commit with `staging.py stage` (server-side JARs verified against pinned SHA-512, static dependency and side checks) and pass `boot-test` with the image digest intended for production. Before changing production, compare its JARs with the previous release manifest using `verify --listing`. Do not download over the live `mods/` directory.
+- Stage the exact release commit with `staging.py stage` (server-side JARs verified against their pinned hashes: SHA-512 for Modrinth, SHA-1 for CurseForge; static dependency and side checks) and pass `boot-test` with the image digest intended for production. Before changing production, compare its JARs with the previous release manifest using `verify --listing`. Do not download over the live `mods/` directory.
 - Test a clean world and a separate copy of production; protect the live world during world-generation changes, mod removals and registry migrations.
 - Verify startup, existing chunks, inventories, dimensions, permissions, gameplay, restart persistence and multiplayer from a matching client.
 - During a maintenance window, back up production, stop it, apply the approved files and config migrations, restart and verify health and actual multiplayer.

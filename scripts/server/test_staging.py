@@ -22,6 +22,14 @@ def metadata(filename, side="both", url=None, project="P1", hash_value=H512):
             f'[update.modrinth]\nmod-id = "{project}"\nversion = "V"\n').encode()
 
 
+def cf_metadata(filename, side="both", project=11, file_id="9345442", fmt="sha1", hash_value="b" * 40,
+                mode="metadata:curseforge"):
+    """packwiz's CurseForge form: no URL, the file pinned by ID and SHA-1."""
+    return (f'name = "{filename}"\nfilename = "{filename}"\nside = "{side}"\n\n'
+            f'[download]\nhash-format = "{fmt}"\nhash = "{hash_value}"\nmode = "{mode}"\n\n'
+            f'[update]\n[update.curseforge]\nfile-id = {file_id}\nproject-id = {project}\n').encode()
+
+
 def pack(files, extra_index="", tree_extra=(), versions='minecraft = "26.3"\nfabric = "0.20.1"\n'):
     """Build a read() callable and tree listing for a synthetic commit."""
     contents = dict(files)
@@ -82,6 +90,49 @@ class PlanReleaseTest(unittest.TestCase):
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar")})
         with self.assertRaisesRegex(StagingError, "does not match index.toml"):
             staging.plan_release(lambda p: metadata("b.jar") if p == "mods/a.pw.toml" else read(p), tree)
+
+    def test_curseforge_metadata_resolves_pinned_cdn_url(self):
+        name = "Cinematic Interaction-Fabric-26.3-0.18.30.jar"
+        read, tree = pack({"mods/c.pw.toml": cf_metadata(name, project=1743441),
+                           "mods/w.pw.toml": cf_metadata("w.jar", "client", project=1757481, file_id="9613436")})
+        plan = staging.plan_release(read, tree)
+        [record] = plan["server"]
+        self.assertEqual(record["url"], "https://mediafilez.forgecdn.net/files/9345/442/"
+                                        "Cinematic%20Interaction-Fabric-26.3-0.18.30.jar")
+        self.assertEqual((record["hash_format"], record["hash"]), ("sha1", "b" * 40))
+        self.assertEqual((record["curseforge_project"], record["curseforge_file"]), (1743441, 9345442))
+        self.assertIsNone(record["modrinth_project"])
+        self.assertEqual([r["filename"] for r in plan["excluded"]], ["w.jar"])
+
+    def test_rejects_malformed_curseforge_metadata(self):
+        cases = {
+            "numeric project-id and file-id": [cf_metadata("a.jar", file_id='"9345442"'),
+                                               cf_metadata("a.jar", file_id="0"),
+                                               cf_metadata("a.jar", project="true")],
+            "hash format 'sha512' for a CurseForge": [cf_metadata("a.jar", fmt="sha512", hash_value=H512)],
+            "malformed sha1": [cf_metadata("a.jar", hash_value="b" * 39)],
+            "unsupported download mode": [cf_metadata("a.jar", mode="metadata:other")],
+        }
+        for message, entries in cases.items():
+            for entry in entries:
+                read, tree = pack({"mods/a.pw.toml": entry})
+                with self.assertRaisesRegex(StagingError, message):
+                    staging.plan_release(read, tree)
+
+    def test_url_downloads_still_need_modrinth_and_a_strong_hash(self):
+        read, tree = pack({"mods/a.pw.toml": metadata("a.jar", url="https://mediafilez.forgecdn.net/files/1/2/a.jar")})
+        with self.assertRaisesRegex(StagingError, "allowed HTTPS host"):
+            staging.plan_release(read, tree)
+        weak = metadata("a.jar").replace(b'"sha512"', b'"sha1"').replace(H512.encode(), b"b" * 40)
+        read, tree = pack({"mods/a.pw.toml": weak})
+        with self.assertRaisesRegex(StagingError, "hash format 'sha1' for a URL"):
+            staging.plan_release(read, tree)
+
+    def test_rejects_duplicate_curseforge_projects(self):
+        read, tree = pack({"mods/a.pw.toml": cf_metadata("a.jar", project=7),
+                           "mods/b.pw.toml": cf_metadata("b.jar", "client", project=7)})
+        with self.assertRaisesRegex(StagingError, "duplicate CurseForge project 7"):
+            staging.plan_release(read, tree)
 
     def test_rejects_disallowed_download_urls(self):
         for url in ("https://example.com/a.jar", "http://cdn.modrinth.com/a.jar",

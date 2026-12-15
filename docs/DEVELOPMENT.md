@@ -53,6 +53,18 @@ PY
 
 This checks only Modrinth project IDs, not internal Fabric mod IDs or other providers. Verify those separately when introduced.
 
+`packwiz modrinth add` also adds or replaces declared dependencies: adding Chimes once raised Fabric API from 0.167.0 to 0.169.4. Read `git status` after every add, revert dependency changes you did not intend, and add a needed library first, at the version you chose, so packwiz finds it present. Side comes from Modrinth's metadata; values packwiz does not know (such as `client_only_server_optional`) become `both`. Set the side from the mod's documentation and its JAR (environment, entrypoints, mixin targets).
+
+### CurseForge-only mods
+
+Use CurseForge only for mods not published on Modrinth ([DEC-012](../PROJECT.md#dec-012--curseforge-only-mods)). Pin the project and file:
+
+```bash
+packwiz curseforge add --addon-id 1757481 --file-id 9613436
+```
+
+CurseForge entries have no URL; they record `project-id`, `file-id` and a SHA-1. packwiz writes `side = "both"` for them, so set the side yourself, and answer no to its dependency prompt when the pack already has the library from Modrinth (it would add a second copy). Before committing, prove that players' launcher can fetch the file: serve a scratch pack containing only the new entries (`python3 -m http.server --bind 127.0.0.1`) and run `java -Djava.awt.headless=true -jar packwiz-installer-bootstrap.jar -g http://127.0.0.1:PORT/pack.toml` in an empty folder; it must report each file as downloaded, not ask for a manual download. Staging checks that CurseForge project IDs are unique.
+
 ## Reproducible client synchronization
 
 Mutable raw branch URLs demonstrated separate cached responses. Comparing just pack.toml and index.toml is useful but not enough to certify all files. Use an exact published commit for tests. A development Prism pre-launch command uses the instance Java, bootstrap and URL; see operations for actual configuration. Do not change stable instance or production. With Minecraft closed, standalone installation can isolate installer behavior from the game:
@@ -166,8 +178,12 @@ python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
 `stage` reads `pack.toml`, `index.toml` and metadata from the commit, not the
 working tree, and fails closed. Index and metadata hashes must match. The pack
 must pin exactly Minecraft and Fabric, and every `.pw.toml` must be indexed.
-Downloads must be HTTPS from `cdn.modrinth.com`, filenames plain `.jar` names,
-and Modrinth projects and Fabric mod IDs unique. Client-only resource and shader
+URL downloads must be HTTPS from `cdn.modrinth.com` with a SHA-256 or SHA-512
+hash. CurseForge entries (`mode = "metadata:curseforge"`) need numeric project
+and file IDs and a SHA-1; staging downloads them from
+`https://mediafilez.forgecdn.net/files/<file-id / 1000>/<file-id % 1000>/<name>`.
+Filenames must be plain `.jar` names, and Modrinth projects, CurseForge projects
+and Fabric mod IDs unique. Client-only resource and shader
 packs (`resourcepacks/`, `shaderpacks/`) and checked `config/` files are allowed
 but never enter the server artifact; other locations are rejected. It selects
 `both` and `server` entries and verifies each download against its pinned
@@ -195,8 +211,10 @@ and an enforced, empty whitelist. No ports are published and no mod-download
 variables are set. Containers are named `uz-staging-*`, labelled
 `unimatrix-zero.staging=true`, use `--userns=keep-id`, an SELinux-private volume
 and a memory limit of heap plus 2 GiB, and are removed afterwards. Required
-checks for the first boot and a restart: server ready, `mc-health`, console via
-`rcon-cli`, mods directory unchanged, and clean stop with world save. The first
+checks for the first boot and a restart: server ready, `mc-health` (retried
+every 5 seconds, up to 7 tries, since a new world can refuse status pings for
+about 2 seconds after "Done"), console via `rcon-cli`, mods directory unchanged,
+and clean stop with world save. The first
 boot must also load every staged Fabric mod ID. A final restart with
 `--network=none` is informational. `--fabric-launcher VERSION` sets
 `FABRIC_LAUNCHER_VERSION`. Unset mirrors production, whose image asks

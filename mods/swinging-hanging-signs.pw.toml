@@ -1,0 +1,13 @@
+name = "Swinging Hanging Signs"
+filename = "swingingsigns-1.0.1-mc26.3.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "52880d244098ee659b2dd376edf1925c48048b30"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9421567
+project-id = 1747756

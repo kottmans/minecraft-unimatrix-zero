@@ -12,7 +12,9 @@ Most mods run on both your game and the server. A few run only on one side:
   installing them.
 
 Exact versions and download hashes are in the `mods/*.pw.toml` files. This list
-is updated with each release.
+is updated with each release. Most mods come from Modrinth. Five are published
+only on CurseForge, and the launcher fetches them from there: Weather Glass,
+Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and Living Wind.
 
 **Contents:** [Classes, magic and combat](#classes-magic-and-combat) ·
 [Character progression](#character-progression) ·
@@ -20,7 +22,9 @@ is updated with each release.
 [World generation](#world-generation) · [Structures](#structures) ·
 [Villages and villagers](#villages-and-villagers) ·
 [Food, farming and fishing](#food-farming-and-fishing) ·
-[Animals](#animals) · [Building and decoration](#building-and-decoration) ·
+[Animals and mobs](#animals-and-mobs) ·
+[Building and decoration](#building-and-decoration) ·
+[Ambience and effects](#ambience-and-effects) ·
 [Performance and graphics](#performance-and-graphics) ·
 [Interface and administration](#interface-and-administration) ·
 [Resource pack](#resource-pack) · [Optional extras](#optional-extras) ·
@@ -81,6 +85,7 @@ you play.
 | Wilder Wild | Overhauls existing biomes, with new mobs, trees and more |
 | Wilder Flowers | Wildflowers, clover patches and flower garlands |
 | Countered's Terrain Slabs | Smoother terrain, with natural slabs on slopes |
+| Wet Sand | Sand next to water slowly turns wet; wet sand does not fall and grows sugar cane without water nearby. Its pre-soaked beaches are switched off to keep Terralith's terrain (see [settings](#planned-for-300-being-tested-on-the-live-server)) |
 | Biome Strongholds | Strongholds that change with the biome, with new layouts and challenges |
 
 ### Nether
@@ -97,6 +102,12 @@ you play.
 | BetterEnd | New End biomes, mobs and mysterious rituals |
 | Nullscape | Reshapes the End into surreal, alien terrain |
 | Moog's End Structures | Vanilla-style structures that bring the End to life *(server only)* |
+
+### The Sift
+
+| Mod | What it does |
+|---|---|
+| Mielon's The Sift | A strange new dimension of ichor, sculk, ancient life and resonant souls. Blow a goat horn in the centre of an Ancient City to open the way in |
 
 ## Structures
 
@@ -127,7 +138,7 @@ you play.
 | Cooking for Blockheads | A kitchen you build from blocks, which shows what you can cook with what you have |
 | Go Fish Rehooked | Fishing becomes a progression system that spans every dimension |
 
-## Animals
+## Animals and mobs
 
 Animal Garden adds 37 real-world species, each as its own small mod.
 
@@ -146,6 +157,10 @@ red river hog, sea otter, snow leopard, springhare and sugar glider. Meerkats,
 mice and sea otters fight to protect you. Owls can rest on your shoulder,
 vicuñas can be sheared, and pink fairy armadillos help you find suspicious
 blocks for archaeology. Bull sharks and crocodiles are dangerous.
+
+| Mod | What it does |
+|---|---|
+| Stormie's Spiders | Spiders really climb walls and ceilings and hunt more cleverly |
 
 ## Building and decoration
 
@@ -167,6 +182,28 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 | Beautify: Refabricated | Vanilla-style decorations to spice up your builds |
 | Rechiseled | Chisel blocks into decorative variants with connected textures |
 | DarkPaintings | More paintings |
+| Chimes | Wind chimes in several materials that play softly in the wind |
+
+## Ambience and effects
+
+Mostly visual and sound effects that make the world feel alive. Several touch
+the same things, such as falling leaves (Rustling Leaves and Falling Leaves
+Plus) or fog and sky (ImmersiveVFX); each one can be tuned or switched off in
+**Mod Menu**.
+
+| Mod | What it does |
+|---|---|
+| Living Wind | A wind system that moves particles, mobs, foliage, signs and chimes, and adds kites, flags, pinwheels, wind vanes, an anemometer and balloons |
+| Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only)* |
+| Rustling Leaves | Physically simulated falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds |
+| Falling Leaves Plus | Falling leaves that match each tree, with twigs, acorns, cones and more *(players only)* |
+| Weather Glass | Rain drops, snow, frost and condensation on windows *(players only)* |
+| ImmersiveVFX | Reworks the atmosphere of each biome and dimension: fog, light, auroras, sandstorms and heavy rain. In alpha; its author does not support Iris shader packs, so expect it to behave differently with a shader on *(players only)* |
+| Particle Interactions | Particles for more actions, such as placing blocks or stripping logs *(players only)* |
+| Ripple | Particles react to mobs and players moving through them *(players only)* |
+| Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only)* |
+| Cinematic Interactions | Crafting tables, furnaces, anvils and other workstations become hands-on, animated first-person scenes |
+| AFK Cinematics | Slow cinematic camera shots while you are away from the keyboard *(players only)* |
 
 ## Performance and graphics
 
@@ -187,6 +224,7 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 |---|---|
 | Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only)* |
 | Xaero's World Map | A full-screen map of everywhere you have explored *(players only)* |
+| 3D Maps | Maps in item frames show the terrain in 3D, with adjustable style |
 | Mod Menu | An in-game list of installed mods, with their settings *(players only)* |
 | LuckPerms | Permission groups that decide who can use which commands *(server only)* |
 | Vanilla Permissions | Lets LuckPerms control Minecraft's own commands *(server only)* |
@@ -229,8 +267,9 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Bundle API | Archers, Runes |
 | Cloth Config | Beautify, Better Combat, Combat Roll, DragonLoot, Nameplate, RpgDifficulty, Spell Engine |
 | Delight Lib | More Delight |
-| Forge Config API Port | Enchanting Infuser, Puzzles Lib |
+| Forge Config API Port | Enchanting Infuser, Falling Leaves Plus, ImmersiveVFX, Puzzles Lib, Rustling Leaves |
 | FrozenLib | Wilder Wild |
+| GeckoLib | Mielon's The Sift |
 | Fusion (Connected Textures) | Rechiseled |
 | GlitchCore | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | Lithostitched | Terralith |
@@ -238,14 +277,15 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Moog's Structure Lib | Moog's Voyager, Nether and End Structures *(server only)* |
 | Placeholder API | Mod Menu |
 | Player Animation Library | Better Combat, Combat Roll, Spell Engine |
-| Puzzles Lib | Enchanting Infuser |
+| Puzzles Lib | Enchanting Infuser, Falling Leaves Plus |
 | Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics, Skill Tree) |
 | Structure Pool API | Archers, Paladins & Priests, Rogues & Warriors, Wizards |
 | SuperMartijn642's Config Lib | Rechiseled |
 | SuperMartijn642's Core Lib | Rechiseled |
+| SWAY API | Interactive Foliage *(players only)* |
 | TerraBlender | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | World Weaver | BetterEnd and BCLib; it also provides the world type the server uses |
-| YetAnotherConfigLib | No mod here requires it; a library for settings screens |
+| YetAnotherConfigLib | No mod here requires it; Particle Interactions uses it for its settings screen when present |
 
 ## Settings we change
 
@@ -284,6 +324,7 @@ world.
 | WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 448 (256): 1.75 times as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities as now | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
+| Terralith and Wet Sand | Overworld noise settings, `minecraft:overworld` | Terralith 2.6.5's file, unchanged (Wet Sand's vanilla-based copy) | Both mods replace this whole file and only one can win; Wet Sand's would drop Terralith's terrain shaping. Pinning Terralith's file keeps the terrain; Wet Sand loses only its pre-soaked beaches in new chunks. Refresh this copy when Terralith is updated | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 
 ## Known issues
 

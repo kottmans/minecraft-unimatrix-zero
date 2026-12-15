@@ -10,6 +10,16 @@ deleted; `world-v1.0.0` is kept.
 ### Added
 - Moog's Voyager Structures (server only): over a hundred vanilla-style
   Overworld structures
+- Mielon's The Sift: a new dimension, entered from the centre of an Ancient
+  City (with GeckoLib)
+- Wet Sand, Stormie's Spiders, 3D Maps and Chimes
+- Ambience: Living Wind, Rustling Leaves and Cinematic Interactions; and, for
+  players only, Interactive Foliage (with SWAY API), Falling Leaves Plus,
+  Weather Glass, ImmersiveVFX, Particle Interactions, Ripple, Swinging Hanging
+  Signs and AFK Cinematics
+- Five of these come from CurseForge, where they are published only: Weather
+  Glass, Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and
+  Living Wind
 
 ### Changed
 - Overworld biomes 1.75 times as wide, and Biomes O' Plenty regions larger
@@ -17,11 +27,14 @@ deleted; `world-v1.0.0` is kept.
 - Three times as many End cities and Moog's End structures
 - New installs start with BetterEnd's custom End sky off, since it draws over
   the terrain; existing installs keep their setting
+- Terralith's Overworld terrain is kept over Wet Sand's copy of the same
+  file, so Wet Sand's pre-soaked beaches do not generate
 
 ### Not included
 - When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and
   Luki's Grand Capitals, Strongholds, Ancient Cities and Crazy Chambers: no
   Minecraft 26.3 builds
+- Hoarfrost: Snow & Blizzards: no Fabric or 26.3 build
 
 ## [2.2.0] - 2026-12-14
 

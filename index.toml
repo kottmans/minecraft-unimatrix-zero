@@ -21,8 +21,18 @@ hash = "a26bee438ccd42a4605b22a0ac03680e042cfd1b7ab87f60938d10d27314a2ca"
 preserve = true
 
 [[files]]
+file = "mods/3d-maps.pw.toml"
+hash = "d05f0dfb85b3d14f2355c84db1bd79fe2b91b7b4a0e8f8bd5a72c7d5beff4e30"
+metafile = true
+
+[[files]]
 file = "mods/addonslib.pw.toml"
 hash = "d1937ba97ee3263982febcc00434cf7c1caffbd5fa59f28b6bb4c1eed7a29213"
+metafile = true
+
+[[files]]
+file = "mods/afk-cinematics.pw.toml"
+hash = "d04fd0bbe485e68dc7cb9fd39d67c740b8e81f79e914c307389fdb053ce685a2"
 metafile = true
 
 [[files]]
@@ -301,6 +311,16 @@ hash = "c251e58446a21d92e5b697b3efd50f4de1d61c9bb7b13b5559a569312a9809c3"
 metafile = true
 
 [[files]]
+file = "mods/chimes.pw.toml"
+hash = "d96384b487f828751eb2060aa928050fbfade279b379a7d645a62f79bf6559b4"
+metafile = true
+
+[[files]]
+file = "mods/cinematic-interactions.pw.toml"
+hash = "94529c105f0a6f2e99925234682203e060d9d3ddb43f4cca75c9b5cdfb552ca0"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "d10525c6f236e048044bafed8222e788e3257d35ce029af6de3db12cad8e1fc7"
 metafile = true
@@ -401,6 +421,11 @@ hash = "42e7a6365bdba8d0463fed1cd49e641fc4762d4ad36ca07e8d4865f9212c818b"
 metafile = true
 
 [[files]]
+file = "mods/falling-leaves-plus.pw.toml"
+hash = "24ea0590ac9a9eea8bd10099ce4e4e24f1463702ae43c6797f19e877c878b9de"
+metafile = true
+
+[[files]]
 file = "mods/farmers-delight-refabricated.pw.toml"
 hash = "6e74b73d14ac89b59b60302377d2784de7eb2061811cc008da886d894631cd1b"
 metafile = true
@@ -426,6 +451,11 @@ hash = "a1850aaa177d221d5c12577802da598799c813da4612fca7d7368e49443032dc"
 metafile = true
 
 [[files]]
+file = "mods/geckolib.pw.toml"
+hash = "96e6f76c367bf89cc570c0e95a16979806e4c3e24f135878b272e3ef43e00b37"
+metafile = true
+
+[[files]]
 file = "mods/glitchcore.pw.toml"
 hash = "91ecd94661955cc5d785c021de60311462afac1e0b827e53a7f926c1f7131f99"
 metafile = true
@@ -438,6 +468,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "640dda7b799a6ac12a7c78878faf1cfcaa5c8bd1bff5135a245c1bb1a968ca44"
+metafile = true
+
+[[files]]
+file = "mods/immersivevfx.pw.toml"
+hash = "1a89a926b1cd66a515d10a5a6fc6d7deaf7ef3ac7667831dd59588882638761e"
 metafile = true
 
 [[files]]
@@ -458,6 +493,11 @@ metafile = true
 [[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "321a4b1dde15950235ac7f7130de7c32fa32fa98fc660e217433f6dc3466ad26"
+metafile = true
+
+[[files]]
+file = "mods/living-wind.pw.toml"
+hash = "7073d3c268126d36d71eb5112045fb7eddb9602032f9d22501c81a2a762752f8"
 metafile = true
 
 [[files]]
@@ -536,6 +576,11 @@ hash = "32bcfc65422985c0b915ed07b0ea59f3746ab1e41d384919674d39df48e142ce"
 metafile = true
 
 [[files]]
+file = "mods/mc2-interactive-foliage.pw.toml"
+hash = "3f676c91e26405f670caa1e58dbabdf262bc979e6b1f2d7a7fb1a8115ead8e35"
+metafile = true
+
+[[files]]
 file = "mods/mes-moogs-end-structures.pw.toml"
 hash = "28d0dddfa9e6562a1bac338d36b565b941f068cb2a4170471408f59703a4e26a"
 metafile = true
@@ -543,6 +588,11 @@ metafile = true
 [[files]]
 file = "mods/midnightlib.pw.toml"
 hash = "e123189c6bb8b18dee97245c26806a4d64448c3f743e0773c2f4e5929dff145c"
+metafile = true
+
+[[files]]
+file = "mods/mielons-the-sift.pw.toml"
+hash = "3e26c3d5896ca08ef942701713cb946fc031d9150cda9e1e44e3fb95fc075b21"
 metafile = true
 
 [[files]]
@@ -596,6 +646,11 @@ hash = "7e7bca2d85a6b699928440b5dc070da86126f8f548c90ef6f7c699bbc298ec52"
 metafile = true
 
 [[files]]
+file = "mods/particle-interactions.pw.toml"
+hash = "d190f96166d0e1b23f7b4aa2658fe1e16d3c426b59a8f35e2b0468137311a25e"
+metafile = true
+
+[[files]]
 file = "mods/placeholder-api.pw.toml"
 hash = "0b8965916dc556d9707c26dec9df657e6c531e498591444dfbc07fc300b8b853"
 metafile = true
@@ -626,6 +681,11 @@ hash = "b4dadc0a911fa3f9e4bee324b29bb48bc14c980df25faafc2b39a0d248047d43"
 metafile = true
 
 [[files]]
+file = "mods/ripple.pw.toml"
+hash = "ee7c0139b0884587fb2f9085575ef2344e94c90ffda6b44cf72b115828a48d35"
+metafile = true
+
+[[files]]
 file = "mods/rogues-and-warriors.pw.toml"
 hash = "02a2a595b68dce09d9ebdceea7eea2f83610f42070394dafbbfd4f4a11132c70"
 metafile = true
@@ -638,6 +698,11 @@ metafile = true
 [[files]]
 file = "mods/runes.pw.toml"
 hash = "870deeab89b26266c358e6093caaa4fb41eb20bd5cbb0550226faeec3b525a44"
+metafile = true
+
+[[files]]
+file = "mods/rustling-leaves.pw.toml"
+hash = "4e21ef2ea8b7e35841ae930037260ed0767d19565f67be793b8240c34d087c18"
 metafile = true
 
 [[files]]
@@ -666,6 +731,11 @@ hash = "7f23e796e7ac1762c6828a8ef65801247bcf0dc924b0565490704290dfa9bbd8"
 metafile = true
 
 [[files]]
+file = "mods/stormies-spiders.pw.toml"
+hash = "cd83690a7475d8c1c6d3e7cc38350f6176b1e53677a0f5cc3a9ee96f04285f0e"
+metafile = true
+
+[[files]]
 file = "mods/structure-pool-api.pw.toml"
 hash = "7323d30598747e1fc777ef7749942453924b1a20f7d83f8a1cfb920194c6b15d"
 metafile = true
@@ -678,6 +748,16 @@ metafile = true
 [[files]]
 file = "mods/supermartijn642s-core-lib.pw.toml"
 hash = "732f1e4f64c60a9d0f48bb62c466eb2e1cf95703c87c0ae8f4dc087ae45754ba"
+metafile = true
+
+[[files]]
+file = "mods/sway.pw.toml"
+hash = "b13b2e3ae8fdf0cae9edafee3407f21980747776086d8013f7d28fb94dbf503a"
+metafile = true
+
+[[files]]
+file = "mods/swinging-hanging-signs.pw.toml"
+hash = "b0e6593418a78c487451ec34f2330c991b84e231a3f6c72e5f85ebead41f6eaa"
 metafile = true
 
 [[files]]
@@ -708,6 +788,16 @@ metafile = true
 [[files]]
 file = "mods/village-quest.pw.toml"
 hash = "e010a969b89e28bd5b2ab7f8b155add58df428186184d1408d2404946460bbc7"
+metafile = true
+
+[[files]]
+file = "mods/weather-glass.pw.toml"
+hash = "e5755389d77439f3ffa228f5eb399127756ee8d527074a3bfc6c4685197b242e"
+metafile = true
+
+[[files]]
+file = "mods/wet-sand.pw.toml"
+hash = "d8312c7aa7db47bbf23f01ee98c59744a4d6ffc3e8e11e79172e3dc7a4ace2b8"
 metafile = true
 
 [[files]]

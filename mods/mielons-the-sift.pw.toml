@@ -1,0 +1,13 @@
+name = "Mielon's The Sift 2.0"
+filename = "mielon's-the-sift-2.0.6-mc26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/j0IfTxBq/versions/LoYrOugL/mielon%27s-the-sift-2.0.6-mc26.3-fabric.jar"
+hash-format = "sha512"
+hash = "f69cfe926d9eb5e3f31c4e92e8b8cde37abdc4a5a006cc81a72db82c12a6167c5621dd8186b181868276086372299e713a60ba7f06d699069b763eb956d5ce35"
+
+[update]
+[update.modrinth]
+mod-id = "j0IfTxBq"
+version = "LoYrOugL"

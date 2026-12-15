@@ -102,7 +102,11 @@ need their own migration step. Boot tests run the production image family by
 digest, with no published ports or mod-download settings. Production is compared
 read-only through a `sha512sum` listing. Deployment execution belongs to T-009;
 no tool or CI job writes to production. See
-[server staging](docs/DEVELOPMENT.md#server-staging).
+[server staging](docs/DEVELOPMENT.md#server-staging). Amended 2026-12-15 by
+DEC-012: packwiz's CurseForge entries are also accepted, fetched from
+`mediafilez.forgecdn.net` by their pinned file ID and checked against their
+SHA-1; URL entries still must come from `cdn.modrinth.com` with SHA-256 or
+SHA-512.
 
 ### DEC-008 — Release gating and Fabric launcher pin
 
@@ -186,6 +190,34 @@ Accepted, 2026-12-14 (maintainer).
   into the new world's `datapacks/` folder before its first start. Settings are
   recorded in the [mod list](docs/MODS.md#settings-we-change).
 - A world reset is a major release (RELEASE.md): v3.0.0.
+- Amended 2026-12-15 (T-022): Wet Sand replaces the whole Overworld noise
+  settings file (`minecraft:overworld`) with a vanilla-based copy, as Terralith
+  does with its own; whichever loads last wins, and Wet Sand's would drop
+  Terralith's terrain shaping. The datapack carries Terralith 2.6.5's file
+  unchanged, so Terralith's terrain wins whatever the mod order. Wet Sand's
+  pre-soaked beaches in new chunks are given up (maintainer's choice); its
+  other features do not depend on the file. The copy must be refreshed when
+  Terralith is updated.
+
+### DEC-012 — CurseForge-only mods
+
+Accepted, 2026-12-15 (maintainer).
+
+- Mods published only on CurseForge may be added when they have a build for
+  the pack's Minecraft and Fabric versions; Modrinth stays the first choice
+  when a mod is on both. They use packwiz's `metadata:curseforge` entries:
+  project and file IDs and the SHA-1 CurseForge publishes, with no URL.
+- Players' launcher (packwiz-installer) resolves each file through
+  CurseForge's API and checks the SHA-1. It can do so only when the author
+  allows third-party downloads; check that with a headless install before
+  adding a mod, since otherwise every player would have to download it by hand.
+- Server staging (DEC-007) builds the CDN address from the pinned file ID and
+  file name, on `mediafilez.forgecdn.net` only (`edge.forgecdn.net` redirects
+  there), and accepts only SHA-1 for these entries. SHA-1 is weaker than the
+  SHA-512 used for Modrinth files; the staged artifact still records each
+  file's SHA-512, which production is compared against.
+- First used for Weather Glass, Cinematic Interactions, ImmersiveVFX,
+  Swinging Hanging Signs and Living Wind (T-022).
 
 ## Expansion scope
 
@@ -200,7 +232,8 @@ Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); e
 | Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs; Macaw's Holidays and Macaw's Biomes O' Plenty (T-017) |
 | Maps | T-019: Xaero's Minimap and Xaero's World Map (client only); waypoint teleport stays behind `/tp` permissions (REQ-005) |
 | Performance | T-017: Lithium (server only; measure tick times before and after), FerriteCore (both sides), ImmediatelyFast, Entity Culling and Dynamic FPS (client only) |
-| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly is removed with the fresh world (DEC-010); Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Requested 2026-12-14 but without any 26.x build (newest 1.21.1 to 1.21.11): When Dungeons Arise and its Seven Seas add-on, Sky Whale Ship, Sunken Spires, and Luki's Grand Capitals, Strongholds, Ancient Cities and Crazy Chambers; Luki's Strongholds would also overlap Biome Strongholds. Other previously discussed optional candidates are not approved by default. |
+| Ambience and additions | T-022: Wet Sand, Mielon's The Sift, Stormie's Spiders, 3D Maps, Chimes, Living Wind, Rustling Leaves and Cinematic Interactions (both sides); Interactive Foliage, Falling Leaves Plus, Weather Glass, ImmersiveVFX, Particle Interactions, Ripple, Swinging Hanging Signs and AFK Cinematics (client only), with GeckoLib and SWAY API as their libraries |
+| Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly is removed with the fresh world (DEC-010); Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Requested 2026-12-14 but without any 26.x build (newest 1.21.1 to 1.21.11): When Dungeons Arise and its Seven Seas add-on, Sky Whale Ship, Sunken Spires, and Luki's Grand Capitals, Strongholds, Ancient Cities and Crazy Chambers; Luki's Strongholds would also overlap Biome Strongholds. Requested 2026-12-15: Hoarfrost: Snow & Blizzards has builds only for NeoForge 1.21.1 and Forge 1.20.1; Dynamic Surroundings (5.3.0 has a 26.3 Fabric build) was withdrawn by the maintainer for now; Better Smoke was set aside in favour of ImmersiveVFX. Other previously discussed optional candidates are not approved by default. |
 
 Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plenty/Wilder Wild/Incendium; check dimension and chunk seams, structures/loot, recipes, animal spawning, duplicate skill trees, equipment XP and enchanting/repair interactions, spells and multiplayer sync, enemy difficulty/accessibility and village conversion/quests/marriage/children/persistence. MCA configuration proposals are not verified settings; check actual version before changing. Test Alacrity rendering and Distant Horizons, permissions, inventory persistence and tick performance. If custom profession trees are reopened (T-012), they may include mining, woodcutting, farming, cooking, fishing, smithing, enchanting, alchemy, husbandry, exploration, construction and trading; actual triggers/bonuses need design and tests. Create a separate game design document only when detail justifies it.
 

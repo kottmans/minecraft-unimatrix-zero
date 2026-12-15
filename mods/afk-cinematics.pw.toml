@@ -1,0 +1,13 @@
+name = "AFK Cinematics"
+filename = "afk-cinematics-2.11.26+mc26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/MjVuY1gY/versions/go7q6Jf8/afk-cinematics-2.11.26%2Bmc26.3.jar"
+hash-format = "sha512"
+hash = "39d4f60e6728083e9ca869097c60f87981d911e746340a4bdff76c2939d302f35cb75ee52cc8d78fad0d1fb292d77c75727efb299909337bf138fe7367d2ad36"
+
+[update]
+[update.modrinth]
+mod-id = "MjVuY1gY"
+version = "go7q6Jf8"

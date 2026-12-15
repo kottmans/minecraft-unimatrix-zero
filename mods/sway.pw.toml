@@ -1,0 +1,13 @@
+name = "SWAY API"
+filename = "sway-2.5.0-fabric+26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Gj6Yce3v/versions/K6Gg5fWD/sway-2.5.0-fabric%2B26.3.jar"
+hash-format = "sha512"
+hash = "0044ad278d5363e502b9b4dbd74049649f97ac59674f6d79acc9474c95788f29f05a7726e607f98b10a94924598c1956f6d7c6664eee72edd5cedc8acd5fbaf6"
+
+[update]
+[update.modrinth]
+mod-id = "Gj6Yce3v"
+version = "K6Gg5fWD"

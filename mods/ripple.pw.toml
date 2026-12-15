@@ -1,0 +1,13 @@
+name = "Ripple"
+filename = "Ripple-1.2.5-26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5hOgUfig/versions/qYDERndO/Ripple-1.2.5-26.3.jar"
+hash-format = "sha512"
+hash = "d46c8d31cde51ccca7ad3f71b0d946a1b62444d211b369625d5889bb3cb712031f570fdad14508fc4e8db258c0b9c591f7b6224e0f0e85c1f721193f75c6ecf4"
+
+[update]
+[update.modrinth]
+mod-id = "5hOgUfig"
+version = "qYDERndO"
