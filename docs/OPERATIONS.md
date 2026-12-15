@@ -80,7 +80,7 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Empty server pause | 60 seconds (last recorded) |
 | Authentication | Online mode and whitelist enabled |
 | Timezone | `America/Chicago` |
-| Server mods | 131 JARs (v2.0.0, `da4d214`; v1.0.0 had 78) |
+| Server mods | 136 JARs (v2.1.0, `9bcd146`, unchanged in v2.2.0; v2.0.0 had 131, v1.0.0 78) |
 
 The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. On 2026-12-14 production reported `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5` (built 2026-12-13). T-007 staging tested that digest and the newer `java25` build `sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`. Since T-014 (2026-12-14) the template's Repository is pinned to the production digest, so Apply does not change the image; update it deliberately after a staging boot test. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
 
@@ -327,6 +327,8 @@ A private baseline snapshot preserved 54 server configuration files; the exact l
 - `test/packwiz-sync`: retained historical client synchronization test branch; do not merge its test history into production.
 - `v1.0.0`: annotated tag on `60ae15e` and GitHub release with the player package (2026-12-14). Release steps: [RELEASE](RELEASE.md).
 - `v2.0.0`: annotated tag on `da4d214`, the RPG expansion on a fresh world, deployed and selected for stable clients (2026-12-14).
+- `v2.1.0`: annotated tag on `9bcd146`, building and performance mods, deployed by adding five server JARs (2026-12-14).
+- `v2.2.0`: annotated tag on `a87bb05`, Xaero's maps on clients only, server unchanged; selected for stable clients (2026-12-14).
 
 `pack.toml` defines pack identity, runtime versions and index hash; `index.toml` enumerates managed files; `mods/*.pw.toml` contains exact provider/download metadata and hashes. Git tracks metadata rather than redistributing third-party JARs. Use `packwiz refresh` after deliberate file changes, and review the manifest diffs. Preserve `.packwizignore` so operational docs, scripts and private material are not distributed as client pack content.
 
@@ -516,7 +518,7 @@ The exact restore commands depend on actual backup layout, ownership and replace
 
 ### 9.5 Server artifact pins and rollback plan
 
-v1.0.0 needed no deployment, because production's live JARs already matched its manifest. v2.0.0 was deployed by this procedure on 2026-12-14 (T-011); its rollback copy of the v1.0.0 JARs is in `/mnt/user/appdata/unimatrix-releases/60ae15eeae72/mods/`, with the old world kept as `world-v1.0.0`.
+v1.0.0 needed no deployment, because production's live JARs already matched its manifest. v2.0.0 was deployed by this procedure on 2026-12-14 (T-011); its rollback copy of the v1.0.0 JARs is in `/mnt/user/appdata/unimatrix-releases/60ae15eeae72/mods/`, with the old world kept as `world-v1.0.0`. v2.1.0 (T-017) added five server JARs to v2.0.0's 131 without replacing the rest; the artifact is in `/mnt/user/appdata/unimatrix-releases/9bcd146b1844/`. Rolling it back means stopping the server, deleting those five JARs and verifying against the `da4d214` manifest; blocks placed from the removed Macaw's mods would disappear. v2.2.0 (T-019) changed no server JARs.
 
 - **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1. Its 78 top-level JARs, restored from the 2026-12-14 nightly backup, match the `60ae15e` manifest.
 - **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
@@ -528,7 +530,7 @@ v1.0.0 needed no deployment, because production's live JARs already matched its 
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.0.0 is released and deployed on Minecraft 26.3 / Fabric 0.20.1, and stable clients follow it; follow-ups are in T-016. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.2.0 is released on Minecraft 26.3 / Fabric 0.20.1; production runs its server mods (unchanged since 2.1.0), and stable clients follow it; follow-ups are in T-016. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

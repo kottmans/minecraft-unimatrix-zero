@@ -8,7 +8,7 @@ multiplayer cooperation, and creative building.
 
 | Component | Version |
 |---|---|
-| Modpack | 2.0.0 |
+| Modpack | 2.2.0 |
 | Minecraft | 26.3 |
 | Fabric Loader | 0.20.1 |
 | Fabric API | 0.167.0+26.3 |
@@ -20,7 +20,7 @@ See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your
    Microsoft account.
-2. Download `unimatrix-zero-2.0.0-prism.zip` from the
+2. Download `unimatrix-zero-2.2.0-prism.zip` from the
    [latest release](https://github.com/kottmans/minecraft-unimatrix-zero/releases/latest).
 3. In Prism, choose **Add Instance → Import** and select the zip.
 4. Launch the instance. Before each start it downloads and checks the approved
@@ -91,6 +91,9 @@ and boot-tested in isolation. Nightly server backups have
 passed an isolated restore test. Version 2.0.0 adds the RPG
 expansion (classes, spells, skill trees, new biomes, the End
 overhaul, villages and building blocks) on a fresh world.
+Version 2.1.0 adds more Macaw's building blocks and
+performance mods, and 2.2.0 adds Xaero's minimap and
+world map.
 Resource pack polish comes next.
 
 ## License
