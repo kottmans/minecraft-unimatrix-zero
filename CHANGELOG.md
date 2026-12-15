@@ -20,6 +20,13 @@ deleted; `world-v1.0.0` is kept.
 - Five of these come from CurseForge, where they are published only: Weather
   Glass, Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and
   Living Wind
+- Structures: Dungeons and Taverns, and (server only) Grim Kingdoms: Lost
+  Structures & Ruins and Moog's Soaring Structures
+- Travel and gear: Icy's Better Horses, Do a Barrel Roll, Better Nether
+  Portals and Elytra Trims; Pulse Trims for players only
+- Slabbed (alpha) and Subtle Effects; Particle Rain and World Alive for
+  players only
+- Libraries: Fabric Language Kotlin, Fzzy Config, Modonomicon and CICADA
 
 ### Changed
 - Overworld biomes 1.75 times as wide, and Biomes O' Plenty regions larger

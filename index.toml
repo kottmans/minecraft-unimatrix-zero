@@ -291,6 +291,11 @@ hash = "a41c3991272e73ac7b45de51c22e0d2ddbb81fbaccd0d0d452f39ba5c534fd49"
 metafile = true
 
 [[files]]
+file = "mods/betternetherportals.pw.toml"
+hash = "858b880e26b63e967432ae2f70f356b9a62844528a04f9688620199a09d7585e"
+metafile = true
+
+[[files]]
 file = "mods/biome-strongholds.pw.toml"
 hash = "49a9d2ebf0edd40301c3a38733734d19899a9c597cc3eabfbfd1f78b1176b05d"
 metafile = true
@@ -313,6 +318,11 @@ metafile = true
 [[files]]
 file = "mods/chimes.pw.toml"
 hash = "d96384b487f828751eb2060aa928050fbfade279b379a7d645a62f79bf6559b4"
+metafile = true
+
+[[files]]
+file = "mods/cicada.pw.toml"
+hash = "18dc6188ee3855de5eeab03c459f8095aad2cb7847a722c0da78e76bcc958a16"
 metafile = true
 
 [[files]]
@@ -366,13 +376,28 @@ hash = "0f63e5c07ab02b5064410a2b1791a10fc749ade5ae82fafc4cf9ad1d39f609c1"
 metafile = true
 
 [[files]]
+file = "mods/do-a-barrel-roll.pw.toml"
+hash = "42b5fcf813dc48fb3c389927288daa12256c613a48df392c79841d933c459f40"
+metafile = true
+
+[[files]]
 file = "mods/dragonloot.pw.toml"
 hash = "8d2abdc69fb89ed3c3ea67871679db611ff3487b3e3889b78789b02fbea68f79"
 metafile = true
 
 [[files]]
+file = "mods/dungeons-and-taverns.pw.toml"
+hash = "769d23f88efc89fa454620d53716fe19ee090421818daffed5ba21676e874af2"
+metafile = true
+
+[[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
+file = "mods/elytra-trims.pw.toml"
+hash = "9cf8e441b571192db33a468c577c55c7413f207095e7ea33ef9166ff21693cd0"
 metafile = true
 
 [[files]]
@@ -421,6 +446,11 @@ hash = "42e7a6365bdba8d0463fed1cd49e641fc4762d4ad36ca07e8d4865f9212c818b"
 metafile = true
 
 [[files]]
+file = "mods/fabric-language-kotlin.pw.toml"
+hash = "df3067d110b603115321ce67f9839cdbd9d7105551215b8e354f8d058fa8511d"
+metafile = true
+
+[[files]]
 file = "mods/falling-leaves-plus.pw.toml"
 hash = "24ea0590ac9a9eea8bd10099ce4e4e24f1463702ae43c6797f19e877c878b9de"
 metafile = true
@@ -451,6 +481,11 @@ hash = "a1850aaa177d221d5c12577802da598799c813da4612fca7d7368e49443032dc"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "c58c2833133c443be550bcdec3a2438b2dadeae2ebc2c6799e820cce86ce4b95"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "96e6f76c367bf89cc570c0e95a16979806e4c3e24f135878b272e3ef43e00b37"
 metafile = true
@@ -463,6 +498,16 @@ metafile = true
 [[files]]
 file = "mods/go-fish-rehooked.pw.toml"
 hash = "88a4b90bf73535fb7c5c0aac90d3c305952d9ce749e370362d960f3a33847578"
+metafile = true
+
+[[files]]
+file = "mods/grim-kingdoms-lost-structures-ruins.pw.toml"
+hash = "9f93ea2bbe38998c49fc87189ffc60dfa346e604d69780d524f5fbc6e33441d5"
+metafile = true
+
+[[files]]
+file = "mods/icys-better-horses.pw.toml"
+hash = "3001d05d7912aca310b6fef295132bc68414e1d2309fdc82dd5a68529e03ea53"
 metafile = true
 
 [[files]]
@@ -611,6 +656,11 @@ hash = "6680a463ee425d9af04668ea7fe6861322fefed8a48b1c2766bcfb3dcbe3d266"
 metafile = true
 
 [[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "e173e386aed40fd5b2b779ce0c02218c9503b7bd8b96a447da7fd413d22d3388"
+metafile = true
+
+[[files]]
 file = "mods/moogs-structure-lib.pw.toml"
 hash = "05af0e82b7454a83963e2effac46127920a994184da7f9c4c2aa6887b083120f"
 metafile = true
@@ -623,6 +673,11 @@ metafile = true
 [[files]]
 file = "mods/more-delight.pw.toml"
 hash = "e354e2079197f8bf44e32c3e6a1eb53be69e242cf76c19c5c84cf05d6cf10a49"
+metafile = true
+
+[[files]]
+file = "mods/mss-moogs-soaring-structures.pw.toml"
+hash = "b08c471eedb73ad3b0ba43422324a98f674bc771c165d5957f3400522a3d1966"
 metafile = true
 
 [[files]]
@@ -651,6 +706,11 @@ hash = "d190f96166d0e1b23f7b4aa2658fe1e16d3c426b59a8f35e2b0468137311a25e"
 metafile = true
 
 [[files]]
+file = "mods/particle-rain.pw.toml"
+hash = "8990f820b020321119f928ae0119fc3f85af8d88203af984d2df7c7cba06eca7"
+metafile = true
+
+[[files]]
 file = "mods/placeholder-api.pw.toml"
 hash = "0b8965916dc556d9707c26dec9df657e6c531e498591444dfbc07fc300b8b853"
 metafile = true
@@ -658,6 +718,11 @@ metafile = true
 [[files]]
 file = "mods/player-animation-library.pw.toml"
 hash = "8b8a5b962af6be7ec8a1176de0c4e3f6b4825fbca50e1e1b8251a1d142ccedfb"
+metafile = true
+
+[[files]]
+file = "mods/pulse-trims.pw.toml"
+hash = "09eb033bcac2e61d659410eb0de8951023e9a63726c36df283b7e7bbd8cad3af"
 metafile = true
 
 [[files]]
@@ -716,6 +781,11 @@ hash = "b4465fd6b01d946649288f92e8b4cbcdb1287732dd3eaa8d55d509563e0f3226"
 metafile = true
 
 [[files]]
+file = "mods/slabbed.pw.toml"
+hash = "ee6469caa04bad9bda413e49aec92d08b22797f4d5593fc06c006e30b1ecefd6"
+metafile = true
+
+[[files]]
 file = "mods/sodium.pw.toml"
 hash = "4efa5c428c12487bd6da07d525fb19af4f33ea3adf9bec94a0dedc8f77a08550"
 metafile = true
@@ -738,6 +808,11 @@ metafile = true
 [[files]]
 file = "mods/structure-pool-api.pw.toml"
 hash = "7323d30598747e1fc777ef7749942453924b1a20f7d83f8a1cfb920194c6b15d"
+metafile = true
+
+[[files]]
+file = "mods/subtle-effects.pw.toml"
+hash = "17f407c246c153e1b1fe5719ba5260a7bbecbf4b91cd8b989cdd028b12e578c7"
 metafile = true
 
 [[files]]
@@ -813,6 +888,11 @@ metafile = true
 [[files]]
 file = "mods/wizards.pw.toml"
 hash = "31e72050f9aa0e305e5b01c9331aa50a25be4b493e1a5def496f47fe0dabc936"
+metafile = true
+
+[[files]]
+file = "mods/world-alive.pw.toml"
+hash = "64075d03440af8d474037c95ecf44f5e0469af0b33238698c51da48e06f7803f"
 metafile = true
 
 [[files]]

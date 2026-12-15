@@ -25,6 +25,7 @@ Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and Living Wind.
 [Animals and mobs](#animals-and-mobs) ·
 [Building and decoration](#building-and-decoration) ·
 [Ambience and effects](#ambience-and-effects) ·
+[Travel and gear](#travel-and-gear) ·
 [Performance and graphics](#performance-and-graphics) ·
 [Interface and administration](#interface-and-administration) ·
 [Resource pack](#resource-pack) · [Optional extras](#optional-extras) ·
@@ -118,6 +119,9 @@ you play.
 | Epic Witch Huts | Replaces witch huts with more beautiful ones |
 | Epic Structures Igloo | Cozy igloos of various sizes; large ones hide an underground room |
 | Moog's Voyager Structures | Over a hundred vanilla-style Overworld structures to discover *(server only)* |
+| Moog's Soaring Structures | Vanilla-style floating islands full of loot, mobs and dungeons *(server only)* |
+| Dungeons and Taverns | Dungeons, taverns and many other structures to find while exploring, including jungle and swamp villages |
+| Grim Kingdoms: Lost Structures & Ruins | Forts, citadels and castles, with unique vanilla mobs and hidden items *(server only)* |
 
 ## Villages and villagers
 
@@ -183,13 +187,14 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 | Rechiseled | Chisel blocks into decorative variants with connected textures |
 | DarkPaintings | More paintings |
 | Chimes | Wind chimes in several materials that play softly in the wind |
+| Slabbed | Torches, lanterns, signs and blocks can sit on slabs at the slab's real height. In alpha |
 
 ## Ambience and effects
 
 Mostly visual and sound effects that make the world feel alive. Several touch
 the same things, such as falling leaves (Rustling Leaves and Falling Leaves
-Plus) or fog and sky (ImmersiveVFX); each one can be tuned or switched off in
-**Mod Menu**.
+Plus), weather (Particle Rain, ImmersiveVFX and Subtle Effects) or fog and sky
+(ImmersiveVFX); each one can be tuned or switched off in **Mod Menu**.
 
 | Mod | What it does |
 |---|---|
@@ -200,10 +205,23 @@ Plus) or fog and sky (ImmersiveVFX); each one can be tuned or switched off in
 | Weather Glass | Rain drops, snow, frost and condensation on windows *(players only)* |
 | ImmersiveVFX | Reworks the atmosphere of each biome and dimension: fog, light, auroras, sandstorms and heavy rain. In alpha; its author does not support Iris shader packs, so expect it to behave differently with a shader on *(players only)* |
 | Particle Interactions | Particles for more actions, such as placing blocks or stripping logs *(players only)* |
+| Subtle Effects | Many small particle details and a few sounds |
+| Particle Rain | Rain and snow drawn as particles *(players only)* |
+| World Alive | Birds and other wildlife drawn as particles, desert mirages, and distant riders and boats *(players only)* |
 | Ripple | Particles react to mobs and players moving through them *(players only)* |
 | Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only)* |
 | Cinematic Interactions | Crafting tables, furnaces, anvils and other workstations become hands-on, animated first-person scenes |
 | AFK Cinematics | Slow cinematic camera shots while you are away from the keyboard *(players only)* |
+
+## Travel and gear
+
+| Mod | What it does |
+|---|---|
+| Icy's Better Horses | Horses become long-term companions, with better travel, progression and utility; an in-game guide book explains it |
+| Do a Barrel Roll | Elytra flight like a flight simulator: roll, pitch and yaw |
+| Better Nether Portals | Build Nether portals in any shape or orientation |
+| Elytra Trims | Armour trims, banner patterns and dyes on elytras |
+| Pulse Trims | Armour trims glow and pulse *(players only)* |
 
 ## Performance and graphics
 
@@ -265,16 +283,20 @@ Libraries add little or nothing on their own; other mods need them to work.
 | BCLib | BetterEnd |
 | Better Lib | No mod here requires it; a small library for settings and join messages |
 | Bundle API | Archers, Runes |
+| CICADA | Do a Barrel Roll |
 | Cloth Config | Beautify, Better Combat, Combat Roll, DragonLoot, Nameplate, RpgDifficulty, Spell Engine |
 | Delight Lib | More Delight |
+| Fabric Language Kotlin | Elytra Trims, Fzzy Config |
 | Forge Config API Port | Enchanting Infuser, Falling Leaves Plus, ImmersiveVFX, Puzzles Lib, Rustling Leaves |
 | FrozenLib | Wilder Wild |
-| GeckoLib | Mielon's The Sift |
+| GeckoLib | Icy's Better Horses, Mielon's The Sift |
 | Fusion (Connected Textures) | Rechiseled |
+| Fzzy Config | Subtle Effects |
 | GlitchCore | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | Lithostitched | Terralith |
 | MidnightLib | Countered's Terrain Slabs |
-| Moog's Structure Lib | Moog's Voyager, Nether and End Structures *(server only)* |
+| Modonomicon | Icy's Better Horses (its guide book) |
+| Moog's Structure Lib | Moog's Voyager, Soaring, Nether and End Structures *(server only)* |
 | Placeholder API | Mod Menu |
 | Player Animation Library | Better Combat, Combat Roll, Spell Engine |
 | Puzzles Lib | Enchanting Infuser, Falling Leaves Plus |
@@ -285,7 +307,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | SWAY API | Interactive Foliage *(players only)* |
 | TerraBlender | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | World Weaver | BetterEnd and BCLib; it also provides the world type the server uses |
-| YetAnotherConfigLib | No mod here requires it; Particle Interactions uses it for its settings screen when present |
+| YetAnotherConfigLib | No mod here requires it; Particle Interactions and Do a Barrel Roll use it for their settings screens when present |
 
 ## Settings we change
 

@@ -1,0 +1,13 @@
+name = "Grim kingdoms: Lost structures & ruins"
+filename = "grim-kingdoms-lost-structures-ruins-2.0.5.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/f4d4E9De/versions/HNjWgGlN/grim-kingdoms-lost-structures-ruins-2.0.5.jar"
+hash-format = "sha512"
+hash = "679a5a3d7dbc60c5da1e215a714bfe5543fe2e28f3bd7ec2983a70717e247c5e4b849e31038d262b1a3c61b26c2b214b5e98ce4eb416b7dad8d5456f485f24f3"
+
+[update]
+[update.modrinth]
+mod-id = "f4d4E9De"
+version = "HNjWgGlN"

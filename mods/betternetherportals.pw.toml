@@ -1,0 +1,13 @@
+name = "Better Nether Portals"
+filename = "BetterNetherPortals-26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bi0HAGC0/versions/9yDuKDIN/BetterNetherPortals-26.3.jar"
+hash-format = "sha512"
+hash = "e14c0abc705ba4b983c677dfc93b4411e447fe80c117fb555242bb422ba278fbcecf3f12df59e70ca2ca9ac6a95bb5c21efd3303c60463572a02b86d6afbf759"
+
+[update]
+[update.modrinth]
+mod-id = "bi0HAGC0"
+version = "9yDuKDIN"

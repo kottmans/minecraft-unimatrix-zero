@@ -1,0 +1,13 @@
+name = "Pulse Trims"
+filename = "pulse-trims-1.0.3-fabric-26.3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5YOjKSuq/versions/hV9vDnL2/pulse-trims-1.0.3-fabric-26.3.jar"
+hash-format = "sha512"
+hash = "b7784864187e858967591155ec909e2972c8e2396af1fefda7f25113e64119746fc81c78b24fc3bef2b81fca69221ca907f0be4d9f2325d350c9abb572ff66c8"
+
+[update]
+[update.modrinth]
+mod-id = "5YOjKSuq"
+version = "hV9vDnL2"
