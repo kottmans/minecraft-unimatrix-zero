@@ -257,7 +257,7 @@ changing them later does not overwrite anyone's own settings.
 | WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
 
-### Planned for 3.0.0 (being tested, not live)
+### Planned for 3.0.0 (being tested on the live server)
 
 A fresh world with larger biomes and more End structures (task T-020). These
 only take effect in newly generated chunks, which is why they come with a new
@@ -265,8 +265,8 @@ world.
 
 | Mod | Setting | Value (current) | Why | File |
 |---|---|---|---|---|
-| Minecraft, with Terralith | Climate noise scale | `base_octave` one lower for temperature (−11), vegetation (−10), erosion (−11) and continentalness (−10) | Overworld biomes twice as wide, using the mechanism of Large Biomes (two lower) at half strength | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
-| TerraBlender | `overworld_region_size` | `4` (`3`) | Biomes O' Plenty areas grow along with the rest | [`server/config/terrablender.toml`](../server/config/terrablender.toml) |
-| WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 512 (256): twice as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| Minecraft, with Terralith | Climate sampling scale (`xz_scale`) of the five density functions that read the climate noises: vanilla `continents`, `temperature`, `vegetation`; Terralith `base_erosion`, `cliff_cringe/modified_continents` | `0.142857` (`0.25`) | Overworld biomes 1.75 times as wide. 2× (one octave lower on the noises) was tried first and felt too big | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| TerraBlender | `overworld_region_size` | `4` (`3`) | Biomes O' Plenty areas grow along with the rest; whole steps only, so 4 (2×) is the closest to 1.75× | [`server/config/terrablender.toml`](../server/config/terrablender.toml) |
+| WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 448 (256): 1.75 times as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities as now | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |

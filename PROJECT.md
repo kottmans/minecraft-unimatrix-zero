@@ -163,17 +163,21 @@ Accepted, 2026-12-14.
 Accepted, 2026-12-14 (maintainer).
 
 - Biomes felt crammed and the End sparse. World-generation settings change only
-  newly generated chunks, so v3.0.0 starts a new world: the current one is
-  retired, not deleted (renamed `world-v2.2.0`, as with `world-v1.0.0` in
-  DEC-010). Whitelist, ops and LuckPerms permissions carry over; builds and
-  inventories do not.
-- Overworld biomes twice as wide: a server datapack lowers the climate noises
-  (temperature, vegetation, erosion and continentalness) by one octave, the
-  mechanism Large Biomes uses at two. Terralith's own versions of the first
-  three are the base. TerraBlender's `overworld_region_size` goes from 3 to 4.
-  Large Biomes (four times as wide) was the alternative and is kept in reserve.
+  newly generated chunks, so v3.0.0 starts a new world. Amended the same day:
+  the maintainer had the v2 world deleted, not retired, since it held only test
+  play; `world-v1.0.0` (DEC-010) is kept. Whitelist, ops and LuckPerms
+  permissions carry over; builds and inventories do not.
+- Overworld biomes 1.75 times as wide: a server datapack stretches the five
+  density functions that sample the climate noises (vanilla `continents`,
+  `temperature` and `vegetation`; Terralith's `base_erosion` and
+  `cliff_cringe/modified_continents`), dividing their `xz_scale` by 1.75.
+  The first test world used 2× (each noise one octave lower, the mechanism
+  Large Biomes uses at two) and felt too big; octaves allow only doublings.
+  TerraBlender's `overworld_region_size` goes from 3 to 4, the closest whole
+  step. Large Biomes (four times as wide) was rejected as too large.
 - The End: a world preset `unimatrix:spaced`, WorldWeaver's `wover:normal` with
-  land, void and barrens biome sizes 512 instead of 256. The Nether is unchanged.
+  land, void and barrens biome sizes 448 instead of 256 (1.75×; 512 in the
+  first test). The Nether is unchanged.
 - End structures: Moog's End Structures three times as frequent (its library's
   `per_mod` multiplier), and End cities at spacing 15 and separation 8 instead of
   Nullscape's 26 and 18 (vanilla 20 and 11), about three times as many as now
