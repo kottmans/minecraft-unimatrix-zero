@@ -20,7 +20,17 @@ First test world (2×, commit `57203ec`): the boot test on Spock with `--level-t
 
 Before the 1.75× reset the maintainer asked for nine structure mods, if they support 26.3 and do not conflict. Only Moog's Voyager Structures (Modrinth `OQAgZMH1`) has 26.3 Fabric builds: 5.2.1 (`HR51fyq3`, 2026-12-09, MIT, SHA-512 checked), server-only like Moog's other mods, requiring Moog's Structure Lib 4.1.0 or later (4.1.1 installed) and Fabric API's resource loader. It declares no `breaks` or `conflicts`, overrides no `minecraft:` files, has no replace-vanilla presets, supports data pack formats 48 to 129 and adds 116 structure sets (spacing 12 to 112, median 35). The other eight have no 26.x build (see PROJECT expansion scope). `pack.toml` is 3.0.0 with a CHANGELOG entry; 145 entries (138 client, 137 server), no duplicate projects; the static check of both sets found no new problems.
 
-## T-018 — Audit libraries no mod requires
+## T-021 — Client display issues
+
+Status: Proposed (logged 2026-12-14) | Priority: Low | Risk: Low | Depends on: T-017, T-019
+
+Scope: find and fix the causes behind the workarounds in the [mod list's known issues](docs/MODS.md#known-issues); until then the workarounds stand, and nothing is changed in the pack.
+
+- Nameplate 1.2.0's health bar draws as a missing texture (magenta and black) above mobs, including through blocks because of its "Show Nameplate If Obstructed" option. It draws `nameplate:textures/icons.png`, which is in its JAR; the client log names no missing texture. Suspect ImmediatelyFast 1.17.2 (added in v2.1.0), which batches in-world text and icon rendering: test with its batching off, then with Nameplate's health bar off as a pack default for new installs.
+- BetterEnd's custom End sky draws stars over terrain; turning the sky off removes it (maintainer, 2026-12-14). Test Distant Horizons rendering off in the End; if that fixes it, add `minecraft:the_end` to DH's ignored dimensions as the default for new installs. Solas Shader, which a player uses (T-013), may replace the sky.
+- Distant Horizons draws the End's floating islands as walls and sheets: cave culling treats areas without sky light below Y 60 as caves. Cave culling off and vertical quality High fixed the shapes in game.
+
+
 
 Status: Proposed | Priority: Low | Risk: Low | Depends on: T-017
 

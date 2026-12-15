@@ -24,7 +24,8 @@ is updated with each release.
 [Performance and graphics](#performance-and-graphics) ·
 [Interface and administration](#interface-and-administration) ·
 [Resource pack](#resource-pack) · [Optional extras](#optional-extras) ·
-[Libraries](#libraries) · [Settings we change](#settings-we-change)
+[Libraries](#libraries) · [Settings we change](#settings-we-change) ·
+[Known issues](#known-issues)
 
 ## Classes, magic and combat
 
@@ -282,3 +283,14 @@ world.
 | WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 448 (256): 1.75 times as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities as now | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
+
+## Known issues
+
+Display problems on players' screens, with workarounds you can apply yourself.
+They do not affect the world or the server.
+
+| What you see | Cause | Workaround |
+|---|---|---|
+| A magenta-and-black square above villagers and other mobs, sometimes visible through blocks | Nameplate's health-bar icon fails to draw; its texture is present, so another rendering mod is suspected | **Mod Menu → Nameplate**: turn **Health Bar** off. Optionally turn **Show Hostile Only** on to drop nameplates from villagers and animals |
+| In the End, stars and the sky drawn over the terrain | BetterEnd's custom End sky; a clash with Distant Horizons is suspected | **Mod Menu → BetterEnd**: turn **Custom Sky** off (you get the plain End sky) |
+| In the End, distant floating islands look like walls or flat sheets | Distant Horizons treats the sunless End as underground | **Mod Menu → Distant Horizons → Advanced options → Graphics**: under **Culling** turn **Cave Culling** off; under **Quality** set **Vertical Quality** to **High** |
