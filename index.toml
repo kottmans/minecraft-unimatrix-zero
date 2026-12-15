@@ -561,6 +561,11 @@ hash = "05af0e82b7454a83963e2effac46127920a994184da7f9c4c2aa6887b083120f"
 metafile = true
 
 [[files]]
+file = "mods/moogs-voyager-structures.pw.toml"
+hash = "300e989753d633b7966cde25e608fbdb073b16e86be34915156fe6f22829733c"
+metafile = true
+
+[[files]]
 file = "mods/more-delight.pw.toml"
 hash = "e354e2079197f8bf44e32c3e6a1eb53be69e242cf76c19c5c84cf05d6cf10a49"
 metafile = true

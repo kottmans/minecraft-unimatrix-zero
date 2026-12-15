@@ -2,7 +2,26 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## [2.2.0] - Unreleased
+## [3.0.0] - Unreleased
+
+A fresh world with larger biomes and busier structures. The 2.x world was
+deleted; `world-v1.0.0` is kept.
+
+### Added
+- Moog's Voyager Structures (server only): over a hundred vanilla-style
+  Overworld structures
+
+### Changed
+- Overworld biomes 1.75 times as wide, and Biomes O' Plenty regions larger
+- End land, void and barrens biomes 1.75 times as wide
+- Three times as many End cities and Moog's End structures
+
+### Not included
+- When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and
+  Luki's Grand Capitals, Strongholds, Ancient Cities and Crazy Chambers: no
+  Minecraft 26.3 builds
+
+## [2.2.0] - 2026-12-14
 
 Maps, on the current world. Players only: the server is unchanged.
 

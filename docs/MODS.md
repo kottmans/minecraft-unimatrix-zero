@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 2.2.0 and what it does, grouped by what you notice in
+Every mod in pack version 3.0.0 and what it does, grouped by what you notice in
 game. You never install these yourself: the launcher downloads the right files
 before each start.
 
@@ -105,6 +105,7 @@ you play.
 | Epic Jungle Temples | Sprawling jungle temples |
 | Epic Witch Huts | Replaces witch huts with more beautiful ones |
 | Epic Structures Igloo | Cozy igloos of various sizes; large ones hide an underground room |
+| Moog's Voyager Structures | Over a hundred vanilla-style Overworld structures to discover *(server only)* |
 
 ## Villages and villagers
 
@@ -222,7 +223,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | GlitchCore | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | Lithostitched | Terralith |
 | MidnightLib | Countered's Terrain Slabs |
-| Moog's Structure Lib | Moog's Nether Structures and End Structures *(server only)* |
+| Moog's Structure Lib | Moog's Voyager, Nether and End Structures *(server only)* |
 | Placeholder API | Mod Menu |
 | Player Animation Library | Better Combat, Combat Roll, Spell Engine |
 | Puzzles Lib | Enchanting Infuser |
