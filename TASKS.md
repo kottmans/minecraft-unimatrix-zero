@@ -16,6 +16,12 @@ Scope: add the two Macaw's mods the pack lacks and five performance mods, as v2.
 
 Progress: pinned on 2026-12-14 from Modrinth, each JAR checked against its SHA-512: Macaw's Holidays 1.1.3 (`s54o5rUj`), Macaw's Biomes O' Plenty 26.3-1.6 (`Mtq8Tyqu`), AddonsLib 26.3-1.0 (`iKArxYbI`, no dependencies of its own), all three both sides and All Rights Reserved, downloaded from Modrinth rather than redistributed; Lithium 0.26.6 (`W9og9eYF`, LGPL-3.0), server-only; FerriteCore 9.0.0 (`d5ddUdiB`, MIT), both sides; ImmediatelyFast 1.17.2 (`T5V2fmpY`, LGPL-3.0-or-later, published 2026-12-14), Entity Culling 1.12.3 (`GhNW7PQ9`) and Dynamic FPS 3.11.11 (`czyFT0J7`, MIT), client-only. Entity Culling's tr7zw Protective License permits use without commercial advantage or payment; the pack downloads it from Modrinth and does not redistribute it. `pack.toml` is 2.1.0 with a CHANGELOG entry; 142 entries (136 client, 136 server), no duplicate projects. A static check of the `fabric.mod.json` files of both sets found every requirement and version range met and no `breaks`. Lithium requires MixinExtras 0.5.5 or later, which it does not bundle; Fabric Loader 0.20.1 provides 0.5.5, as the v2.0.0 boot log shows. Not yet staged, boot-tested or committed.
 
+## T-018 — Audit libraries no mod requires
+
+Status: Proposed | Priority: Low | Risk: Low | Depends on: T-017
+
+Scope: Better Lib (`better_lib`) and YetAnotherConfigLib (`yet_another_config_lib_v3`) have been in the pack since the baseline capture (`c7a9c22`). On 2026-12-14 no mod in v2.1.0 listed either one: neither the Modrinth metadata of the pinned versions nor any `fabric.mod.json` (`depends`, `recommends` or `suggests`) named them. Find out whether anything uses them, for example for settings screens or at runtime without declaring it. Remove them in a later minor release only if nothing does, after a boot test and a client launch, and update the [mod list](docs/MODS.md).
+
 ## T-013 — Alacrity compatibility
 
 Status: Proposed | Priority: Medium | Risk: Medium | Depends on: T-011
