@@ -22,7 +22,8 @@ Never move or delete a published tag; release again instead.
 1. **Prepare on `develop`.** Make the approved change, run `packwiz refresh`,
    review `git diff -- pack.toml index.toml mods/`, set the new `version` in
    `pack.toml` and add a [CHANGELOG](../CHANGELOG.md) entry. When mods are
-   added or removed, update the [mod list](MODS.md).
+   added or removed, or a mod or world setting changes, update the
+   [mod list](MODS.md) and its [settings table](MODS.md#settings-we-change).
 2. **Stage and test** on Spock: `staging.py stage` and `boot-test` with
    production's image digest. For changes that touch the world, also boot a copy
    of production with `--restore-archive` and check it in game.

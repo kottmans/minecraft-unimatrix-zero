@@ -158,6 +158,31 @@ Accepted, 2026-12-14.
   `LEVEL_TYPE`), WorldWeaver's preset, so BetterEnd's End and its Nether and End
   biome layout apply; a world keeps the preset it was created with.
 
+### DEC-011 — Larger biomes and more End structures on a fresh world
+
+Accepted, 2026-12-14 (maintainer).
+
+- Biomes felt crammed and the End sparse. World-generation settings change only
+  newly generated chunks, so v3.0.0 starts a new world: the current one is
+  retired, not deleted (renamed `world-v2.2.0`, as with `world-v1.0.0` in
+  DEC-010). Whitelist, ops and LuckPerms permissions carry over; builds and
+  inventories do not.
+- Overworld biomes twice as wide: a server datapack lowers the climate noises
+  (temperature, vegetation, erosion and continentalness) by one octave, the
+  mechanism Large Biomes uses at two. Terralith's own versions of the first
+  three are the base. TerraBlender's `overworld_region_size` goes from 3 to 4.
+  Large Biomes (four times as wide) was the alternative and is kept in reserve.
+- The End: a world preset `unimatrix:spaced`, WorldWeaver's `wover:normal` with
+  land, void and barrens biome sizes 512 instead of 256. The Nether is unchanged.
+- End structures: Moog's End Structures three times as frequent (its library's
+  `per_mod` multiplier), and End cities at spacing 15 and separation 8 instead of
+  Nullscape's 26 and 18 (vanilla 20 and 11), about three times as many as now
+  (confirmed by the maintainer).
+- The datapack lives in `server/datapacks/`, outside the player pack, and goes
+  into the new world's `datapacks/` folder before its first start. Settings are
+  recorded in the [mod list](docs/MODS.md#settings-we-change).
+- A world reset is a major release (RELEASE.md): v3.0.0.
+
 ## Expansion scope
 
 Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); each still needs compatibility testing. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.

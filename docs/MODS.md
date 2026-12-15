@@ -23,7 +23,8 @@ is updated with each release.
 [Animals](#animals) · [Building and decoration](#building-and-decoration) ·
 [Performance and graphics](#performance-and-graphics) ·
 [Interface and administration](#interface-and-administration) ·
-[Resource pack](#resource-pack) · [Libraries](#libraries)
+[Resource pack](#resource-pack) · [Libraries](#libraries) ·
+[Settings we change](#settings-we-change)
 
 ## Classes, magic and combat
 
@@ -232,3 +233,40 @@ Libraries add little or nothing on their own; other mods need them to work.
 | TerraBlender | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | World Weaver | BetterEnd and BCLib; it also provides the world type the server uses |
 | YetAnotherConfigLib | No mod here requires it; a library for settings screens |
+
+## Settings we change
+
+Everything not listed here runs on the mod's own defaults. Server files are on
+the server under `/data`; copies kept in this repository are linked. Players'
+defaults are installed only when a player does not have the file yet, so
+changing them later does not overwrite anyone's own settings.
+
+### Server and world
+
+| Mod | Setting | Value (default) | Why | File |
+|---|---|---|---|---|
+| WorldWeaver | World type | `wover:normal` (vanilla `minecraft:normal`) | BetterEnd's End generation needs WorldWeaver's world type | `LEVEL_TYPE` in the server's container settings |
+| MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | `config/mca.json` (not yet copied here) |
+| Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | `config/gofish/telemetry-config.json` (not yet copied here) |
+
+### Players' defaults
+
+| Mod | Setting | Value | Why | File |
+|---|---|---|---|---|
+| Distant Horizons | `enableAutoUpdater` | `false` | The pack picks mod versions to match the server | [`config/DistantHorizons.toml`](../config/DistantHorizons.toml) |
+| WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
+| Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
+
+### Planned for 3.0.0 (being tested, not live)
+
+A fresh world with larger biomes and more End structures (task T-020). These
+only take effect in newly generated chunks, which is why they come with a new
+world.
+
+| Mod | Setting | Value (current) | Why | File |
+|---|---|---|---|---|
+| Minecraft, with Terralith | Climate noise scale | `base_octave` one lower for temperature (−11), vegetation (−10), erosion (−11) and continentalness (−10) | Overworld biomes twice as wide, using the mechanism of Large Biomes (two lower) at half strength | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| TerraBlender | `overworld_region_size` | `4` (`3`) | Biomes O' Plenty areas grow along with the rest | [`server/config/terrablender.toml`](../server/config/terrablender.toml) |
+| WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 512 (256): twice as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities as now | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |

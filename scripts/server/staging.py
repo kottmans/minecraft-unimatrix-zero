@@ -655,6 +655,29 @@ def apply_server_config(repo: Path, commit: str, data: Path) -> int:
     return len(configs)
 
 
+LEVEL_TYPE = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
+DATAPACK_ROOT = "server/datapacks/"
+
+
+def apply_datapacks(repo: Path, commit: str, data: Path, paths: list[str], level: str = "world") -> list[str]:
+    """Copy datapacks tracked at the commit into the new world's datapacks directory."""
+    names = []
+    for path in paths:
+        path = path.strip("/")
+        name = path[len(DATAPACK_ROOT):] if path.startswith(DATAPACK_ROOT) else ""
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
+            raise StagingError(f"datapack must be a directory directly under {DATAPACK_ROOT}: {path}")
+        files = git(repo, "ls-tree", "-r", "--name-only", commit, "--", path).decode().splitlines()
+        if f"{path}/pack.mcmeta" not in files:
+            raise StagingError(f"{path}/pack.mcmeta is not tracked at this commit")
+        for file in files:
+            target = data / level / "datapacks" / safe_relative(file).relative_to(DATAPACK_ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(git(repo, "show", f"{commit}:{file}"))
+        names.append(name)
+    return names
+
+
 def command_boot_test(args: argparse.Namespace) -> int:
     if not args.accept_eula:
         raise StagingError("boot-test starts a Minecraft server; pass --accept-eula to accept the Minecraft EULA")
@@ -684,6 +707,11 @@ def command_boot_test(args: argparse.Namespace) -> int:
     archive_hash = verify_archive_checksum(restore) if restore else None
     if args.join_port is not None and not 1024 <= args.join_port <= 65535:
         raise StagingError("join port must be between 1024 and 65535")
+    if args.level_type and not LEVEL_TYPE.fullmatch(args.level_type):
+        raise StagingError(f"invalid level type {args.level_type!r}")
+    if restore and (args.level_type or args.datapack):
+        raise StagingError("--level-type and --datapack apply to new worlds, not to --restore-archive")
+    datapacks: list[str] = []
     workdir.mkdir()
     data = workdir / "data"
     pre_checks: list[tuple[str, bool, str, bool]] = []
@@ -724,6 +752,7 @@ def command_boot_test(args: argparse.Namespace) -> int:
         data.mkdir()
         shutil.copytree(artifact / "mods", data / "mods")
         config_count = apply_server_config(repo, commit, data)
+        datapacks = apply_datapacks(repo, commit, data, args.datapack or [])
         baseline = expected
         expected_ids = {f["fabric_id"] for f in manifest["files"] if f["environment"] != "client"}
 
@@ -743,6 +772,8 @@ def command_boot_test(args: argparse.Namespace) -> int:
         if not re.fullmatch(r"\d+(\.\d+)+", args.fabric_launcher):
             raise StagingError(f"invalid Fabric launcher version {args.fabric_launcher!r}")
         env["FABRIC_LAUNCHER_VERSION"] = args.fabric_launcher
+    if args.level_type:
+        env["LEVEL_TYPE"] = args.level_type
     stamp = time.strftime("%Y%m%d-%H%M%S")
     base = f"uz-staging-{commit[:12]}-{stamp}"
     checks: list[dict] = []
@@ -795,6 +826,7 @@ def command_boot_test(args: argparse.Namespace) -> int:
         "server_config_files": config_count,
         "expected_jars": len(expected),
         "env": env,
+        "datapacks": datapacks,
         **restore_report,
     }
     for check in pre_checks:
@@ -808,6 +840,10 @@ def command_boot_test(args: argparse.Namespace) -> int:
             missing = sorted(expected_ids - ids)
             record("Fabric loaded every staged mod", count is not None and not missing,
                    f"Loader reported {count} mods including nested and built-in; missing: {missing or 'none'}")
+            if datapacks:
+                enabled = podman("exec", name, "rcon-cli", "datapack", "list", "enabled", check=False).stdout
+                for pack in datapacks:
+                    record(f"Datapack enabled: {pack}", f"file/{pack}" in enabled, enabled.strip()[-300:])
             if args.join_port is not None and args.join_wait > 0:
                 print(f"Join test: connect to 127.0.0.1:{args.join_port}; waiting {args.join_wait}s", flush=True)
                 time.sleep(args.join_wait)
@@ -880,6 +916,9 @@ def main(argv: list[str] | None = None) -> int:
                            "instead of the artifact; the manifest stays the baseline")
     boot.add_argument("--join-port", type=int, help="publish the game port on 127.0.0.1:PORT for a join test")
     boot.add_argument("--join-wait", type=int, default=0, help="seconds to hold the first boot open for joining")
+    boot.add_argument("--level-type", help="world preset for the new world, as production's LEVEL_TYPE (e.g. wover:normal)")
+    boot.add_argument("--datapack", action="append", metavar="PATH",
+                      help="server/datapacks/NAME tracked at the artifact's commit, installed into the new world; repeatable")
 
     args = parser.parse_args(argv)
     handlers = {"stage": command_stage, "verify": command_verify, "boot-test": command_boot_test}

@@ -256,5 +256,47 @@ class RestoreTest(unittest.TestCase):
             staging.find_data_root(self.root / "a" / "backups" / "missing")
 
 
+class DatapackTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.temp.name) / "repo"
+        self.data = Path(self.temp.name) / "data"
+        pack_dir = self.repo / "server" / "datapacks" / "demo"
+        (pack_dir / "data" / "minecraft" / "worldgen" / "noise").mkdir(parents=True)
+        (pack_dir / "pack.mcmeta").write_text('{"pack": {"min_format": 121, "max_format": 121}}')
+        (pack_dir / "data" / "minecraft" / "worldgen" / "noise" / "temperature.json").write_text('{"base_octave": -11}')
+        (self.repo / "server" / "datapacks" / "nopack").mkdir()
+        (self.repo / "server" / "datapacks" / "nopack" / "readme.txt").write_text("x")
+        # an uncommitted file must not be copied: datapacks come from the commit
+        for args in (["init", "-q"], ["add", "."], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "t"]):
+            staging.git(self.repo, *args)
+        (pack_dir / "untracked.json").write_text("{}")
+        self.commit = staging.git(self.repo, "rev-parse", "HEAD").decode().strip()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_copies_tracked_files_into_world_datapacks(self):
+        names = staging.apply_datapacks(self.repo, self.commit, self.data, ["server/datapacks/demo/"])
+        self.assertEqual(names, ["demo"])
+        root = self.data / "world" / "datapacks" / "demo"
+        self.assertTrue((root / "pack.mcmeta").is_file())
+        self.assertEqual((root / "data/minecraft/worldgen/noise/temperature.json").read_text(), '{"base_octave": -11}')
+        self.assertFalse((root / "untracked.json").exists())
+
+    def test_rejects_paths_outside_datapacks_and_missing_pack_mcmeta(self):
+        for path in ["server/config", "server/datapacks", "server/datapacks/demo/data", "../demo"]:
+            with self.assertRaises(StagingError):
+                staging.apply_datapacks(self.repo, self.commit, self.data, [path])
+        with self.assertRaises(StagingError):
+            staging.apply_datapacks(self.repo, self.commit, self.data, ["server/datapacks/nopack"])
+
+    def test_level_type_pattern(self):
+        for good in ["wover:normal", "unimatrix:spaced", "minecraft:large_biomes"]:
+            self.assertTrue(staging.LEVEL_TYPE.fullmatch(good))
+        for bad in ["normal", "wover:normal;rm", "Wover:Normal", "a:b c"]:
+            self.assertFalse(staging.LEVEL_TYPE.fullmatch(bad))
+
+
 if __name__ == "__main__":
     unittest.main()

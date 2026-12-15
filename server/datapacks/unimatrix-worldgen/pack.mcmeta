@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "id": "unimatrix-worldgen",
+    "min_format": 121,
+    "max_format": 121,
+    "description": "Unimatrix Zero world generation: 2x biome scale, denser End cities, larger End biomes"
+  }
+}
