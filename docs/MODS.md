@@ -269,6 +269,7 @@ changing them later does not overwrite anyone's own settings.
 | Distant Horizons | `enableAutoUpdater` | `false` | The pack picks mod versions to match the server | [`config/DistantHorizons.toml`](../config/DistantHorizons.toml) |
 | WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
+| BetterEnd | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](#known-issues)); from 3.0.0, for new installs | [`config/betterend/client.json`](../config/betterend/client.json) |
 
 ### Planned for 3.0.0 (being tested on the live server)
 
@@ -292,5 +293,5 @@ They do not affect the world or the server.
 | What you see | Cause | Workaround |
 |---|---|---|
 | A magenta-and-black square above villagers and other mobs, sometimes visible through blocks | Nameplate's health-bar icon fails to draw; its texture is present, so another rendering mod is suspected | **Mod Menu → Nameplate**: turn **Health Bar** off. Optionally turn **Show Hostile Only** on to drop nameplates from villagers and animals |
-| In the End, stars and the sky drawn over the terrain | BetterEnd's custom End sky; a clash with Distant Horizons is suspected | **Mod Menu → BetterEnd**: turn **Custom Sky** off (you get the plain End sky) |
+| In the End, stars and the sky drawn over the terrain | BetterEnd's custom End sky; a clash with Distant Horizons is suspected | Off by default for installs from 3.0.0 on. Older installs: **Mod Menu → BetterEnd**, turn **Custom Sky** off (you get the plain End sky) |
 | In the End, distant floating islands look like walls or flat sheets | Distant Horizons treats the sunless End as underground | **Mod Menu → Distant Horizons → Advanced options → Graphics**: under **Culling** turn **Cave Culling** off; under **Quality** set **Vertical Quality** to **High** |

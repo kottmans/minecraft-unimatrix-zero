@@ -15,6 +15,8 @@ deleted; `world-v1.0.0` is kept.
 - Overworld biomes 1.75 times as wide, and Biomes O' Plenty regions larger
 - End land, void and barrens biomes 1.75 times as wide
 - Three times as many End cities and Moog's End structures
+- New installs start with BetterEnd's custom End sky off, since it draws over
+  the terrain; existing installs keep their setting
 
 ### Not included
 - When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and

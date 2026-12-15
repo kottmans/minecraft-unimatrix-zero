@@ -6,6 +6,11 @@ hash = "4f2ac9e35e87a22c8b7efae979a45c89367a874711713bf6fad9bd4c4a5c1cd5"
 preserve = true
 
 [[files]]
+file = "config/betterend/client.json"
+hash = "77768c02b91f14441603938c23f8d78fe512d1a895e5daad64a37299e48e5ceb"
+preserve = true
+
+[[files]]
 file = "config/gofish/telemetry-config.json"
 hash = "154d144485424366f765f7f33edf632b42b64eae3cc5a83bcffd794d7c03f4ea"
 preserve = true
