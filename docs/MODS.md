@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 2.1.0 and what it does, grouped by what you notice in
+Every mod in pack version 2.2.0 and what it does, grouped by what you notice in
 game. You never install these yourself: the launcher downloads the right files
 before each start.
 
@@ -182,9 +182,14 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 
 | Mod | What it does |
 |---|---|
+| Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only)* |
+| Xaero's World Map | A full-screen map of everywhere you have explored *(players only)* |
 | Mod Menu | An in-game list of installed mods, with their settings *(players only)* |
 | LuckPerms | Permission groups that decide who can use which commands *(server only)* |
 | Vanilla Permissions | Lets LuckPerms control Minecraft's own commands *(server only)* |
+
+The maps can mark waypoints, but teleporting to one uses the `/tp` command,
+which ordinary players cannot use.
 
 ## Resource pack
 

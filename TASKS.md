@@ -20,6 +20,14 @@ Staging: release commit `9bcd146` staged 136 server JARs (130 both, 6 server-onl
 
 Deployment, 2026-12-14: before the stop, `/tick query` on v2.0.0 with no players reported 0.1 ms per tick (P95 and P99 0.2 ms), too idle to show Lithium's effect; a reading with players online is still to be taken. The maintainer stopped the server, copied the five new server JARs and fixed their ownership; the live `mods/` then matched the `9bcd146` manifest (136 JARs) with `mods/luckperms/` intact. The server started with 231 mods loaded, all five new ones included, LuckPerms 5.5.85 enabled and no errors logged; its 15 warnings all came from mods already in v2.0.0. The stable selector was moved to `9bcd146` (`a22e665`), and the GitHub API served it within seconds. The published Prism package, unpacked into an empty directory, selected `9bcd146` and installed exactly its 137 client files, every hash matching, without Lithium. The maintainer reported v2.1.0 running fine. Still open: the second player's update and join, a `/tick query` reading with players online, and the `v2.1.0` tag and GitHub release.
 
+## T-019 — Release v2.2.0: Xaero's maps
+
+Status: In progress (requested by the maintainer 2026-12-14) | Priority: Medium | Risk: Low | Depends on: T-017
+
+Scope: add Xaero's Minimap (Modrinth `1bokaNcj`) and Xaero's World Map (`NcUtCpym`) on clients only. Modrinth lists both as required on clients and optional on servers; neither needs the server, so the server artifact and production stay unchanged and no server deployment is needed. The Fair-Play edition of the minimap, which removes cave mode and the radar, has no 26.3 build. Waypoint teleport runs `/tp`, which ordinary players cannot use (REQ-005). Release: client dependency check and an install test from the candidate, then move the stable selector.
+
+Progress: pinned on 2026-12-14 from Modrinth, each JAR checked against its SHA-512: Minimap 26.6.3 (`nlWMQvIZ`) and World Map 1.47.3 (`WcnIWnOg`), both released 2026-12-08, All Rights Reserved, downloaded from Modrinth rather than redistributed. Each requires only Fabric API; Open Parties and Claims is optional and not added. Both bundle `xaerolib`. `pack.toml` is 2.2.0 with a CHANGELOG entry; 144 entries (138 client, 136 server), no duplicate projects. A static check of the client set found every requirement met and no `breaks`; the server set is unchanged. Update test: the v2.1.0 test install from T-017, updated from the uncommitted pack served locally, downloaded only the two map JARs and then held exactly the 139 v2.2.0 client files, every hash matching.
+
 ## T-018 — Audit libraries no mod requires
 
 Status: Proposed | Priority: Low | Risk: Low | Depends on: T-017

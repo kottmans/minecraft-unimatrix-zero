@@ -169,6 +169,7 @@ Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); e
 | End | BetterEnd (requires BCLib), Nullscape and Moog's End Structures, replacing Enderscape (T-011) |
 | Villages | Village Quest and MCA Reborn; retain Epic Villages and Chef's Delight |
 | Building | Rechiseled, Beautify: Refabricated, Macaw's Paths and Pavings, Doors and Trapdoors, Chisels & Bits for Fabric, Countered's Terrain Slabs; Macaw's Holidays and Macaw's Biomes O' Plenty (T-017) |
+| Maps | T-019: Xaero's Minimap and Xaero's World Map (client only); waypoint teleport stays behind `/tp` permissions (REQ-005) |
 | Performance | T-017: Lithium (server only; measure tick times before and after), FerriteCore (both sides), ImmediatelyFast, Entity Culling and Dynamic FPS (client only) |
 | Deferred/blocked | RPG Enchanting: compatibility and overlap not verified; retain existing enchanting. Create Fly is removed with the fresh world (DEC-010); Copycats+ excluded. Chisels & Bits for Fabric had no 26.3 Fabric build on Modrinth on 2026-12-14. Other previously discussed optional candidates are not approved by default. |
 

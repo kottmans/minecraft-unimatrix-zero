@@ -2,7 +2,14 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## [2.1.0] - Unreleased
+## [2.2.0] - Unreleased
+
+Maps, on the current world. Players only: the server is unchanged.
+
+### Added
+- Xaero's Minimap and Xaero's World Map
+
+## [2.1.0] - 2026-12-14
 
 New building blocks and performance mods, on the current world.
 
