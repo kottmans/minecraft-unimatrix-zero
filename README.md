@@ -14,6 +14,8 @@ multiplayer cooperation, and creative building.
 | Fabric API | 0.167.0+26.3 |
 | Java | 25 |
 
+See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
+
 ## Joining the Server
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your
@@ -102,6 +104,7 @@ original sources, not stored here.
 
 | Document | Purpose |
 | --- | --- |
+| [Mod list](docs/MODS.md) | Every mod in the pack and what it does |
 | [Project](PROJECT.md) | Requirements, architecture, decisions, roadmap and testing policy |
 | [Active tasks](TASKS.md) | Unfinished work and acceptance criteria |
 | [Completed tasks](COMPLETED_TASKS.md) | Historical implementation evidence |
