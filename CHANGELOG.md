@@ -2,7 +2,7 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## [4.0.0] - Unreleased
+## [4.0.0] - 2026-12-16
 
 A new start on Minecraft 1.21.1 with NeoForge, on a new world. Everyone needs a
 new Prism instance; the 26.3 one cannot be updated.

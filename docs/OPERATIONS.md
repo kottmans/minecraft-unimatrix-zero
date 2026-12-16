@@ -1,6 +1,6 @@
 # Unimatrix Zero — Operations Runbook
 
-**Last documented:** 2026-12-14\
+**Last documented:** 2026-12-16 (section 9.6); the rest 2026-12-14\
 **Scope:** Existing production Minecraft server, networking, modpack distribution, administration, troubleshooting and recovery.\
 **Status:** Production baseline operational when last tested and released as `v1.0.0`; the release procedure is in [RELEASE](RELEASE.md).
 
@@ -529,7 +529,13 @@ v1.0.0 needed no deployment, because production's live JARs already matched its 
 
 ### 9.6 Moving production to 4.0.0
 
-Not done yet. Production still runs 26.3 on Fabric; sections 2 to 9 describe it.
+Done on 2026-12-15 and 2026-12-16. Sections 2 to 9 still describe the 26.3 setup;
+where they differ, this section is right. Deployed on 2026-12-16: 180 server JARs of
+the 4.0.0 release (LuckPerms 5.4.150) and its three data packs, on a new world, with
+image `itzg/minecraft-server@sha256:34d9cc2d392774859412d7a73ce6c6e9849d01f1c5b6e11cdd05a1a55f57e6d8`.
+Checked: mod hashes, data packs, whitelist, server ping and a player's join. Not
+checked: a restore of a 4.0.0 backup.
+
 Version 4.0.0 runs Minecraft 1.21.1 on NeoForge with Java 21 and a new world
 ([DEC-015](../PROJECT.md#dec-015--minecraft-1211-on-neoforge)). Container template changes:
 
@@ -555,7 +561,7 @@ Order, in an announced maintenance window with no players online:
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.2.0 is the last tagged release, on Minecraft 26.3 / Fabric 0.20.1. Production and 26.3 clients run the untagged 3.0.0 commit `9cde509`; the move to 4.0.0 is prepared in section 9.6 (T-030). Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production runs version 4.0.0 on Minecraft 1.21.1 / NeoForge since 2026-12-16 (section 9.6, T-030). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

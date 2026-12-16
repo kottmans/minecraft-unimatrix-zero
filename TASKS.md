@@ -20,17 +20,19 @@ Built: option 1. The zip carries a `servers.dat` made by `scripts/client/package
 
 ## T-030 — Move to Minecraft 1.21.1 on NeoForge
 
-Status: In progress (maintainer, 2026-12-15) | Priority: High | Risk: High | Depends on: —
+Status: Released as 4.0.0 on 2026-12-16; open until another player has installed the zip and joined | Priority: High | Risk: High | Depends on: —
 
-Scope: [DEC-015](PROJECT.md#dec-015--minecraft-1211-on-neoforge): rebuild the pack for Minecraft 1.21.1 and NeoForge 21.1.268 as version 4.0.0 on a new world. The 26.3 release `a553e7e` is pushed but not deployed; the live server and the stable selector stay on 26.3 (`9cde509`) until 4.0.0 is ready. The 26.3 test files, containers and Prism instances on Spock were deleted at the maintainer's request.
+Scope: [DEC-015](PROJECT.md#dec-015--minecraft-1211-on-neoforge): rebuild the pack for Minecraft 1.21.1 and NeoForge 21.1.268 as version 4.0.0 on a new world. The 26.3 selector stays frozen at `9cde509`. The 26.3 test files, containers and Prism instances on Spock were deleted at the maintainer's request.
 
 Mods: of the 182 entries in `a553e7e`, 157 have a 1.21.1 NeoForge build. BetterEnd (New Dawn), Farmer's Delight, My Nether's Delight, Beautify, ModernFix and the accessory slots (Curios) change to their NeoForge counterparts. Dropped: Wilder Wild, Village Quest, RpgDifficulty, Nameplate, DragonLoot, Biome Strongholds, World Alive, 3D Maps, Wet Sand and Ripple. Added at the maintainer's request: Vanilla Backport (with Platform), MCA: Quests, When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and Jacaranda 1.2.0 (beta, used without its companion Punchy). Players can switch off any mod (DEC-014). Added on 2026-12-16 at the maintainer's request: Shippy Ships, Moog's Mineshafts Reimagined, Moog's Bountiful Structures, Ember's Castles And Keeps, Streams Reflowing, Scorched, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm, Cataclysm: Spellbooks, Archaion, Gliders, ATi Structures and Towers of the Wild Modded, with their libraries.
 
 Converted: launcher template, player package, staging tool (NeoForge metadata, `/neoforge mods`), world generation and skill tree data packs, server settings. New: `unimatrix-fixes` repairs 11 Beautify loot tables written in a pre-1.21 format. WorldWeaver ignores other world types unless `force_default_world_preset` is `false`.
 
-Evidence, 2026-12-15 on Spock: 51 offline tests pass. `stage` verified 160 server JARs (138 both, 22 server only). The boot test (image tag `java21`, 4 GB heap, `unimatrix:spaced`, all three data packs) started, restarted and restarted offline with every check passing: 210 mod files loaded, the skill trees loaded without errors, the End's biome sizes are 448, and Beautify's loot errors are gone. Structures from the four added structure mods generate. Remaining log errors are minor: BCLib's level check on a new world and four advancements whose parents are missing. The player package builds identically twice from one commit; it has not been imported into Prism, and the game has not been started.
+Evidence, 2026-12-15 on Spock: 51 offline tests pass. `stage` verified 160 server JARs (138 both, 22 server only). The boot test (image tag `java21`, 4 GB heap, `unimatrix:spaced`, all three data packs) started, restarted and restarted offline with every check passing: 210 mod files loaded, the skill trees loaded without errors, the End's biome sizes are 448, and Beautify's loot errors are gone. Structures from the four added structure mods generate. Remaining log errors are minor: BCLib's level check on a new world and four advancements whose parents are missing. The player package builds identically twice from one commit.
 
-Remaining: start the game, measure frame rates and try the skill trees with a real player; build and test the player package; production steps ([OPERATIONS](docs/OPERATIONS.md#96-moving-production-to-400)); create `launcher/stable-1.21.1.txt`; release. Later: capture other server settings worth changing, and consider geographic difficulty (REQ-004) now that RpgDifficulty is gone.
+Evidence, 2026-12-16: production runs 180 server JARs on a new world, and the maintainer joined and played without a crash or lag warning. The player package, unpacked into an empty directory, installed 173 mods and the resource pack from the internet; all 174 hashes matched.
+
+Remaining: an import of the package into Prism by another player, Windows included; frame rates; the skill trees in play; and what is [not checked yet](docs/KNOWN_ISSUES.md#not-checked-yet). Later: capture other server settings worth changing, and consider geographic difficulty (REQ-004) now that RpgDifficulty is gone.
 
 ## T-031 — Magic skill tree and balanced boosts
 

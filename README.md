@@ -8,13 +8,13 @@ multiplayer cooperation, and creative building.
 
 | Component | Version |
 |---|---|
-| Modpack | 4.0.0 (in testing) |
+| Modpack | 4.0.0 |
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.268 |
 | Java | 21 |
 
 Versions up to 3.0.0 were for Minecraft 26.3 with Fabric. Version 4.0.0 is a new
-start on a new world; the server moves to it when it is released.
+start on a new world, and the server runs it.
 
 See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 
@@ -103,7 +103,7 @@ overhaul, villages and building blocks) on a fresh world.
 Version 2.1.0 adds more Macaw's building blocks and
 performance mods, and 2.2.0 adds Xaero's minimap and
 world map. Version 4.0.0 moves the pack to Minecraft 1.21.1
-on NeoForge and is being tested.
+on NeoForge, on a new world.
 
 ## License
 
