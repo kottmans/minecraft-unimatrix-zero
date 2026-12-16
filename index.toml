@@ -21,6 +21,11 @@ hash = "154d144485424366f765f7f33edf632b42b64eae3cc5a83bcffd794d7c03f4ea"
 preserve = true
 
 [[files]]
+file = "config/weatherglass.properties"
+hash = "e56f58e1f0ac5b8bf44738cf154d21b786b9602db431fae1a9d95dceff770e8f"
+preserve = true
+
+[[files]]
 file = "config/wover/client.json"
 hash = "b6f117041d75f4d60ee43582b49a9f94bdf980c0c040bf83ee047045ba462f13"
 preserve = true

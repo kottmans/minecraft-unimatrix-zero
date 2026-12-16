@@ -25,6 +25,8 @@ new Prism instance; the 26.3 one cannot be updated.
 - Performance mods for players: Sodium Extra, Reese's Sodium Options, More
   Culling, Better Block Entities, BadOptimizations, Ixeris, Async Logger and
   spark; ModernFix on both sides
+- Weather Glass also shows rain, snow and frost on the glass of Macaw's Windows
+  and The Sift
 
 ### Changed
 - BetterEnd is now BetterEnd: New Dawn; Farmer's Delight, My Nether's Delight and

@@ -347,6 +347,7 @@ new world.
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
 | BetterEnd: New Dawn | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](#known-issues)) | [`config/betterend/client.json`](../config/betterend/client.json) |
 | Cinematic Interactions | `multiplayer.serverHintSeen` | `true` (`false`) | Skips its first-start question about a client-only mode: our server has the mod, so the full mode applies (`clientOnlyMode` stays `false`) | [`config/cinematic-client.json`](../config/cinematic-client.json) |
+| Weather Glass | `glass_mods_auto` | `mcwwindows,the_sift` (none) | Rain, snow and frost also show on Macaw's mosaic and one-way glass and The Sift's Ichor Glass. Macaw's framed windows are not covered: the mod only picks blocks with "glass" in their name | [`config/weatherglass.properties`](../config/weatherglass.properties) |
 
 ## Known issues
 
