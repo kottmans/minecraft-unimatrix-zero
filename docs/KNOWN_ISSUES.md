@@ -25,6 +25,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 7 | Macaw's framed windows show no rain, snow or frost | Weather Glass only supports full glass blocks and panes | None; mosaic and one-way glass do work |
 | 8 | Distant Horizons warns about a "G1 garbage collector" at the start | Advice only: it cost about 1% of the time when measured | Ignore it, or set `showGarbageCollectorWarning = false` in `config/DistantHorizons.toml` |
 | 9 | A villager in a mineshaft dies in a wall | Seen once on a test server: Moog's mineshafts spawn villagers in tight spots | None |
+| 22 | A large building hangs over a slope or valley | Many mods measure the ground at one spot. Solved for the four largest of When Dungeons Arise, in newly created land only. Two palaces built with the fix still had 1% and 5% of their base more than 10 blocks up | Tell us which building and where; others can get the same ground check |
 
 ## Missing features
 
@@ -41,7 +42,6 @@ Parts of mods that do not work in these versions.
 
 | # | What | Why it might be a problem |
 |---|---|---|
-| 15 | Joining the live server since LuckPerms was replaced | Works on a small test server; nobody has joined the real one yet |
 | 16 | The trusted players' extra commands | They were set up for a permissions mod that has no NeoForge version |
 | 17 | Frame rate and looks of Streams Reflowing, Iron's Spells, L_Ender's Cataclysm, Archaion and Shippy Ships | Only tested on a server, which draws nothing |
 | 18 | Shippy Ships with MCA villagers as crew, and with wood from other mods | The mod's page says other woods need an extra data pack |
@@ -68,7 +68,8 @@ You can ignore these in the server's log.
 
 | Fixed on | Problem | Solution |
 |---|---|---|
-| 2026-12-16 | "Invalid player data" when joining the server | LuckPerms 5.4.150 instead of 5.4.140 ([details](DEVELOPMENT.md#luckperms-on-1211)); see 15 |
+| 2026-12-16 | The Shiraz Palace hung in the air (63% of its base more than 10 blocks up) | Ground check in the `unimatrix-fixes` data pack; see 22 for other buildings |
+| 2026-12-16 | "Invalid player data" when joining the server | LuckPerms 5.4.150 instead of 5.4.140 ([details](DEVELOPMENT.md#luckperms-on-1211)). A player has joined the live server since (was 15) |
 | 2026-12-16 | Tavern quest villagers did not offer their maps | [Link between Dungeons and Taverns and MCA Reborn](MODS.md#links-between-mods) |
 | 2026-12-16 | Bastion chests had no My Nether's Delight loot (was 10) | `unimatrix-fixes` data pack: its loot files use a name that our Farmer's Delight no longer reads |
 | 2026-12-16 | Two When Dungeons Arise advancements could not be earned | `unimatrix-fixes` data pack |

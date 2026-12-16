@@ -1,0 +1,22 @@
+{
+  "type": "lithostitched:set_structure_spawn_condition",
+  "structures": "dungeons_arise:illager_windmill",
+  "spawn_condition": {
+    "type": "lithostitched:grid",
+    "radius": 32,
+    "distance_between_points": 16,
+    "condition": {
+      "type": "lithostitched:height_filter",
+      "range_type": "heightmap_relative",
+      "heightmap": "WORLD_SURFACE_WG",
+      "permitted_range": [
+        -12,
+        4
+      ]
+    },
+    "allowed_count": [
+      21,
+      25
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "lithostitched:set_structure_spawn_condition",
+  "structures": "dungeons_arise:infested_temple",
+  "spawn_condition": {
+    "type": "lithostitched:grid",
+    "radius": 48,
+    "distance_between_points": 16,
+    "condition": {
+      "type": "lithostitched:height_filter",
+      "range_type": "heightmap_relative",
+      "heightmap": "WORLD_SURFACE_WG",
+      "permitted_range": [
+        -52,
+        -10
+      ]
+    },
+    "allowed_count": [
+      42,
+      49
+    ]
+  }
+}

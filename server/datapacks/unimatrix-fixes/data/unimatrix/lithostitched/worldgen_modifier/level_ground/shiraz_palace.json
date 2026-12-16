@@ -1,0 +1,22 @@
+{
+  "type": "lithostitched:set_structure_spawn_condition",
+  "structures": "dungeons_arise:shiraz_palace",
+  "spawn_condition": {
+    "type": "lithostitched:grid",
+    "radius": 96,
+    "distance_between_points": 24,
+    "condition": {
+      "type": "lithostitched:height_filter",
+      "range_type": "heightmap_relative",
+      "heightmap": "WORLD_SURFACE_WG",
+      "permitted_range": [
+        2,
+        24
+      ]
+    },
+    "allowed_count": [
+      65,
+      81
+    ]
+  }
+}

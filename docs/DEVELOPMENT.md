@@ -100,6 +100,7 @@ Document every change that makes two or more mods work together, in the same com
 - **Which mod wins.** When two mods ship the same file, the game uses one of them whole. Do not infer which from the world: look the result up in the running server.
 - **Biome features.** Add them with `neoforge:add_features` under `data/unimatrix/neoforge/biome_modifier/`. A feature listed twice in a biome, or in a different order than in another biome, stops the server with "Feature order cycle found". Where another biome already uses a feature, place it again under an ID of our own.
 - **Damage types.** RPG Series tags its magic `c:is_magic`, Iron's Spells `neoforge:is_magic`, and Ace's Spell Utils (Cataclysm: Spellbooks) only `aces_spell_utils:*_magic`. Use `#unimatrix:magic` for all of them; `/neoforge tags minecraft:damage_type get unimatrix:magic` lists its contents.
+- **Ground check for a building.** Use Lithostitched's `set_structure_spawn_condition` with a `grid` of `height_filter` conditions, as in `level_ground/`. The range is the building's start height minus the ground height, so subtract how far the ground may rise and add how far it may drop.
 - **Switching a broken file off.** Put a file with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` at the same path in `unimatrix-fixes`.
 - **MCA villagers.** MCA Reborn replaces `minecraft:villager`. Find special villagers by their tags, not by that type.
 - **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.

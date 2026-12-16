@@ -10,11 +10,13 @@ Scope: from the [T-011 limits](COMPLETED_TASKS.md#t-011--release-the-expanded-pa
 
 ## T-026 — List the server in new players' games
 
-Status: Proposed (requested by the maintainer 2026-12-15) | Priority: Medium | Risk: Low | Depends on: —
+Status: Built on 2026-12-16, to be checked with the first import of the 4.0.0 zip (maintainer) | Priority: Medium | Risk: Low | Depends on: —
 
 Scope: on first launch, Unimatrix Zero should already be in the Multiplayer list, so a new player only clicks Join. Today each player adds `mc.unimatrixzero.world` by hand: the Prism package deliberately carries no server list ([release procedure](docs/RELEASE.md), player package), so this reverses that choice and must update that note and the README's joining steps.
 
 Options: (1) put `servers.dat` in the Prism package zip, which reaches only new downloads of the zip; (2) ship it through the pack as a preserved file (installed only when missing), like the BetterEnd and Cinematic Interactions defaults, which reaches every install without a server list and never overwrites a player's own list; this needs `staging.py` to accept a preserved root file besides `config/`; (3) a client mod that adds a default server, which is more than a data file needs. Option 2 is the likely choice. `servers.dat` is uncompressed NBT: generate it from the name and the public address (already in the README) with a small standard-library script, and decide whether to pre-accept the server resource-pack prompt (`acceptTextures`). Verify with a headless install that the file appears when missing and that an existing list is kept. Not to be published until the maintainer allows publishing again.
+
+Built: option 1. The zip carries a `servers.dat` made by `scripts/client/package_instance.py`, so updates never touch a player's list. It reaches new instances only, which 4.0.0 needs anyway. `acceptTextures` is left out, so Minecraft asks if the server ever offers a resource pack.
 
 ## T-030 — Move to Minecraft 1.21.1 on NeoForge
 

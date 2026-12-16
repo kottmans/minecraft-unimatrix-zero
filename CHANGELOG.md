@@ -61,6 +61,9 @@ new Prism instance; the 26.3 one cannot be updated.
 - Quest villagers in taverns sell maps to structures, also as MCA villagers
 - Two When Dungeons Arise advancements can be earned
 - Bastion chests hold My Nether's Delight's food and trophies
+- The largest buildings of When Dungeons Arise look for level ground instead of
+  hanging over valleys
+- New instances already have the Unimatrix Zero server in the Multiplayer list
 - New instances start with fewer keys that do two things at once; see the
   [key bindings](docs/KEYBINDINGS.md)
 

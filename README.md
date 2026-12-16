@@ -29,8 +29,9 @@ See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 4. Launch the instance. Before each start it downloads and checks the approved
    mods, so it needs an internet connection. If Prism asks for Java, let it
    download Java 21.
-5. Ask the server owner to add your Minecraft username to the whitelist, then
-   connect to `mc.unimatrixzero.world`.
+5. Ask the server owner to add your Minecraft username to the whitelist. Then
+   choose **Multiplayer** and join **Unimatrix Zero**, which is already in the list.
+   (In an instance you made earlier, add `mc.unimatrixzero.world` yourself.)
 6. On your first join, Minecraft Comes Alive asks who you are (name, gender
    and look) for its villager relationships. Choose freely; everyone starts at
    the same spawn.

@@ -7,10 +7,11 @@ Development tooling. The package is a deterministic zip holding:
                     command: run the release selector on the stable channel.
   mmc-pack.json     Minecraft and NeoForge, from launcher/prism/.
   minecraft/        The pinned Packwiz bootstrap and installer, and the
-                    release selector built from the tracked source, and the
-                    starting key bindings. Only the zip holds those: Packwiz
-                    must never manage options.txt, or an update could replace
-                    or delete a player's own settings.
+                    release selector built from the tracked source, the
+                    starting key bindings, and a server list with our server.
+                    Only the zip holds the last two: Packwiz must never manage
+                    options.txt or servers.dat, or an update could replace or
+                    delete a player's own settings.
 
 It holds no mods: Packwiz installs them before every launch. Inputs are read
 from one Git commit, so the same commit and pins give the same bytes.
@@ -46,6 +47,7 @@ PINNED = {
         "c9f646908d340d84773948a9a7d98bc1dae250d35e1016dc6e2b8459760b5598"),
 }
 INSTANCE_NAME = "Unimatrix Zero"
+SERVER_ADDRESS = "mc.unimatrixzero.world"
 ZIP_DATE = (2020, 1, 1, 0, 0, 0)
 JAR_DATE = "2020-01-01T00:00:02Z"
 USER_AGENT = "Unimatrix-Zero-Packaging/1.0"
@@ -81,6 +83,16 @@ def instance_cfg(selector: str = STABLE_SELECTOR, name: str = INSTANCE_NAME) -> 
         "WrapperCommand=",
         "",
     ])
+
+
+def server_list(name: str = INSTANCE_NAME, address: str = SERVER_ADDRESS) -> bytes:
+    """Minecraft's servers.dat (uncompressed NBT) with one server in it."""
+    def text(value: str) -> bytes:
+        data = value.encode()
+        return len(data).to_bytes(2, "big") + data
+    server = b"".join(b"\x08" + text(key) + text(value) for key, value in (("ip", address), ("name", name))) + b"\x00"
+    servers = b"\x09" + text("servers") + b"\x0a" + (1).to_bytes(4, "big") + server
+    return b"\x0a" + text("") + servers + b"\x00"
 
 
 def check_runtime(pack_toml: bytes, mmc_pack: bytes) -> dict[str, str]:
@@ -181,6 +193,7 @@ def main(argv: list[str] | None = None) -> int:
             "THIRD-PARTY-NOTICES.txt": show("launcher/prism/THIRD-PARTY-NOTICES.txt"),
             "minecraft/release-selector.jar": selector,
             "minecraft/options.txt": show("launcher/prism/options.txt"),
+            "minecraft/servers.dat": server_list(),
         }
         for name in PINNED:
             entries[f"minecraft/{name}"] = fetch_pinned(name, args.cache)

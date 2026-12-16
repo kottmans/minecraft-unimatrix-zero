@@ -28,7 +28,9 @@ class OptionalModsTest(unittest.TestCase):
 
     def test_updates_never_manage_player_options(self):
         index = tomllib.loads((REPO / "index.toml").read_text())
-        self.assertNotIn("options.txt", [entry["file"] for entry in index["files"]])
+        files = [entry["file"] for entry in index["files"]]
+        self.assertNotIn("options.txt", files)
+        self.assertNotIn("servers.dat", files)
 
     def test_starting_keys_are_set_once_each(self):
         lines = (REPO / "launcher/prism/options.txt").read_text().splitlines()

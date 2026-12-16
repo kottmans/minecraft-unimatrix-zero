@@ -34,6 +34,13 @@ class InstanceConfigTest(unittest.TestCase):
         self.assertIn(pkg.STABLE_SELECTOR, command)
         self.assertIn("stable-1.21.1.txt?ref=main", command)
 
+    def test_server_list_is_what_minecraft_writes(self):
+        # The same bytes Minecraft 1.21.1 saves for one server added by hand, apart from its "hidden" flag.
+        self.assertEqual(pkg.server_list("A", "b.c"),
+                         b"\x0a\x00\x00\x09\x00\x07servers\x0a\x00\x00\x00\x01"
+                         b"\x08\x00\x02ip\x00\x03b.c\x08\x00\x04name\x00\x01A\x00\x00")
+        self.assertIn(b"mc.unimatrixzero.world", pkg.server_list())
+
     def test_no_machine_specific_settings(self):
         text = pkg.instance_cfg()
         for key in ("JavaPath", "OverrideJavaLocation", "uuid", "InstanceAccountId", "totalTimePlayed"):
