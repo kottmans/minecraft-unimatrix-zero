@@ -81,6 +81,10 @@ Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013
 
 The trees are designed in `scripts/skills/trees.py` and their capstone abilities in `scripts/skills/capstones.py`. After a change, run `python3 scripts/skills/build_skill_trees.py` to regenerate `server/datapacks/unimatrix-skills/` and [SKILL_TREES.md](SKILL_TREES.md), then `python3 -m unittest discover -s scripts/skills`. Do not edit the generated files. `--report` prints the pacing; `LIMITS` in `trees.py` caps what one player can reach in each stat. The data pack goes into the world's `datapacks/` folder.
 
+### LuckPerms on 1.21.1
+
+Use the build labelled for 1.21.4 (5.4.150). The last one labelled for 1.21.1 (5.4.140) kicks players with "Invalid player data" while they join, when another mod, such as Balm, checks a permission first. Newer builds were reported not to start. A server boot test does not show this; only a join does.
+
 ### Linking mods
 
 Document every change that makes two or more mods work together, in the same commit: a row under [links between mods](MODS.md#links-between-mods) with what it does, what happens without it, and the file. Prefer our own data pack files that refer to the mods' content by ID; do not copy a mod's files, whose licence may forbid it.
@@ -88,6 +92,8 @@ Document every change that makes two or more mods work together, in the same com
 - **Which mod wins.** When two mods ship the same file, the game uses one of them whole. Do not infer which from the world: look the result up in the running server.
 - **Biome features.** Add them with `neoforge:add_features` under `data/unimatrix/neoforge/biome_modifier/`. A feature listed twice in a biome, or in a different order than in another biome, stops the server with "Feature order cycle found". Where another biome already uses a feature, place it again under an ID of our own.
 - **Damage types.** RPG Series tags its magic `c:is_magic`, Iron's Spells `neoforge:is_magic`, and Ace's Spell Utils (Cataclysm: Spellbooks) only `aces_spell_utils:*_magic`. Use `#unimatrix:magic` for all of them; `/neoforge tags minecraft:damage_type get unimatrix:magic` lists its contents.
+- **Switching a broken file off.** Put a file with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` at the same path in `unimatrix-fixes`.
+- **MCA villagers.** MCA Reborn replaces `minecraft:villager`. Find special villagers by their tags, not by that type.
 - **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.
 
 ### CurseForge-only mods

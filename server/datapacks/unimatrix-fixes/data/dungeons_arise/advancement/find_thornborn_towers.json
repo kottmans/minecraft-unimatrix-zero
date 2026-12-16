@@ -1,0 +1,36 @@
+{
+  "parent": "dungeons_arise:wda_root",
+  "display": {
+    "icon": {
+      "id": "minecraft:rose_bush"
+    },
+    "title": {
+      "translate": "advancement.dungeons_arise.find_thornborn_towers.title",
+      "fallback": "Guns and Roses",
+      "color": "dark_aqua"
+    },
+    "description": {
+      "translate": "advancement.dungeons_arise.find_thornborn_towers.desc",
+      "fallback": "Find the Thornborn Towers"
+    },
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:thornborn_towers"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

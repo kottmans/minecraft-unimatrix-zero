@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "nbt": "{Tags:[\"dnt_quest_trader\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "unimatrix:quest_trader"
+  }
+}

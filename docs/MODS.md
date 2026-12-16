@@ -365,6 +365,9 @@ new world.
 | Pufferfish's Skills | Skill trees | 12 trees of our own (none without a data pack) | Long-term progress for fighting, gathering, exploring and crafting; see [skill trees](SKILL_TREES.md) | [`server/datapacks/unimatrix-skills/`](../server/datapacks/unimatrix-skills/) |
 | Beautify! | Drops of trellises, hanging pots and lamp jars | Fixed (they drop nothing in 2.0.2) | Its files use an older format that Minecraft 1.21 rejects | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Ember's Castles And Keeps | Biomes of its buildings | Deserts and plains added (forests only) | Its NeoForge version looks for deserts and plains under names that only Forge uses, so the Desert Tower and Villager Keep never appeared | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| When Dungeons Arise | Advancements for the Thornborn Towers and the Fishing Hut | Placed under the mod's first advancement (a missing one) | They could not be earned | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| Gliders | Accessory slots | Back (back and cape) | Nothing in the pack provides a cape slot, which logged an error | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| Cataclysm: Spellbooks, Dungeons and Taverns, Scorched | 11 recipes, one advancement and one function | Off | Their items or functions are missing in these versions, so they only logged errors | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` (`true`) | No usage data sent | [`server/config/gofish/telemetry-config.json`](../server/config/gofish/telemetry-config.json) |
 
@@ -378,6 +381,7 @@ Our own small files that make mods work together. They change neither mod.
 | Skill trees + RPG Series + Iron's Spells + Cataclysm: Spellbooks | The Philosopher skill (Alchemy) heals you for kills with magic from any of them, and with harming potions, poison and thorns | Each mod labels its magic differently, so only RPG Series spells counted | [`magic.json`](../server/datapacks/unimatrix-skills/data/unimatrix/tags/damage_type/magic.json), from [`capstones.py`](../scripts/skills/capstones.py) |
 | Skill trees + Farmer's Delight, More Delight, My Nether's Delight | Their meals earn points in the Cooking tree | Only vanilla food would count | [`trees.py`](../scripts/skills/trees.py) |
 | Skill trees + Critical Strike, Combat Roll, Spell Engine | The Combat tree improves critical hits, dodge rolls and evasion | Those mods' stats could only come from gear | [`trees.py`](../scripts/skills/trees.py) |
+| Dungeons and Taverns + MCA Reborn | After your first trade with a tavern's quest villager, they offer two maps to structures, each for 14 emeralds and a compass | Nothing happens: the trigger has a mistake, and the mod does not recognise MCA's villagers | [`quest_trader.mcfunction`](../server/datapacks/unimatrix-fixes/data/unimatrix/function/quest_trader.mcfunction) |
 
 The magic damage and magic resistance skills already work for both RPG Series and
 Iron's Spells without a link. Ideas not built yet are in

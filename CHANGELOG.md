@@ -57,6 +57,9 @@ new Prism instance; the 26.3 one cannot be updated.
 - Beautify's trellises, hanging pots and lamp jars drop items
 - Ember's Castles And Keeps also builds in deserts and plains
 - Scorched's oases, trees and cacti also appear in Terralith's deserts and badlands
+- Players can join: LuckPerms 5.4.140 refused them, so the server uses 5.4.150
+- Quest villagers in taverns sell maps to structures, also as MCA villagers
+- Two When Dungeons Arise advancements can be earned
 
 ## [3.0.0] - Never released
 

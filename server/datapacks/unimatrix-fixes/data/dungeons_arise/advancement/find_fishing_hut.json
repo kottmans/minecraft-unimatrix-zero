@@ -1,0 +1,36 @@
+{
+  "parent": "dungeons_arise:wda_root",
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancement.dungeons_arise.find_fishing_hut.title",
+      "fallback": "Fishing In The Dark",
+      "color": "dark_blue"
+    },
+    "description": {
+      "translate": "advancement.dungeons_arise.find_fishing_hut.desc",
+      "fallback": "Find a Fishing Hut"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:fishing_hut"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
