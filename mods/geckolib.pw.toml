@@ -1,13 +1,13 @@
 name = "Geckolib"
-filename = "geckolib-fabric-26.3-5.5.7.jar"
+filename = "geckolib-neoforge-1.21.1-4.9.6.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar"
+url = "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar"
 hash-format = "sha512"
-hash = "c7c89bd6c5f2801ef1575e2e1212202f5a3eff480d73503beff12b1d60dfb751112fccf36e36c243b26b6b492261cef12d8b2c1a92a734bb0b621daa8c158fc5"
+hash = "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33"
 
 [update]
 [update.modrinth]
 mod-id = "8BmcQJ2H"
-version = "kSxHvs99"
+version = "k7D9pAsm"

@@ -1,13 +1,13 @@
 name = "Macaw's Doors"
-filename = "mcw-doors-1.1.5-mc26.3fabric.jar"
+filename = "mcw-doors-1.1.5-mc1.21.1neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/kNxa8z3e/versions/xfU8SZ7D/mcw-doors-1.1.5-mc26.3fabric.jar"
+url = "https://cdn.modrinth.com/data/kNxa8z3e/versions/u7BRX44F/mcw-doors-1.1.5-mc1.21.1neoforge.jar"
 hash-format = "sha512"
-hash = "fec014859a250042914190053b29b0c8c6eae86187dd90160ffb2a036898720de2500c424178972fccc7c62edeca838805feb836d18d6c0ef34c7c6b1b329d53"
+hash = "43ddf00be46af91c009a95392a094f05017155214c46c7980042cbcf871864dc792416497019e688eb558897c87848bd70c282ec4a6d7b268e1ba30389ba987a"
 
 [update]
 [update.modrinth]
 mod-id = "kNxa8z3e"
-version = "xfU8SZ7D"
+version = "u7BRX44F"

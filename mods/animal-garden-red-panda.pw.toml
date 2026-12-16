@@ -1,0 +1,13 @@
+name = "Animal Garden - Red Panda"
+filename = "animalgarden-redpanda-1.1.1-neoforge-1.21.1-21.1.213.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7mT3pD13/versions/FH1K51kM/animalgarden-redpanda-1.1.1-neoforge-1.21.1-21.1.213.jar"
+hash-format = "sha512"
+hash = "6627a56a3d2e7e652bbc03b748fd79108902f59dc3a20623ed6936398801ca2fe9dfdcad641770795dc428a054f602d5aa1e2bfc46cd2e26d3b188714010e65a"
+
+[update]
+[update.modrinth]
+mod-id = "7mT3pD13"
+version = "FH1K51kM"

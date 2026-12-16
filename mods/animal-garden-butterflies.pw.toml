@@ -1,0 +1,13 @@
+name = "Animal Garden - Butterflies"
+filename = "animalgarden-butterflies-1.0.0-neoforge-1.21.1.265.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/S12m8Wjc/versions/GcBWPSAD/animalgarden-butterflies-1.0.0-neoforge-1.21.1.265.jar"
+hash-format = "sha512"
+hash = "4b01b1f3151ebd3e4b64b03de366574265e66c6e962c48c9c3906ce84c71b2e9da46867308e090e90610de264ce5c1f6b109b9c830f31adb0c7b9730a512c3c1"
+
+[update]
+[update.modrinth]
+mod-id = "S12m8Wjc"
+version = "GcBWPSAD"

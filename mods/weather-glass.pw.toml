@@ -1,15 +1,15 @@
 name = "Weather Glass"
-filename = "weatherglass-0.6.2-26.3-fabric.jar"
+filename = "weatherglass-0.6.2-1.21.1-neoforge.jar"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "ca93191d21ea50ab921bfbe79f748f94eba3ada1"
+hash = "3d62931b46a993bfdb58f99e3de1f11530dc5bc4"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9613436
+file-id = 9613334
 project-id = 1757481
 
 [option]

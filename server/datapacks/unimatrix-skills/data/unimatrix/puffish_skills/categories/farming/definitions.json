@@ -18,7 +18,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.05,
      "operation": "addition"
     }
@@ -44,7 +44,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.015,
      "operation": "addition"
     }
@@ -122,7 +122,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.015,
      "operation": "addition"
     }
@@ -204,7 +204,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.08,
      "operation": "addition"
     }
@@ -232,7 +232,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.2,
      "operation": "addition"
     }
@@ -542,7 +542,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:knockback_resistance",
+     "attribute": "minecraft:generic.knockback_resistance",
      "value": 0.002,
      "operation": "addition"
     }
@@ -594,7 +594,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:max_health",
+     "attribute": "minecraft:generic.max_health",
      "value": 0.5,
      "operation": "addition"
     }
@@ -678,7 +678,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:max_health",
+     "attribute": "minecraft:generic.max_health",
      "value": 1,
      "operation": "addition"
     }

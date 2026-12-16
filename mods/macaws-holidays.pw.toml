@@ -1,13 +1,13 @@
 name = "Macaw's Holidays"
-filename = "mcw-holidays-1.1.3-mc26.3fabric.jar"
+filename = "mcw-holidays-1.1.2-mc1.21.1neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/rH20L2Lp/versions/s54o5rUj/mcw-holidays-1.1.3-mc26.3fabric.jar"
+url = "https://cdn.modrinth.com/data/rH20L2Lp/versions/2mO9Xhpt/mcw-holidays-1.1.2-mc1.21.1neoforge.jar"
 hash-format = "sha512"
-hash = "078c180c682f79a0ed89bfc5937d8597e93c73ffe3310eb17b144e31b44a212ceb0cf5524d234f2f3bf7f0f520a52d0c7fb0fe291f8c79a846188abb51d9cb57"
+hash = "439c93fe0a8ca363898b3d3d85e0413d7988927ae0a2716e2c4deed9a4097607087abc09a7dc60ac726d7cab9491d444e296ee57e5f0708ddb8951df2ac911a2"
 
 [update]
 [update.modrinth]
 mod-id = "rH20L2Lp"
-version = "s54o5rUj"
+version = "2mO9Xhpt"

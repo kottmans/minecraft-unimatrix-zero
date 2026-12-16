@@ -1,0 +1,13 @@
+name = "Animal Garden - Lion"
+filename = "animalgarden-lion-1.0.0-neoforge-1.21.1-21.1.218.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dA4X7lKe/versions/l37WfrVy/animalgarden-lion-1.0.0-neoforge-1.21.1-21.1.218.jar"
+hash-format = "sha512"
+hash = "bd5456102f22224dbf15b4148963b312fcc114d8e5f646da52edba67acceba105f09aea41fc80e5e4bb60b54d4a1143aabafd6e4021a5e9a7ad7c3b9e732232a"
+
+[update]
+[update.modrinth]
+mod-id = "dA4X7lKe"
+version = "l37WfrVy"

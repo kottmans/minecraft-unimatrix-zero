@@ -1,13 +1,13 @@
 name = "Anvian's Lib"
-filename = "anvianslib-fabric-26.1-1.5.0.jar"
+filename = "anvianslib-neoforge-1.21-1.4.2.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/PuTjrq4T/versions/yF1sty8C/anvianslib-fabric-26.1-1.5.0.jar"
+url = "https://cdn.modrinth.com/data/PuTjrq4T/versions/XjDQpd47/anvianslib-neoforge-1.21-1.4.2.jar"
 hash-format = "sha512"
-hash = "715ac37c2097b4a5e464cd71a5ae45ce423bd4935d8c5d70639116dcfe1d960728dca2aa6c2457da16d7dced255508a99814f1b6f0fcaff060fee470081cd7af"
+hash = "03dc3b8166f7e9a6d78c8ce2c0993f0b6baa543a5752d1bab754ee816b3c513bad7c0d53f63d9a467be14b94d399f8aadb9a51af06ef1c05692f46c25dff7706"
 
 [update]
 [update.modrinth]
 mod-id = "PuTjrq4T"
-version = "yF1sty8C"
+version = "XjDQpd47"

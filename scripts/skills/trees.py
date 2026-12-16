@@ -11,32 +11,34 @@ from __future__ import annotations
 from build_skill_trees import Bonus, Branch, Node, Tree
 
 PA, MC = "puffish_attributes:", "minecraft:"
+# Minecraft 1.21.1 still prefixes its attributes; 1.21.2 dropped the prefixes.
+GENERIC, PLAYER = "minecraft:generic.", "minecraft:player."
 
 # The most any player can get from all trees together.
 LIMITS = {
     # Fighting
     PA + "melee_damage": 0.30, PA + "ranged_damage": 0.30, PA + "magic_damage": 0.35,
     PA + "sword_damage": 0.45, PA + "axe_damage": 0.55, PA + "trident_damage": 0.60, PA + "mace_damage": 0.45,
-    MC + "attack_speed": 0.15, MC + "sweeping_damage_ratio": 0.70, MC + "entity_interaction_range": 0.5, PA + "armor_shred": 0.45,
+    GENERIC + "attack_speed": 0.15, PLAYER + "sweeping_damage_ratio": 0.70, PLAYER + "entity_interaction_range": 0.5, PA + "armor_shred": 0.45,
     PA + "toughness_shred": 0.20, PA + "knockback": 0.20, PA + "life_steal": 0.06,
     PA + "bow_projectile_speed": 0.20, PA + "crossbow_projectile_speed": 0.20,
     # Critical Strike gives everyone a 5% chance for +50% damage; these come on top.
     "critical_strike:chance": 0.10, "critical_strike:damage": 0.30,
     "spell_engine:evasion_chance": 0.05, "combat_roll:recharge": 0.25, "combat_roll:distance": 0.20, "combat_roll:count": 1,
     # Staying alive: five hearts and 15% resistance in all
-    MC + "max_health": 10, PA + "resistance": 0.15, PA + "melee_resistance": 0.10, PA + "ranged_resistance": 0.10,
-    PA + "magic_resistance": 0.35, MC + "armor": 4, MC + "armor_toughness": 3, MC + "knockback_resistance": 1.20,
-    MC + "explosion_knockback_resistance": 0.40, MC + "burning_time": 1.50, PA + "healing": 0.60,
+    GENERIC + "max_health": 10, PA + "resistance": 0.15, PA + "melee_resistance": 0.10, PA + "ranged_resistance": 0.10,
+    PA + "magic_resistance": 0.35, GENERIC + "armor": 4, GENERIC + "armor_toughness": 3, GENERIC + "knockback_resistance": 1.20,
+    GENERIC + "explosion_knockback_resistance": 0.40, GENERIC + "burning_time": 1.50, PA + "healing": 0.60,
     PA + "natural_regeneration": 1.0,
     # Working
     PA + "pickaxe_speed": 0.75, PA + "axe_speed": 0.70, PA + "shovel_speed": 0.70, PA + "breaking_speed": 0.25,
-    MC + "submerged_mining_speed": 1.30, MC + "block_interaction_range": 2.4, PA + "fortune": 2.2, MC + "luck": 6,
+    PLAYER + "submerged_mining_speed": 1.30, PLAYER + "block_interaction_range": 2.4, PA + "fortune": 2.2, GENERIC + "luck": 6,
     PA + "experience": 0.90, PA + "repair_cost": 0.35,
     # Moving
-    MC + "movement_speed": 0.10, PA + "sprinting_speed": 0.30, PA + "jump": 0.40, MC + "step_height": 0.4,
-    MC + "safe_fall_distance": 10, MC + "fall_damage_multiplier": 0.50, PA + "fall_reduction": 0.65, PA + "stamina": 1.5, PA + "stealth": 0.40,
-    MC + "sneaking_speed": 0.40, MC + "movement_efficiency": 1.30, MC + "water_movement_efficiency": 0.60,
-    MC + "oxygen_bonus": 5, PA + "mount_speed": 0.40, PA + "consuming_speed": 0.60,
+    GENERIC + "movement_speed": 0.10, PA + "sprinting_speed": 0.30, PA + "jump": 0.40, GENERIC + "step_height": 0.4,
+    GENERIC + "safe_fall_distance": 10, GENERIC + "fall_damage_multiplier": 0.50, PA + "fall_reduction": 0.65, PA + "stamina": 1.5, PA + "stealth": 0.40,
+    PLAYER + "sneaking_speed": 0.40, GENERIC + "movement_efficiency": 1.30, GENERIC + "water_movement_efficiency": 0.60,
+    GENERIC + "oxygen_bonus": 5, PA + "mount_speed": 0.40, PA + "consuming_speed": 0.60,
     PA + "tamed_damage": 0.45, PA + "tamed_resistance": 0.30,
 }
 ATTRIBUTES = set(LIMITS)
@@ -79,26 +81,26 @@ def sword(v): return pct(PA + "sword_damage", v, "sword damage")
 def axe(v): return pct(PA + "axe_damage", v, "axe damage")
 def trident(v): return pct(PA + "trident_damage", v, "trident damage")
 def mace(v): return pct(PA + "mace_damage", v, "mace damage")
-def attack_speed(v): return pct(MC + "attack_speed", v, "attack speed")
-def attack_reach(v): return add(MC + "entity_interaction_range", v, "blocks of attack reach")
-def fall_damage(v): return pct(MC + "fall_damage_multiplier", -v, "fall damage")
-def sweep(v): return share(MC + "sweeping_damage_ratio", v, "sweep damage")
+def attack_speed(v): return pct(GENERIC + "attack_speed", v, "attack speed")
+def attack_reach(v): return add(PLAYER + "entity_interaction_range", v, "blocks of attack reach")
+def fall_damage(v): return pct(GENERIC + "fall_damage_multiplier", -v, "fall damage")
+def sweep(v): return share(PLAYER + "sweeping_damage_ratio", v, "sweep damage")
 def shred(v): return pct(PA + "armor_shred", v, "of the target's armour ignored")
 def tough_shred(v): return pct(PA + "toughness_shred", v, "of the target's toughness ignored")
 def knockback(v): return pct(PA + "knockback", v, "knockback")
 def life_steal(v): return pct(PA + "life_steal", v, "of damage dealt healed")
 def arrow(v): return pct(PA + "bow_projectile_speed", v, "arrow speed")
 def bolt(v): return pct(PA + "crossbow_projectile_speed", v, "bolt speed")
-def health(v): return add(MC + "max_health", v, "max health (2 is one heart)")
+def health(v): return add(GENERIC + "max_health", v, "max health (2 is one heart)")
 def resist(v): return pct(PA + "resistance", v, "damage resistance")
 def melee_resist(v): return pct(PA + "melee_resistance", v, "melee resistance")
 def ranged_resist(v): return pct(PA + "ranged_resistance", v, "projectile resistance")
 def magic_resist(v): return pct(PA + "magic_resistance", v, "magic resistance")
-def armor(v): return add(MC + "armor", v, "armour")
-def toughness(v): return add(MC + "armor_toughness", v, "armour toughness")
-def steady(v): return share(MC + "knockback_resistance", v, "knockback resistance")
-def blast(v): return share(MC + "explosion_knockback_resistance", v, "explosion knockback resistance")
-def burning(v): return pct(MC + "burning_time", -v, "time on fire")
+def armor(v): return add(GENERIC + "armor", v, "armour")
+def toughness(v): return add(GENERIC + "armor_toughness", v, "armour toughness")
+def steady(v): return share(GENERIC + "knockback_resistance", v, "knockback resistance")
+def blast(v): return share(GENERIC + "explosion_knockback_resistance", v, "explosion knockback resistance")
+def burning(v): return pct(GENERIC + "burning_time", -v, "time on fire")
 def crit(v): return pct("critical_strike:chance", v, "critical hit chance")
 def crit_damage(v): return pct("critical_strike:damage", v, "critical hit damage")
 def evade(v): return pct("spell_engine:evasion_chance", v, "chance to evade an attack")
@@ -111,24 +113,24 @@ def pickaxe(v): return pct(PA + "pickaxe_speed", v, "pickaxe speed")
 def axe_speed(v): return pct(PA + "axe_speed", v, "axe speed")
 def shovel(v): return pct(PA + "shovel_speed", v, "shovel speed")
 def breaking(v): return pct(PA + "breaking_speed", v, "block breaking speed")
-def wet_mining(v): return add(MC + "submerged_mining_speed", v, "underwater mining speed")
-def reach(v): return add(MC + "block_interaction_range", v, "blocks of reach")
+def wet_mining(v): return add(PLAYER + "submerged_mining_speed", v, "underwater mining speed")
+def reach(v): return add(PLAYER + "block_interaction_range", v, "blocks of reach")
 def fortune(v): return add(PA + "fortune", v, "Fortune")
-def luck(v): return add(MC + "luck", v, "luck")
+def luck(v): return add(GENERIC + "luck", v, "luck")
 def orbs(v): return pct(PA + "experience", v, "experience from orbs")
 def repair(v): return pct(PA + "repair_cost", -v, "anvil cost")
-def move(v): return pct(MC + "movement_speed", v, "movement speed")
+def move(v): return pct(GENERIC + "movement_speed", v, "movement speed")
 def sprint(v): return pct(PA + "sprinting_speed", v, "sprint speed")
 def jump(v): return pct(PA + "jump", v, "jump height")
-def step(v): return add(MC + "step_height", v, "step height (walk up full blocks)")
-def safe_fall(v): return add(MC + "safe_fall_distance", v, "blocks of safe fall")
+def step(v): return add(GENERIC + "step_height", v, "step height (walk up full blocks)")
+def safe_fall(v): return add(GENERIC + "safe_fall_distance", v, "blocks of safe fall")
 def soft_fall(v): return pct(PA + "fall_reduction", v, "shorter falls")
 def stamina(v): return pct(PA + "stamina", v, "stamina")
 def stealth(v): return pct(PA + "stealth", v, "harder to notice")
-def sneak(v): return pct(MC + "sneaking_speed", v, "sneaking speed")
-def footing(v): return share(MC + "movement_efficiency", v, "speed on slow ground")
-def swim(v): return share(MC + "water_movement_efficiency", v, "speed in water")
-def oxygen(v): return add(MC + "oxygen_bonus", v, "breath")
+def sneak(v): return pct(PLAYER + "sneaking_speed", v, "sneaking speed")
+def footing(v): return share(GENERIC + "movement_efficiency", v, "speed on slow ground")
+def swim(v): return share(GENERIC + "water_movement_efficiency", v, "speed in water")
+def oxygen(v): return add(GENERIC + "oxygen_bonus", v, "breath")
 def mount(v): return pct(PA + "mount_speed", v, "mount speed")
 def eating(v): return pct(PA + "consuming_speed", v, "eating speed")
 def pet_damage(v): return pct(PA + "tamed_damage", v, "pet damage")
@@ -386,7 +388,7 @@ def trees() -> list[Tree]:
                        small("Spring", "oak_sapling", jump(0.4)), small("Branch Hop", "oak_leaves", jump(0.4)),
                        small("Leaf Fall", "dried_kelp", soft_fall(0.3)), small("Bark Grip", "vine", safe_fall(0.08)),
                        large("Treetop", "bee_nest", safe_fall(0.2)),
-                       (large("Squirrel", "pale_oak_sapling", jump(1.5)), large("Dasher", "sugar", sprint(0.5))),
+                       (large("Squirrel", "dark_oak_sapling", jump(1.5)), large("Dasher", "sugar", sprint(0.5))),
                        cap("Canopy Runner", "feather", "Sneak in mid-air to float down.",
                            jump(3), tag="canopy_runner")),
             ]),
@@ -477,7 +479,7 @@ def trees() -> list[Tree]:
                        small("Harpoon", "trident", trident(0.3)), small("Spear Arm", "stick", trident(0.3)),
                        small("Salt Skin", "dried_kelp_block", ranged_resist(0.15)), small("Sea Legs", "oak_boat", steady(0.3)),
                        large("Whaler", "cod", trident(0.75)),
-                       (large("Barbed", "iron_nugget", trident(1)), large("Anchor", "iron_chain", steady(0.8))),
+                       (large("Barbed", "iron_nugget", trident(1)), large("Anchor", "chain", steady(0.8))),
                        cap("Leviathan", "heart_of_the_sea", "Water protects you: less damage while you are in it.",
                            trident(3), tag="leviathan")),
             ]),
@@ -631,7 +633,7 @@ def trees() -> list[Tree]:
             ["Using potions: drinking (12), throwing a splash potion (6) or a lingering one (10). Taking potions out of the stand earns nothing, since they could be put back.",
              "Preparing ingredients: fermented spider eyes, glistering melon, magma cream and golden carrots (6)."],
             [{"type": "puffish_skills:criterion", "data": {"criterion": {"trigger": "minecraft:consume_item", "conditions": {
-                "item": {"items": "minecraft:potion", "predicates": {"minecraft:potion_contents": {"potions": "#minecraft:tradeable"}}}}},
+                "item": {"items": "minecraft:potion", "predicates": {"minecraft:potion_contents": "#minecraft:tradeable"}}}},
                 "experience": "12"}},
              stats([("splash", "minecraft.used:minecraft.splash_potion", "amount * 6"),
                     ("lingering", "minecraft.used:minecraft.lingering_potion", "amount * 10")]),

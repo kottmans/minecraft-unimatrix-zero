@@ -1,12 +1,13 @@
 name = "Enchants Plus"
-filename = "enchants-plus-2.1.jar"
+filename = "Enchants+ 1.21 - 1.21.1 fabric-forge.jar"
 side = "server"
 
 [download]
-url = "https://cdn.modrinth.com/data/N72bKhby/versions/aTowshL2/enchants-plus-2.1.jar"
+url = "https://cdn.modrinth.com/data/N72bKhby/versions/UHYUY8WM/Enchants%2B%201.21%20-%201.21.1%20fabric-forge.jar"
 hash-format = "sha512"
-hash = "2035333e219b4c162c0d7e98120dea1c1e7a93085fb64fe4d13856bb37833daec5f759fae6a95417a18f55940637ff90d94c62217db5f0a955a37a6e5c2473f5"
+hash = "41a60887c165bb438058de8f86e10e841ab168b9228dfbe3de90b72a9331c101f818d00df2f300f8e8bd679c468afd4704eec41d0236fb723fd6a87520e7b1b5"
 
+[update]
 [update.modrinth]
 mod-id = "N72bKhby"
-version = "aTowshL2"
+version = "UHYUY8WM"

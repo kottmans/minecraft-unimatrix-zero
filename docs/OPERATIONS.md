@@ -385,7 +385,7 @@ These comparisons cover two manifests, not every indexed payload. Validate all m
 
 ### 7.1 Known-good Prism profile
 
-Use Prism Launcher and Minecraft `26.3`, Fabric `0.20.1`, Java 25 (Microsoft Java `25.0.5.1` was tested on Spock). Obtain Java and the launcher from their official sources. The baseline uses Packwiz installer bootstrap to synchronize before Minecraft starts.
+Version 4.0.0: Prism Launcher with Minecraft `1.21.1`, NeoForge `21.1.268` and Java 21. Instances for 26.3 (Fabric `0.20.1`, Java 25) connect to production until it moves (section 9.6) and cannot be updated to 4.0.0. Obtain Java and the launcher from their official sources. The baseline uses Packwiz installer bootstrap to synchronize before Minecraft starts.
 
 Spock's Flatpak Prism instances directory:
 
@@ -397,22 +397,23 @@ Other installations and platforms have different paths. Use **Folder** / Minecra
 
 | Instance | Channel |
 | --- | --- |
-| Unimatrix Zero | Stable channel through the stable selector; connects to production |
-| Unimatrix Zero - Development | Experimental copy; permanent development API selector verified |
+| Unimatrix Zero - 1.21.1 Test | Local test copy of 4.0.0, fed by a pack server on Spock ([local test instance](DEVELOPMENT.md#local-test-instance)) |
+
+The 26.3 stable, test and development instances on Spock were deleted on 2026-12-15.
 
 Players import the Prism instance package from the GitHub release, which sets up everything below ([player package](RELEASE.md#player-package)). It pins the Packwiz bootstrap v0.0.3 and installer v0.5.14 by SHA-256.
 
-To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `release-selector.jar` in its Minecraft directory, then in **Edit → Settings → Custom Commands** enable the per-instance override and set the pre-launch command. Stable channel (the stable instance switched to it on 2026-12-14, T-009):
+To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `release-selector.jar` in its Minecraft directory, then in **Edit → Settings → Custom Commands** enable the per-instance override and set the pre-launch command. Stable channel for 4.0.0, once released:
 
 ```bash
-"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-commit.txt?ref=main"
+"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-1.21.1.txt?ref=main"
 ```
 
-The development instance uses the development selector ([release selector instructions](DEVELOPMENT.md#release-selector)). Do not point profiles at the custom distribution URL: it serves the `main` branch rather than an immutable release.
+Do not point profiles at the custom distribution URL: it serves the `main` branch rather than an immutable release.
 
 ### 7.2 Version changes and personal files
 
-An installer prompt changed the launcher components during initial testing; the first game launch was vanilla and a restart loaded Fabric correctly. Do not promise seamless Minecraft/Fabric/Java upgrades on the basis of this one test. Verify launcher components and logs, relaunch as required, and coordinate any runtime change with the server.
+An installer prompt changed the launcher components during initial testing; the first game launch was vanilla and a restart loaded Fabric correctly. Do not promise seamless Minecraft, mod loader or Java upgrades on the basis of this one test. Verify launcher components and logs, relaunch as required, and coordinate any runtime change with the server.
 
 Personal options, keybindings, graphics settings, shaders, resource packs, screenshots, local worlds and unmanaged configurations should remain outside pack management. Alacrity is the preferred resource pack; Distant Horizons is used on both sides. Respect redistribution permissions for resource packs and mods.
 
@@ -526,11 +527,35 @@ v1.0.0 needed no deployment, because production's live JARs already matched its 
 - **Roll back** a release that failed before the world ran on it: stop, restore the retained JARs (or re-stage the previous commit), verify them against the previous manifest and start. Keep or revert the stable selector so clients match the server. Once the new release has run against the world, restore JARs, configuration and the pre-deployment world backup together (section 9.4); JARs alone may not reverse registry or world-format changes.
 - **Configuration** changes are separate, recorded migrations. Artifacts never carry production configuration.
 
+### 9.6 Moving production to 4.0.0
+
+Not done yet. Production still runs 26.3 on Fabric; sections 2 to 9 describe it.
+Version 4.0.0 runs Minecraft 1.21.1 on NeoForge with Java 21 and a new world
+([DEC-015](../PROJECT.md#dec-015--minecraft-1211-on-neoforge)). Container template changes:
+
+| Setting | 26.3 | 4.0.0 |
+|---|---|---|
+| Repository | `itzg/minecraft-server@sha256:024db339…` (java25) | a `java21` image, pinned by the digest that passed the boot test |
+| `TYPE` | `FABRIC` | `NEOFORGE` |
+| `VERSION` | `26.3` | `1.21.1` |
+| `FABRIC_LOADER_VERSION`, `FABRIC_LAUNCHER_VERSION` | `0.20.1`, `1.1.2` | remove both |
+| `NEOFORGE_VERSION` | — | `21.1.268` |
+| `LEVEL_TYPE` | `unimatrix:spaced` | `unimatrix:spaced` |
+
+Order, in an announced maintenance window with no players online:
+
+1. Take a verified backup if anything from 26.3 is to be kept. A 1.21.1 server cannot open the 26.3 world.
+2. Stop the container. Remove the old world, top-level `mods/*.jar`, `config/` and the Fabric launcher files; keep `whitelist.json`, `ops.json` and `server.properties`.
+3. Copy `mods/luckperms/luckperms-h2-v2.mv.db` to `config/luckperms/`: LuckPerms keeps its data there on NeoForge. Check groups afterwards. Without Vanilla Permissions, Minecraft's own commands follow operator levels only.
+4. Copy in the staged artifact's `mods/`, this repository's `server/config/`, and all three directories of `server/datapacks/` into `world/datapacks/`, before the first start. Set ownership and modes as in section 9.5.
+5. Change the template, start, and check health, the mod list (`neoforge mods`), `datapack list`, the End's `land_biomes_size` (448) in `level.dat`, the whitelist and a join.
+6. Create `launcher/stable-1.21.1.txt` with the release commit, then publish the new player package. Leave `launcher/stable-commit.txt` as it is.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.2.0 is released on Minecraft 26.3 / Fabric 0.20.1; production runs its server mods (unchanged since 2.1.0), and stable clients follow it; follow-ups are in T-016. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Version 2.2.0 is the last tagged release, on Minecraft 26.3 / Fabric 0.20.1. Production and 26.3 clients run the untagged 3.0.0 commit `9cde509`; the move to 4.0.0 is prepared in section 9.6 (T-030). Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

@@ -96,7 +96,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:burning_time",
+     "attribute": "minecraft:generic.burning_time",
      "value": -0.004,
      "operation": "multiply_base"
     }
@@ -204,7 +204,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:burning_time",
+     "attribute": "minecraft:generic.burning_time",
      "value": -0.015,
      "operation": "multiply_base"
     }

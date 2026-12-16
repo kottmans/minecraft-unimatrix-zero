@@ -18,7 +18,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_speed",
+     "attribute": "minecraft:generic.movement_speed",
      "value": 0.005,
      "operation": "multiply_base"
     }
@@ -44,7 +44,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_speed",
+     "attribute": "minecraft:generic.movement_speed",
      "value": 0.001,
      "operation": "multiply_base"
     }
@@ -70,7 +70,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_speed",
+     "attribute": "minecraft:generic.movement_speed",
      "value": 0.001,
      "operation": "multiply_base"
     }
@@ -148,7 +148,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_speed",
+     "attribute": "minecraft:generic.movement_speed",
      "value": 0.004,
      "operation": "multiply_base"
     }
@@ -176,7 +176,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_speed",
+     "attribute": "minecraft:generic.movement_speed",
      "value": 0.005,
      "operation": "multiply_base"
     }
@@ -267,7 +267,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:safe_fall_distance",
+     "attribute": "minecraft:generic.safe_fall_distance",
      "value": 0.06,
      "operation": "addition"
     }
@@ -345,7 +345,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:safe_fall_distance",
+     "attribute": "minecraft:generic.safe_fall_distance",
      "value": 0.06,
      "operation": "addition"
     }
@@ -455,7 +455,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:step_height",
+     "attribute": "minecraft:generic.step_height",
      "value": 0.4,
      "operation": "addition"
     }
@@ -544,7 +544,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_efficiency",
+     "attribute": "minecraft:generic.movement_efficiency",
      "value": 0.008,
      "operation": "addition"
     }
@@ -761,7 +761,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:sneaking_speed",
+     "attribute": "minecraft:player.sneaking_speed",
      "value": 0.008,
      "operation": "multiply_base"
     }
@@ -869,7 +869,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:sneaking_speed",
+     "attribute": "minecraft:player.sneaking_speed",
      "value": 0.03,
      "operation": "multiply_base"
     }

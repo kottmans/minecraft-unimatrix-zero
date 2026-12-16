@@ -11,14 +11,13 @@ from pathlib import Path
 import package_instance as pkg
 from package_instance import PackagingError
 
-PACK = b'name = "x"\nversion = "1.0.0"\n[versions]\nminecraft = "26.3"\nfabric = "0.20.1"\n'
+PACK = b'name = "x"\nversion = "1.0.0"\n[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n'
 
 
-def mmc(minecraft="26.3", fabric="0.20.1"):
+def mmc(minecraft="1.21.1", neoforge="21.1.268"):
     return json.dumps({"components": [
         {"uid": "net.minecraft", "version": minecraft},
-        {"uid": "net.fabricmc.intermediary", "version": minecraft},
-        {"uid": "net.fabricmc.fabric-loader", "version": fabric},
+        {"uid": "net.neoforged", "version": neoforge},
     ], "formatVersion": 1}).encode()
 
 
@@ -33,7 +32,7 @@ class InstanceConfigTest(unittest.TestCase):
         command = general["PreLaunchCommand"]
         self.assertTrue(command.startswith('"\\"$INST_JAVA\\" -jar \\"$INST_MC_DIR/release-selector.jar\\"'))
         self.assertIn(pkg.STABLE_SELECTOR, command)
-        self.assertIn("stable-commit.txt?ref=main", command)
+        self.assertIn("stable-1.21.1.txt?ref=main", command)
 
     def test_no_machine_specific_settings(self):
         text = pkg.instance_cfg()
@@ -47,13 +46,13 @@ class InstanceConfigTest(unittest.TestCase):
 
 class RuntimeTest(unittest.TestCase):
     def test_matching_runtime(self):
-        self.assertEqual(pkg.check_runtime(PACK, mmc()), {"minecraft": "26.3", "fabric": "0.20.1"})
+        self.assertEqual(pkg.check_runtime(PACK, mmc()), {"minecraft": "1.21.1", "neoforge": "21.1.268"})
 
     def test_mismatch_rejected(self):
-        with self.assertRaisesRegex(PackagingError, "fabric-loader"):
-            pkg.check_runtime(PACK, mmc(fabric="0.20.0"))
+        with self.assertRaisesRegex(PackagingError, "net.neoforged"):
+            pkg.check_runtime(PACK, mmc(neoforge="21.1.1"))
         with self.assertRaisesRegex(PackagingError, "net.minecraft"):
-            pkg.check_runtime(PACK, mmc(minecraft="26.2"))
+            pkg.check_runtime(PACK, mmc(minecraft="1.21"))
 
 
 class PinnedTest(unittest.TestCase):

@@ -1,12 +1,13 @@
 name = "Macaw's Windows"
-filename = "mcw-windows-2.4.3-mc26.3fabric.jar"
+filename = "mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/C7I0BCni/versions/djETsq5A/mcw-windows-2.4.3-mc26.3fabric.jar"
+url = "https://cdn.modrinth.com/data/C7I0BCni/versions/rQUE4LCz/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar"
 hash-format = "sha512"
-hash = "1ae4d13bba825ddf3723963feb5cf310b7893ba25423b8457f830d3336b5bdddb48f883f0c0e01081c4bd6a639b602673342bdbe4e054f7bbb8f5adad728a262"
+hash = "7628aa390a689a211013e5856cca1c695729b1faa7e20da16fa1f8a3822d5b569631829e91222caa8f1b27c4a7d28ab49110502551551216de2fb471b6f2549f"
 
+[update]
 [update.modrinth]
 mod-id = "C7I0BCni"
-version = "djETsq5A"
+version = "rQUE4LCz"

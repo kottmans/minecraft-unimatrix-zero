@@ -1,8 +1,6 @@
 {
   "pack": {
-    "id": "unimatrix-worldgen",
-    "min_format": 121,
-    "max_format": 121,
-    "description": "Unimatrix Zero world generation: 1.75x biome scale, denser End cities, larger End biomes, Terralith terrain kept over Wet Sand"
+    "pack_format": 48,
+    "description": "Unimatrix Zero world generation: 1.75x biome scale, denser End cities, larger End biomes"
   }
 }

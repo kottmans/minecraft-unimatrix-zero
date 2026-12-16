@@ -44,15 +44,16 @@ URL_HASHES = frozenset({"sha256", "sha512"})
 CURSEFORGE_HASHES = frozenset({"sha1"})
 SIDES = frozenset({"both", "server", "client"})
 SERVER_SIDES = frozenset({"both", "server"})
-# Mod IDs supplied by Fabric Loader itself rather than by a JAR in mods/.
-LOADER_BUILTINS = frozenset({"fabricloader", "java", "minecraft", "mixinextras"})
+# Mod IDs supplied by NeoForge itself rather than by a JAR in mods/.
+LOADER_BUILTINS = frozenset({"neoforge", "minecraft"})
+MOD_METADATA = "META-INF/neoforge.mods.toml"
 MANIFEST_NAME = "server-manifest.json"
 SUMS_NAME = "SHA512SUMS"
 USER_AGENT = "Unimatrix-Zero-ServerStaging/1.0"
 MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
 HEALTH_ATTEMPTS = 7
 HEALTH_RETRY_SECONDS = 5
-DEFAULT_IMAGE = "docker.io/itzg/minecraft-server:java25"
+DEFAULT_IMAGE = "docker.io/itzg/minecraft-server:java21"
 HEX = re.compile(r"[0-9a-f]+")
 
 
@@ -187,8 +188,8 @@ def plan_release(read, tree_paths: list[str]) -> dict:
     if digest(index_fmt, index_bytes) != expect_hash(index_info.get("hash"), index_fmt, "pack.toml index"):
         raise StagingError(f"{index_path} does not match the hash in pack.toml")
     versions = pack.get("versions") or {}
-    if set(versions) != {"minecraft", "fabric"} or not all(isinstance(v, str) and v for v in versions.values()):
-        raise StagingError(f"pack.toml must pin exactly minecraft and fabric, found {sorted(versions)}")
+    if set(versions) != {"minecraft", "neoforge"} or not all(isinstance(v, str) and v for v in versions.values()):
+        raise StagingError(f"pack.toml must pin exactly minecraft and neoforge, found {sorted(versions)}")
 
     index = load_toml(index_bytes, str(index_path))
     default_fmt = index.get("hash-format")
@@ -232,7 +233,7 @@ def plan_release(read, tree_paths: list[str]) -> dict:
             "version": pack.get("version", ""),
             "index": {"file": str(index_path), "hash-format": index_fmt, "hash": index_info["hash"].lower()},
         },
-        "runtime": {"minecraft": versions["minecraft"], "fabric": versions["fabric"]},
+        "runtime": {"minecraft": versions["minecraft"], "neoforge": versions["neoforge"]},
         "server": sorted(server, key=lambda r: r["filename"]),
         "excluded": sorted(excluded, key=lambda r: r["metadata"]),
     }
@@ -242,63 +243,71 @@ def plan_release(read, tree_paths: list[str]) -> dict:
 
 
 def inspect_jar(data: bytes, label: str, depth: int = 0) -> dict | None:
-    """Read fabric.mod.json, following nested JARs for the IDs they provide."""
+    """Read neoforge.mods.toml, following Jar-in-Jar files for the IDs they provide.
+
+    Returns None for a JAR NeoForge would not load: no metadata, no declared
+    library type and nothing nested. A library JAR has no mod IDs of its own.
+    """
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            try:
-                raw = archive.read("fabric.mod.json")
-            except KeyError:
-                return None
-            try:
-                meta = json.loads(raw.decode("utf-8-sig"), strict=False)
-            except ValueError as error:
-                raise StagingError(f"{label}: invalid fabric.mod.json: {error}") from error
-            mod_id = meta.get("id")
-            if not isinstance(mod_id, str):
-                raise StagingError(f"{label}: fabric.mod.json has no mod ID")
-            provides = {mod_id, *(p for p in meta.get("provides", []) if isinstance(p, str))}
             names = set(archive.namelist())
-            for nested in meta.get("jars", []):
-                name = nested.get("file") if isinstance(nested, dict) else None
-                if depth < 8 and name in names:
-                    inner = inspect_jar(archive.read(name), f"{label}!{name}", depth + 1)
-                    if inner:
-                        provides |= inner["provides"]
-            environment = meta.get("environment", "*")
-            depends = meta.get("depends", {})
-            return {
-                "id": mod_id,
-                "version": str(meta.get("version", "")),
-                "environment": environment if isinstance(environment, str) else ",".join(environment),
-                "depends": sorted(depends) if isinstance(depends, dict) else [],
-                "provides": provides,
-            }
+            nested = [n for n in sorted(names) if n.startswith("META-INF/jarjar/") and n.endswith(".jar")]
+            mods, requires, version = [], set(), ""
+            if MOD_METADATA in names:
+                try:
+                    meta = tomllib.loads(archive.read(MOD_METADATA).decode("utf-8-sig"))
+                except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+                    raise StagingError(f"{label}: invalid neoforge.mods.toml: {error}") from error
+                for mod in meta.get("mods", []):
+                    if not isinstance(mod.get("modId"), str):
+                        raise StagingError(f"{label}: neoforge.mods.toml has a mod without an ID")
+                    mods.append(mod["modId"])
+                    version = version or str(mod.get("version", ""))
+                if not mods:
+                    raise StagingError(f"{label}: neoforge.mods.toml declares no mods")
+                dependencies = meta.get("dependencies") or {}
+                for entries in dependencies.values() if isinstance(dependencies, dict) else ():
+                    for entry in entries if isinstance(entries, list) else ():
+                        kind = entry.get("type", "required" if entry.get("mandatory", True) else "optional")
+                        if str(kind).lower() == "required" and str(entry.get("side", "BOTH")).upper() != "CLIENT":
+                            requires.add(entry.get("modId"))
+            elif not nested and not declares_library(archive, names):
+                return None
+            provides = set(mods)
+            for name in nested if depth < 8 else ():
+                inner = inspect_jar(archive.read(name), f"{label}!{name}", depth + 1)
+                if inner:
+                    provides |= inner["provides"]
+            return {"ids": mods, "version": version, "depends": sorted(r for r in requires if isinstance(r, str)),
+                    "provides": provides}
     except zipfile.BadZipFile as error:
         raise StagingError(f"{label}: not a valid JAR: {error}") from error
 
 
-def check_mod_set(entries: list[tuple[str, dict | None]]) -> tuple[list[str], list[str]]:
-    """Static pre-check. Fabric Loader remains authoritative for version ranges."""
+def declares_library(archive: zipfile.ZipFile, names: set[str]) -> bool:
+    manifest = archive.read("META-INF/MANIFEST.MF").decode(errors="replace") if "META-INF/MANIFEST.MF" in names else ""
+    return re.search(r"(?m)^FMLModType: *(LIBRARY|GAMELIBRARY|MOD)\s*$", manifest) is not None
+
+
+def check_mod_set(entries: list[tuple[str, dict | None]]) -> list[str]:
+    """Static pre-check. NeoForge remains authoritative for version ranges."""
     errors: list[str] = []
-    warnings: list[str] = []
     owners: dict[str, str] = {}
     for filename, info in entries:
         if info is None:
-            errors.append(f"{filename}: no fabric.mod.json; not a Fabric mod")
+            errors.append(f"{filename}: no neoforge.mods.toml; not a NeoForge mod")
             continue
-        if info["id"] in owners:
-            errors.append(f"duplicate Fabric mod ID {info['id']}: {owners[info['id']]} and {filename}")
-        owners[info["id"]] = filename
-        if info["environment"] == "client":
-            warnings.append(f"{filename}: assigned to the server but declares a client-only environment;"
-                            " a dedicated server does not load it")
-    loaded = [(f, i) for f, i in entries if i and i["environment"] != "client"]
+        for mod_id in info["ids"]:
+            if mod_id in owners:
+                errors.append(f"duplicate mod ID {mod_id}: {owners[mod_id]} and {filename}")
+            owners[mod_id] = filename
+    loaded = [(f, i) for f, i in entries if i]
     available = set(LOADER_BUILTINS).union(*(i["provides"] for _, i in loaded))
     for filename, info in loaded:
         missing = [d for d in info["depends"] if d not in available]
         if missing:
             errors.append(f"{filename}: requires missing mod IDs {', '.join(missing)}")
-    return errors, warnings
+    return errors
 
 
 # --- Downloads ---------------------------------------------------------------
@@ -487,11 +496,9 @@ def command_stage(args: argparse.Namespace) -> int:
                 "modrinth_version": record["modrinth_version"],
                 "curseforge_project": record["curseforge_project"],
                 "curseforge_file": record["curseforge_file"],
-                "fabric_id": info["id"] if info else None,
-                "fabric_version": info["version"] if info else None,
-                "environment": info["environment"] if info else None,
+                "mod_ids": info["ids"] if info else [],
             })
-        errors, warnings = check_mod_set(entries)
+        errors = check_mod_set(entries)
         if errors:
             raise StagingError("server mod set failed checks:\n  " + "\n  ".join(errors))
         manifest = {
@@ -502,7 +509,6 @@ def command_stage(args: argparse.Namespace) -> int:
             "files": files,
             "excluded": [{"metadata": r["metadata"], "filename": r["filename"], "side": r["side"]}
                          for r in plan["excluded"]],
-            "warnings": warnings,
         }
         (work / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         (work / SUMS_NAME).write_text("".join(f"{f['sha512']}  {f['path']}\n" for f in files))
@@ -512,11 +518,9 @@ def command_stage(args: argparse.Namespace) -> int:
     except BaseException:
         shutil.rmtree(work, ignore_errors=True)
         raise
-    for warning in warnings:
-        print(f"warning: {warning}")
     sides = {s: sum(1 for f in files if f["side"] == s) for s in ("both", "server")}
     print(f"Staged {len(files)} JARs ({sides['both']} both, {sides['server']} server-only) "
-          f"for Minecraft {plan['runtime']['minecraft']} / Fabric {plan['runtime']['fabric']}")
+          f"for Minecraft {plan['runtime']['minecraft']} / NeoForge {plan['runtime']['neoforge']}")
     print(f"Artifact: {output}")
     return 0
 
@@ -536,12 +540,14 @@ def command_verify(args: argparse.Namespace) -> int:
 # --- boot-test ---------------------------------------------------------------
 
 DONE = re.compile(r"\]: Done \(\d+(?:\.\d+)?s\)! For help")
-LOADING = re.compile(r"Loading (\d+) mods:")
-MOD_LINE = re.compile(r"^\s+(?:-|\|--|\\--)\s+([a-z][a-z0-9_-]*)\s")
-# Minecraft 26.3 logs "Stopping server", "Saving players", "Saving worlds" on shutdown.
+# "/neoforge mods" lists one file a line, with its first mod and how many it holds:
+# "• a.jar : modid (1.0) - 1 [locator: ...".
+MOD_FILE = re.compile(r"^\W*\S.*?\.jar : ([a-z][a-z0-9_]{1,63}) \(.*?\) - \d+ \[", re.MULTILINE)
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+# Minecraft logs "Stopping server", "Saving players", "Saving worlds" on shutdown.
 SAVED = re.compile(r"\]: Saving worlds")
 DOWNLOAD_LINE = re.compile(r"download", re.IGNORECASE)
-JOINED = re.compile(r"\]: (?:[\w ]+: )?\S+ joined the game\s*$", re.MULTILINE)  # 26.3 logs "System Chat: NAME joined the game"
+JOINED = re.compile(r"\]: (?:[\w ]+: )?\S+ joined the game\s*$", re.MULTILINE)  # some versions log "System Chat: NAME joined the game"
 
 
 def podman(*args: str, check: bool = True) -> subprocess.CompletedProcess:
@@ -570,20 +576,10 @@ def wait_ready(name: str, previous: int, timeout: int) -> float:
     raise StagingError(f"{name} was not ready within {timeout} seconds")
 
 
-def loaded_mod_ids(logs: str) -> tuple[int | None, set[str]]:
-    """The most recent Fabric Loader 'Loading N mods' block."""
-    count, ids = None, set()
-    lines = logs.splitlines()
-    for number, line in enumerate(lines):
-        match = LOADING.search(line)
-        if match:
-            count, ids = int(match.group(1)), set()
-            for following in lines[number + 1:]:
-                mod = MOD_LINE.match(following)
-                if not mod:
-                    break
-                ids.add(mod.group(1))
-    return count, ids
+def loaded_mod_ids(listing: str) -> tuple[int, set[str]]:
+    """Mod files, and each file's first mod ID, in the output of `/neoforge mods`."""
+    first = MOD_FILE.findall(ANSI.sub("", listing))
+    return len(first), set(first)
 
 
 def memory_bytes(value: str) -> int:
@@ -770,8 +766,7 @@ def command_boot_test(args: argparse.Namespace) -> int:
         expected_ids = set()
         for jar in sorted((data / "mods").glob("*.jar")):
             info = inspect_jar(jar.read_bytes(), jar.name)
-            if info and info["environment"] != "client":
-                expected_ids.add(info["id"])
+            expected_ids.update(info["ids"][:1] if info else ())
         regions = sum(1 for _ in (data / level).rglob("*.mca"))
         pre_checks += [
             ("Archive checksum", True, archive_hash[:16] + "…", True),
@@ -791,13 +786,13 @@ def command_boot_test(args: argparse.Namespace) -> int:
         config_count = apply_server_config(repo, commit, data)
         datapacks = apply_datapacks(repo, commit, data, args.datapack or [])
         baseline = expected
-        expected_ids = {f["fabric_id"] for f in manifest["files"] if f["environment"] != "client"}
+        expected_ids = {mod_id for f in manifest["files"] for mod_id in f["mod_ids"][:1]}
 
     env = {
         "EULA": "TRUE",
-        "TYPE": "FABRIC",
+        "TYPE": "NEOFORGE",
         "VERSION": runtime["minecraft"],
-        "FABRIC_LOADER_VERSION": runtime["fabric"],
+        "NEOFORGE_VERSION": runtime["neoforge"],
         "MEMORY": args.heap,
         "TZ": "America/Chicago",
         "ONLINE_MODE": "TRUE",
@@ -805,10 +800,6 @@ def command_boot_test(args: argparse.Namespace) -> int:
         "ENFORCE_WHITELIST": "TRUE",
         "ENABLE_AUTOPAUSE": "FALSE",
     }
-    if args.fabric_launcher:
-        if not re.fullmatch(r"\d+(\.\d+)+", args.fabric_launcher):
-            raise StagingError(f"invalid Fabric launcher version {args.fabric_launcher!r}")
-        env["FABRIC_LAUNCHER_VERSION"] = args.fabric_launcher
     if args.level_type:
         env["LEVEL_TYPE"] = args.level_type
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -880,10 +871,10 @@ def command_boot_test(args: argparse.Namespace) -> int:
         start(name, offline=False)
         if boot(name, "First boot", 0):
             logs = container_logs(name)
-            count, ids = loaded_mod_ids(logs)
+            count, ids = loaded_mod_ids(podman("exec", name, "rcon-cli", "neoforge", "mods", check=False).stdout)
             missing = sorted(expected_ids - ids)
-            record("Fabric loaded every staged mod", count is not None and not missing,
-                   f"Loader reported {count} mods including nested and built-in; missing: {missing or 'none'}")
+            record("NeoForge loaded every staged mod", count > 0 and not missing,
+                   f"{count} mod files including nested and built-in; missing: {missing or 'none'}")
             if datapacks:
                 enabled = podman("exec", name, "rcon-cli", "datapack", "list", "enabled", check=False).stdout
                 for pack in datapacks:
@@ -896,7 +887,6 @@ def command_boot_test(args: argparse.Namespace) -> int:
             report["loader_mod_count"] = count
             java = podman("exec", name, "java", "-version", check=False).stdout.strip().splitlines()
             report["java"] = java[0] if java else ""
-            report["fabric_launcher"] = sorted(p.name for p in data.glob("fabric-server-*.jar"))
             report["mods_subdirectories"] = sorted(p.name for p in (data / "mods").iterdir() if p.is_dir())
             report["download_log_lines"] = [line.strip() for line in logs.splitlines()
                                             if DOWNLOAD_LINE.search(line)][:40]
@@ -951,7 +941,6 @@ def main(argv: list[str] | None = None) -> int:
     boot.add_argument("--accept-eula", action="store_true", help="accept the Minecraft EULA for this test server")
     boot.add_argument("--image", default=DEFAULT_IMAGE)
     boot.add_argument("--heap", default="4G")
-    boot.add_argument("--fabric-launcher", help="pin FABRIC_LAUNCHER_VERSION; unset mirrors production (latest)")
     boot.add_argument("--timeout", type=int, default=900, help="seconds to wait for each boot")
     boot.add_argument("--skip-offline", action="store_true", help="skip the --network=none restart")
     boot.add_argument("--keep-containers", action="store_true")

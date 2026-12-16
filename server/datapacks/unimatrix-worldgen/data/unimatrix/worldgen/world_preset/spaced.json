@@ -25,7 +25,7 @@
             "land_biomes_size": 448,
             "map_type": "hex",
             "void_biomes_size": 448,
-            "with_void_biomes": true
+            "with_void_biomes": false
           },
           "seed": 0
         },

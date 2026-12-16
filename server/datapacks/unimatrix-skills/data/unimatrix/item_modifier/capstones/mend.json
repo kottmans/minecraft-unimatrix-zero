@@ -1,5 +1,5 @@
 {
- "type": "minecraft:set_damage",
+ "function": "minecraft:set_damage",
  "damage": 0.002,
  "add": true
 }

@@ -1,0 +1,13 @@
+name = "Animal Garden - Culpeo Fox"
+filename = "animalgarden-culpeofox-1.0.0-neoforge-1.21.1.235.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VtctvI8d/versions/8JS5YNGJ/animalgarden-culpeofox-1.0.0-neoforge-1.21.1.235.jar"
+hash-format = "sha512"
+hash = "fb7ee54b0f4f9f6dca43d41cf7cfeed97d4eb475e4febc056913dab6e63423c97f99cde8a87741fcd4b7f8c83b91b20b57c230ef8a0569c324bbe2df85fc21ee"
+
+[update]
+[update.modrinth]
+mod-id = "VtctvI8d"
+version = "8JS5YNGJ"

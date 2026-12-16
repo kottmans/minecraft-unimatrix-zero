@@ -1,13 +1,13 @@
 name = "Cinematic Interactions"
-filename = "Cinematic Interaction-Fabric-26.3-0.18.30.jar"
+filename = "Cinematic Interaction-NeoForge-1.21.1-0.18.30.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "25d1de53f86cec5b3a98020f3f2f8d52b190647b"
+hash = "6ce24a0d4ebd7bd34e2c41ed5e3bea6d34fe58b6"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9345442
+file-id = 9345403
 project-id = 1743441

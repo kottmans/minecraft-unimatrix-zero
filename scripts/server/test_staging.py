@@ -30,7 +30,7 @@ def cf_metadata(filename, side="both", project=11, file_id="9345442", fmt="sha1"
             f'[update]\n[update.curseforge]\nfile-id = {file_id}\nproject-id = {project}\n').encode()
 
 
-def pack(files, extra_index="", tree_extra=(), versions='minecraft = "26.3"\nfabric = "0.20.1"\n'):
+def pack(files, extra_index="", tree_extra=(), versions='minecraft = "1.21.1"\nneoforge = "21.1.268"\n'):
     """Build a read() callable and tree listing for a synthetic commit."""
     contents = dict(files)
     lines = ['hash-format = "sha256"\n']
@@ -43,14 +43,24 @@ def pack(files, extra_index="", tree_extra=(), versions='minecraft = "26.3"\nfab
     return contents.__getitem__, [*files, *tree_extra]
 
 
-def jar(mod, nested=None):
+def jar(*mod_ids, depends="", nested=None, manifest="", extra=None):
+    """A NeoForge JAR; `depends` is the TOML of its [[dependencies]] entries."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
+        if manifest:
+            archive.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\r\n{manifest}\r\n")
         if nested:
-            mod = {**mod, "jars": [{"file": "META-INF/jars/inner.jar"}]}
-            archive.writestr("META-INF/jars/inner.jar", nested)
-        archive.writestr("fabric.mod.json", json.dumps(mod))
+            archive.writestr("META-INF/jarjar/inner.jar", nested)
+        if mod_ids:
+            mods = "".join(f'[[mods]]\nmodId = "{m}"\nversion = "1.0"\n' for m in mod_ids)
+            archive.writestr("META-INF/neoforge.mods.toml", f'modLoader = "javafml"\n{mods}{depends}')
+        if extra:
+            archive.writestr(extra, "{}")
     return buffer.getvalue()
+
+
+def needs(owner, mod_id, kind="required", side="BOTH"):
+    return f'[[dependencies.{owner}]]\nmodId = "{mod_id}"\ntype = "{kind}"\nversionRange = "[1,)"\nside = "{side}"\n'
 
 
 class PlanReleaseTest(unittest.TestCase):
@@ -63,7 +73,7 @@ class PlanReleaseTest(unittest.TestCase):
         plan = staging.plan_release(read, tree)
         self.assertEqual([r["filename"] for r in plan["server"]], ["a.jar", "b.jar"])
         self.assertEqual([r["filename"] for r in plan["excluded"]], ["c.jar"])
-        self.assertEqual(plan["runtime"], {"minecraft": "26.3", "fabric": "0.20.1"})
+        self.assertEqual(plan["runtime"], {"minecraft": "1.21.1", "neoforge": "21.1.268"})
 
     def test_client_resource_pack_excluded(self):
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar", project="A"),
@@ -92,13 +102,13 @@ class PlanReleaseTest(unittest.TestCase):
             staging.plan_release(lambda p: metadata("b.jar") if p == "mods/a.pw.toml" else read(p), tree)
 
     def test_curseforge_metadata_resolves_pinned_cdn_url(self):
-        name = "Cinematic Interaction-Fabric-26.3-0.18.30.jar"
+        name = "Cinematic Interaction-NeoForge-1.21.1-0.18.30.jar"
         read, tree = pack({"mods/c.pw.toml": cf_metadata(name, project=1743441),
                            "mods/w.pw.toml": cf_metadata("w.jar", "client", project=1757481, file_id="9613436")})
         plan = staging.plan_release(read, tree)
         [record] = plan["server"]
         self.assertEqual(record["url"], "https://mediafilez.forgecdn.net/files/9345/442/"
-                                        "Cinematic%20Interaction-Fabric-26.3-0.18.30.jar")
+                                        "Cinematic%20Interaction-NeoForge-1.21.1-0.18.30.jar")
         self.assertEqual((record["hash_format"], record["hash"]), ("sha1", "b" * 40))
         self.assertEqual((record["curseforge_project"], record["curseforge_file"]), (1743441, 9345442))
         self.assertIsNone(record["modrinth_project"])
@@ -177,31 +187,39 @@ class PlanReleaseTest(unittest.TestCase):
 
     def test_rejects_other_loaders(self):
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar")},
-                          versions='minecraft = "26.3"\nfabric = "0.20.1"\nquilt = "1"\n')
-        with self.assertRaisesRegex(StagingError, "exactly minecraft and fabric"):
+                          versions='minecraft = "1.21.1"\nfabric = "0.16.0"\n')
+        with self.assertRaisesRegex(StagingError, "exactly minecraft and neoforge"):
             staging.plan_release(read, tree)
 
 
 class ModSetTest(unittest.TestCase):
-    def test_nested_provides_and_builtins_satisfy_dependencies(self):
-        inner = jar({"id": "inner-lib"})
-        outer = staging.inspect_jar(jar({"id": "outer", "depends": {"minecraft": "*", "inner-lib": "*"}}, inner), "o")
-        self.assertIn("inner-lib", outer["provides"])
-        self.assertEqual(staging.check_mod_set([("outer.jar", outer)]), ([], []))
+    def test_nested_mods_and_builtins_satisfy_dependencies(self):
+        outer = staging.inspect_jar(jar("outer", depends=needs("outer", "minecraft") + needs("outer", "neoforge")
+                                        + needs("outer", "inner_lib"), nested=jar("inner_lib")), "o")
+        self.assertEqual(outer["provides"], {"outer", "inner_lib"})
+        self.assertEqual(staging.check_mod_set([("outer.jar", outer)]), [])
 
-    def test_reports_missing_dependency_and_duplicates(self):
-        a = staging.inspect_jar(jar({"id": "a", "depends": {"absent": "*"}}), "a")
-        b = staging.inspect_jar(jar({"id": "a"}), "b")
-        errors, _ = staging.check_mod_set([("a.jar", a), ("b.jar", b), ("c.jar", None)])
+    def test_reports_missing_dependency_duplicates_and_fabric_mods(self):
+        a = staging.inspect_jar(jar("a", depends=needs("a", "absent")), "a")
+        b = staging.inspect_jar(jar("a"), "b")
+        c = staging.inspect_jar(jar(extra="fabric.mod.json"), "c")
+        self.assertIsNone(c)
+        errors = staging.check_mod_set([("a.jar", a), ("b.jar", b), ("c.jar", c)])
         self.assertTrue(any("missing mod IDs absent" in e for e in errors))
-        self.assertTrue(any("duplicate Fabric mod ID a" in e for e in errors))
-        self.assertTrue(any("not a Fabric mod" in e for e in errors))
+        self.assertTrue(any("duplicate mod ID a" in e for e in errors))
+        self.assertTrue(any("not a NeoForge mod" in e for e in errors))
 
-    def test_client_environment_is_warning_and_ignored_for_dependencies(self):
-        client = staging.inspect_jar(jar({"id": "c", "environment": "client", "depends": {"x": "*"}}), "c")
-        errors, warnings = staging.check_mod_set([("c.jar", client)])
-        self.assertEqual(errors, [])
-        self.assertEqual(len(warnings), 1)
+    def test_optional_and_client_only_dependencies_are_not_required(self):
+        info = staging.inspect_jar(jar("a", depends=needs("a", "x", kind="optional") + needs("a", "y", side="CLIENT")), "a")
+        self.assertEqual(info["depends"], [])
+
+    def test_library_jars_are_accepted_without_mod_ids(self):
+        library = staging.inspect_jar(jar(manifest="FMLModType: LIBRARY"), "kotlin")
+        self.assertEqual((library["ids"], staging.check_mod_set([("kotlin.jar", library)])), ([], []))
+
+    def test_several_mods_in_one_jar(self):
+        info = staging.inspect_jar(jar("fabric_api", "forgified_fabric_api"), "f")
+        self.assertEqual(info["ids"], ["fabric_api", "forgified_fabric_api"])
 
 
 class VerifyTest(unittest.TestCase):
@@ -218,10 +236,12 @@ class VerifyTest(unittest.TestCase):
         with self.assertRaisesRegex(StagingError, "not sha512sum output"):
             staging.parse_sha512sum("abc  mods/a.jar\n")
 
-    def test_fabric_log_parsing(self):
-        log = ("[main/INFO]: Loading 4 mods:\n\t- fabricloader 0.20.1\n\t- outer 1.0\n"
-               "\t   \\-- inner-lib 2.0\n\t- java 25\n[main/INFO]: next\n")
-        self.assertEqual(staging.loaded_mod_ids(log), (4, {"fabricloader", "outer", "inner-lib", "java"}))
+    def test_mod_listing_parsing(self):
+        listing = ("Mod List: \n\x1b[0m• runes-neoforge-1.3.2+1.21.1.jar : runes (1.3.2+1.21.1) - 1 [locator: {mods folder "
+                   "locator at /data/mods}, reader: mod manifest]\n\x1b[0m• api.jar : fabric_api (0.1+x) - 2 [parent: a.jar, "
+                   "locator: jarinjar, reader: mod manifest]\n\x1b[0m")
+        self.assertEqual(staging.loaded_mod_ids(listing), (2, {"runes", "fabric_api"}))
+        self.assertEqual(staging.loaded_mod_ids("Unknown command"), (0, set()))
 
 
 class RestoreTest(unittest.TestCase):
@@ -314,7 +334,7 @@ class DatapackTest(unittest.TestCase):
         self.data = Path(self.temp.name) / "data"
         pack_dir = self.repo / "server" / "datapacks" / "demo"
         (pack_dir / "data" / "minecraft" / "worldgen" / "noise").mkdir(parents=True)
-        (pack_dir / "pack.mcmeta").write_text('{"pack": {"min_format": 121, "max_format": 121}}')
+        (pack_dir / "pack.mcmeta").write_text('{"pack": {"pack_format": 48}}')
         (pack_dir / "data" / "minecraft" / "worldgen" / "noise" / "temperature.json").write_text('{"base_octave": -11}')
         (self.repo / "server" / "datapacks" / "nopack").mkdir()
         (self.repo / "server" / "datapacks" / "nopack" / "readme.txt").write_text("x")

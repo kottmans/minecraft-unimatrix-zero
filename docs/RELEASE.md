@@ -10,7 +10,7 @@ A release is one commit whose managed files (`pack.toml`, `index.toml`,
 `mods/`) production runs and the stable selector serves. Its `pack.toml`
 `version` and the Git tag `vX.Y.Z` on that commit name it.
 
-- **Major:** Minecraft, Fabric Loader or Java changes, or a change that resets or
+- **Major:** Minecraft, mod loader or Java changes, or a change that resets or
   regenerates world data.
 - **Minor:** mods added or removed.
 - **Patch:** mod updates and configuration fixes without new content.
@@ -19,7 +19,7 @@ Never move or delete a published tag; release again instead.
 
 ## Steps
 
-1. **Prepare on `develop`.** Make the approved change, run `packwiz refresh`,
+1. **Prepare on `develop`** (or directly on `main` while the maintainer asks for it). Make the approved change, run `packwiz refresh`,
    review `git diff -- pack.toml index.toml mods/`, check each new or changed
    mod's side by [choosing a side](DEVELOPMENT.md#choosing-a-side) (players get
    only what their game needs), set the new `version` in
@@ -29,9 +29,8 @@ Never move or delete a published tag; release again instead.
 2. **Stage and test** on Spock: `staging.py stage` and `boot-test` with
    production's image digest. For changes that touch the world, also boot a copy
    of production with `--restore-archive` and check it in game.
-3. **Play-test** with the development instance: point
-   `launcher/development-commit.txt` on `develop` at the candidate commit, in its
-   own commit.
+3. **Play-test** with a local test instance fed by a loopback pack server
+   ([DEVELOPMENT](DEVELOPMENT.md#local-test-instance)).
 4. **Publish to `main`.** Merge `develop` into `main` so the candidate commit is
    on `main`; it is the release commit.
 5. **Deploy the server** in an announced maintenance window, after a verified
@@ -40,7 +39,7 @@ Never move or delete a published tag; release again instead.
    apply recorded configuration changes,
    start, and check health, LuckPerms and a join
    ([OPERATIONS §9.5](OPERATIONS.md#95-server-artifact-pins-and-rollback-plan)).
-6. **Move players.** Once the server is ready, set `launcher/stable-commit.txt`
+6. **Move players.** Once the server is ready, set `launcher/stable-1.21.1.txt`
    on `main` to the release commit, in its own commit, and merge `main` back into
    `develop`. Clients pick it up at their next launch; the GitHub API may serve
    the old value for about a minute.
@@ -60,8 +59,8 @@ world backup together (OPERATIONS §9.4).
 Players import a Prism Launcher instance from the GitHub release. Its
 pre-launch command runs the release selector against the stable channel, which
 installs the approved mods with Packwiz before every launch, so one package
-serves every release. Rebuild it only when Minecraft, Fabric Loader, the release
-selector or the Packwiz pins change.
+serves every release. Rebuild it only when Minecraft, NeoForge, the release
+selector or the Packwiz pins change; players then import it as a new instance.
 
 The zip holds `instance.cfg` (Prism defaults except the pre-launch command),
 `mmc-pack.json` from `launcher/prism/`, the Packwiz bootstrap v0.0.3 and

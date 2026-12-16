@@ -1,0 +1,13 @@
+name = "Animal Garden - Vicuna"
+filename = "animalgarden-vicuna-1.0.0-neoforge-1.21.1-21.1.220.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/WpQiC9rN/versions/TvCutWXv/animalgarden-vicuna-1.0.0-neoforge-1.21.1-21.1.220.jar"
+hash-format = "sha512"
+hash = "0ee0f46c29f764c13c80e13ab9fb294836fbf309a967c012b5b85d6f15a9580fb56f1133c75f37d29b5e5bebb44c4e8e03dbe3f98308da003a60a267f6e4c244"
+
+[update]
+[update.modrinth]
+mod-id = "WpQiC9rN"
+version = "TvCutWXv"

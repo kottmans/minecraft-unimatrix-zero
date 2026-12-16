@@ -1,0 +1,13 @@
+name = "Animal Garden - Northern Cardinal"
+filename = "animalgarden-northerncardinal-1.0.0-neoforge-1.21.1.252.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ejtycSKM/versions/ai0JjPsb/animalgarden-northerncardinal-1.0.0-neoforge-1.21.1.252.jar"
+hash-format = "sha512"
+hash = "052b714c54a5f34f9c187e6c58c97347affdc87c5fdcd3211ea27dab04a57cb31fec444d9729dc54bd28e28f1aa0abb3776d687c009656e96eedc6d487d3cf58"
+
+[update]
+[update.modrinth]
+mod-id = "ejtycSKM"
+version = "ai0JjPsb"

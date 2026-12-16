@@ -1,0 +1,13 @@
+name = "Animal Garden - Platypus"
+filename = "animalgarden-platypus-1.0.0-neoforge-1.21.1.265.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7ZDSByou/versions/VJbMG9tO/animalgarden-platypus-1.0.0-neoforge-1.21.1.265.jar"
+hash-format = "sha512"
+hash = "cb181d32a45959d67329c26a8a8cb30b0a06d94f08d855555cbf9287a6acff5c5469b6ae2cbcfd1983f5db0cbfe5ad274e70dd74d0ee0fc7a1d4caf79f34c63d"
+
+[update]
+[update.modrinth]
+mod-id = "7ZDSByou"
+version = "VJbMG9tO"

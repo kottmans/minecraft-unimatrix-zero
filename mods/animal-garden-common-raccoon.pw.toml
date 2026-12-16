@@ -1,0 +1,13 @@
+name = "Animal Garden - Common Raccoon"
+filename = "animalgarden-commonraccoon-1.0.0-neoforge-1.21.1.250.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/U8RR1qbb/versions/jmIGIbQ3/animalgarden-commonraccoon-1.0.0-neoforge-1.21.1.250.jar"
+hash-format = "sha512"
+hash = "2fa8ea1d40e803e272229333c2c8db6d5b1795e5ff619ddecb1393d4fb30357086ced2233cbdef25c8f56e5beb23f54501f744ff7f4e2cfbd3df381fba8eb319"
+
+[update]
+[update.modrinth]
+mod-id = "U8RR1qbb"
+version = "jmIGIbQ3"

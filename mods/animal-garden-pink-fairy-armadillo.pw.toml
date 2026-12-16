@@ -1,0 +1,13 @@
+name = "Animal Garden - Pink Fairy Armadillo"
+filename = "animalgarden-pinkfairyarmadillo-1.0.0-neoforge-1.21.1.255.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hWMgnELW/versions/vvmAsKSM/animalgarden-pinkfairyarmadillo-1.0.0-neoforge-1.21.1.255.jar"
+hash-format = "sha512"
+hash = "ac260469b01976ce438d34f68647392a62cbe9db9463cbae3518625354cea3768b64c9a59afd95bd5295be6db36aa2a71fd5f87306fd654731f40b55230c0d10"
+
+[update]
+[update.modrinth]
+mod-id = "hWMgnELW"
+version = "vvmAsKSM"

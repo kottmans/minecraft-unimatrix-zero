@@ -1,13 +1,13 @@
 name = "Architectury API"
-filename = "architectury-fabric-22.1.7.jar"
+filename = "architectury-13.0.12-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/lhGA9TYQ/versions/BqvOgTp1/architectury-fabric-22.1.7.jar"
+url = "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
 hash-format = "sha512"
-hash = "fb3f351c63ce6dea91b71b596a63a540e72c964522d537af1ca0f12ca09e57d06d418f9d89463cc5042ad0f6ec4ca9db07dae9f1225928ebdb1669d7bb902bdb"
+hash = "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
 
 [update]
 [update.modrinth]
 mod-id = "lhGA9TYQ"
-version = "BqvOgTp1"
+version = "xGfBrBzj"

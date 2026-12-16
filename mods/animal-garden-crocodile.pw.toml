@@ -1,0 +1,13 @@
+name = "Animal Garden - Crocodile"
+filename = "animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Gg7RMAJ0/versions/zZqCjgUb/animalgarden-crocodile-1.0.0-neoforge-1.21.1-21.1.219.jar"
+hash-format = "sha512"
+hash = "d6f0bb86677a5b8ee6f22453febc101cef4f1aec64e1cdb875126e7900e42b6b5ef2dcc8c15fd05500c5d8ddd0d94aafc4d5500385351739e71528466a9f8142"
+
+[update]
+[update.modrinth]
+mod-id = "Gg7RMAJ0"
+version = "zZqCjgUb"

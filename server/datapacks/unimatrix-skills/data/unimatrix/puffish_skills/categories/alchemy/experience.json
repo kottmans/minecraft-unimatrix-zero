@@ -16,9 +16,7 @@
       "item": {
        "items": "minecraft:potion",
        "predicates": {
-        "minecraft:potion_contents": {
-         "potions": "#minecraft:tradeable"
-        }
+        "minecraft:potion_contents": "#minecraft:tradeable"
        }
       }
      }

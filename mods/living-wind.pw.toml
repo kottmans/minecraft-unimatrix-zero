@@ -1,13 +1,13 @@
 name = "Living Wind"
-filename = "LivingWind-Fabric-26.3.x-v1.5.1.jar"
+filename = "LivingWind-NeoForge-1.21.1-v1.5.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "2e3d6a18213069a0ee5d28a68f49c2bdf5a13631"
+hash = "d4411eb1743e20a9e359fd47b16600c26ddc7e3b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10325233
+file-id = 10325261
 project-id = 1743716

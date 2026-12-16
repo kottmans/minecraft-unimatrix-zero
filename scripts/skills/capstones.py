@@ -100,7 +100,7 @@ EVENTS: dict[str, tuple[str, dict, list[str]]] = {
                 + if_tag("glutton", effect("regeneration", 4))
                 + if_tag("banquet", effect("regeneration", 5, who="@a[distance=..8]"))),
     "drink_potion": ("minecraft:consume_item", {"item": {"items": "minecraft:potion", "predicates": {
-                        "minecraft:potion_contents": {"potions": "#minecraft:tradeable"}}}},
+                        "minecraft:potion_contents": "#minecraft:tradeable"}}},
                      if_tag("apothecary", effect("instant_health", 1))),
     "fish": ("minecraft:fishing_rod_hooked", {"item": {"count": {"min": 1}}},
              if_tag("master_angler", "loot give @s loot minecraft:gameplay/fishing/treasure", extra=when("one_in_ten"))),
@@ -129,8 +129,7 @@ OTHER = {
 
 
 def me(**predicate) -> dict:
-    return {"type": "minecraft:entity_properties", "entity": "this",
-            "predicate": {f"minecraft:{k}": v for k, v in predicate.items()}}
+    return {"condition": "minecraft:entity_properties", "entity": "this", "predicate": predicate}
 
 
 PREDICATES = {
@@ -139,13 +138,13 @@ PREDICATES = {
     "gliding": me(flags={"is_sneaking": True, "is_on_ground": False}),
     "underground": me(location={"can_see_sky": False, "position": {"y": {"max": 40}}}),
     "dark_cave": me(location={"can_see_sky": False, "light": {"light": {"max": 7}}, "position": {"y": {"max": 55}}}),
-    "open_sky_by_day": {"type": "minecraft:all_of", "terms": [
+    "open_sky_by_day": {"condition": "minecraft:all_of", "terms": [
         me(location={"can_see_sky": True, "dimension": "minecraft:overworld"}),
-        {"type": "minecraft:time_check", "clock": "minecraft:overworld", "period": 24000, "value": {"min": 0, "max": 12500}}]},
+        {"condition": "minecraft:time_check", "period": 24000, "value": {"min": 0, "max": 12500}}]},
     "in_the_void": me(location={"position": {"y": {"max": -10}}}),
-    "one_in_ten": {"type": "minecraft:random_chance", "chance": 0.1},
+    "one_in_ten": {"condition": "minecraft:random_chance", "chance": 0.1},
 }
-MEND = {"type": "minecraft:set_damage", "damage": 0.002, "add": True}
+MEND = {"function": "minecraft:set_damage", "damage": 0.002, "add": True}
 PETS = [f"minecraft:{n}" for n in ("wolf", "cat", "parrot", "horse", "donkey", "mule", "camel", "llama", "trader_llama",
                                    "skeleton_horse", "zombie_horse", "nautilus")]
 

@@ -1,6 +1,6 @@
 # Unimatrix Zero
 
-A curated Minecraft Fabric modpack focused on immersive
+A curated Minecraft NeoForge modpack focused on immersive
 fantasy RPG survival, exploration, character progression,
 multiplayer cooperation, and creative building.
 
@@ -8,11 +8,13 @@ multiplayer cooperation, and creative building.
 
 | Component | Version |
 |---|---|
-| Modpack | 2.2.0 |
-| Minecraft | 26.3 |
-| Fabric Loader | 0.20.1 |
-| Fabric API | 0.167.0+26.3 |
-| Java | 25 |
+| Modpack | 4.0.0 (in testing) |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.268 |
+| Java | 21 |
+
+Versions up to 3.0.0 were for Minecraft 26.3 with Fabric. Version 4.0.0 is a new
+start on a new world; the server moves to it when it is released.
 
 See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 
@@ -20,12 +22,13 @@ See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your
    Microsoft account.
-2. Download `unimatrix-zero-2.2.0-prism.zip` from the
+2. Download `unimatrix-zero-4.0.0-prism.zip` from the
    [latest release](https://github.com/kottmans/minecraft-unimatrix-zero/releases/latest).
-3. In Prism, choose **Add Instance → Import** and select the zip.
+3. In Prism, choose **Add Instance → Import** and select the zip. Players of an
+   older version need this new instance too: the old one cannot be updated.
 4. Launch the instance. Before each start it downloads and checks the approved
    mods, so it needs an internet connection. If Prism asks for Java, let it
-   download Java 25.
+   download Java 21.
 5. Ask the server owner to add your Minecraft username to the whitelist, then
    connect to `mc.unimatrixzero.world`.
 6. On your first join, Minecraft Comes Alive asks who you are (name, gender
@@ -61,8 +64,9 @@ tested on Linux; Windows and macOS are not yet tested.
 | launcher/ | Release channel selectors, launcher helper and Prism instance template |
 | scripts/server/ | Server artifact staging and verification tooling |
 | scripts/client/ | Player instance package builder |
-| server/config/ | Captured server configuration snapshot (reference, not deployed automatically) |
-| server/templates/ | Sanitized server configuration templates |
+| server/config/ | Server settings we change (not deployed automatically) |
+| server/datapacks/ | World generation, skill tree and fix data packs for the server's world |
+| scripts/skills/ | Generator for the skill trees |
 | docs/ | Operations runbook and development guide |
 | .github/workflows/ | GitHub Pages publication |
 
@@ -78,7 +82,7 @@ original distribution sources rather than stored here.
 
 - Retire a world only by deliberate decision, and keep it intact.
 - Test changes before deploying to production.
-- Keep Minecraft, Fabric, and mod versions compatible.
+- Keep Minecraft, NeoForge, and mod versions compatible.
 - Maintain reproducible releases.
 - Preserve personal client settings.
 - Keep server credentials and private player data
@@ -95,8 +99,8 @@ expansion (classes, spells, skill trees, new biomes, the End
 overhaul, villages and building blocks) on a fresh world.
 Version 2.1.0 adds more Macaw's building blocks and
 performance mods, and 2.2.0 adds Xaero's minimap and
-world map.
-Resource pack polish comes next.
+world map. Version 4.0.0 moves the pack to Minecraft 1.21.1
+on NeoForge and is being tested.
 
 ## License
 

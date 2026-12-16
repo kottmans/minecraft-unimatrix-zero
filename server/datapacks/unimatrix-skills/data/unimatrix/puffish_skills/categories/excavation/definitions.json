@@ -267,7 +267,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.02,
      "operation": "addition"
     }
@@ -319,7 +319,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.02,
      "operation": "addition"
     }
@@ -371,7 +371,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.06,
      "operation": "addition"
     }
@@ -427,7 +427,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.08,
      "operation": "addition"
     }
@@ -455,7 +455,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 1,
      "operation": "addition"
     }
@@ -570,7 +570,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_efficiency",
+     "attribute": "minecraft:generic.movement_efficiency",
      "value": 0.02,
      "operation": "addition"
     }
@@ -688,7 +688,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:movement_efficiency",
+     "attribute": "minecraft:generic.movement_efficiency",
      "value": 1.0,
      "operation": "addition"
     }

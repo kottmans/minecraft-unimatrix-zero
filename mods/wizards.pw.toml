@@ -1,13 +1,13 @@
 name = "Wizards (RPG Series)"
-filename = "wizards-fabric-3.1.4+26.3.jar"
+filename = "wizards-neoforge-3.1.3+1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/NkGaQMDA/versions/KQuYpfVP/wizards-fabric-3.1.4%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/NkGaQMDA/versions/lxbf57N2/wizards-neoforge-3.1.3%2B1.21.1.jar"
 hash-format = "sha512"
-hash = "c93d1034a348c9ec29316b5e6a80fe4f29b35868ed7f27090c6c809ac4f2a018a87baa602c31071b6a3adba4cecec22925c9e5df0eed0461bf9f9f972f602e71"
+hash = "6e093d08930e7e6582bddfb54c5d3a662d1fd2701dd7ff2d84e77b17c3258b654847778a1c28713aa991dbae2a7caf5396760edcbc1bbefc9ae42e5c28dd36d4"
 
 [update]
 [update.modrinth]
 mod-id = "NkGaQMDA"
-version = "KQuYpfVP"
+version = "lxbf57N2"

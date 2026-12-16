@@ -5,7 +5,7 @@ Development tooling. The package is a deterministic zip holding:
 
   instance.cfg      Prism settings whose only override is the pre-launch
                     command: run the release selector on the stable channel.
-  mmc-pack.json     Minecraft and Fabric Loader, from launcher/prism/.
+  mmc-pack.json     Minecraft and NeoForge, from launcher/prism/.
   minecraft/        The pinned Packwiz bootstrap and installer, and the
                     release selector built from the tracked source.
 
@@ -32,7 +32,7 @@ import zipfile
 from pathlib import Path
 
 STABLE_SELECTOR = ("https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/"
-                   "launcher/stable-commit.txt?ref=main")
+                   "launcher/stable-1.21.1.txt?ref=main")
 PINNED = {
     "packwiz-installer-bootstrap.jar": (
         "https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/"
@@ -81,14 +81,14 @@ def instance_cfg(selector: str = STABLE_SELECTOR, name: str = INSTANCE_NAME) -> 
 
 
 def check_runtime(pack_toml: bytes, mmc_pack: bytes) -> dict[str, str]:
-    """The Prism components must match the pack's Minecraft and Fabric versions."""
+    """The Prism components must match the pack's Minecraft and NeoForge versions."""
     versions = tomllib.loads(pack_toml.decode())["versions"]
     components = {c["uid"]: c["version"] for c in json.loads(mmc_pack)["components"]}
-    wanted = {"net.minecraft": versions["minecraft"], "net.fabricmc.fabric-loader": versions["fabric"]}
+    wanted = {"net.minecraft": versions["minecraft"], "net.neoforged": versions["neoforge"]}
     for uid, version in wanted.items():
         if components.get(uid) != version:
             raise PackagingError(f"mmc-pack.json has {uid} {components.get(uid)}, pack.toml wants {version}")
-    return {"minecraft": versions["minecraft"], "fabric": versions["fabric"]}
+    return {"minecraft": versions["minecraft"], "neoforge": versions["neoforge"]}
 
 
 def verify_pinned(name: str, data: bytes) -> bytes:

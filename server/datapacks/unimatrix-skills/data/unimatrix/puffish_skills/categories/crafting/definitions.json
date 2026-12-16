@@ -96,7 +96,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:armor",
+     "attribute": "minecraft:generic.armor",
      "value": 0.04,
      "operation": "addition"
     }
@@ -204,7 +204,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:armor_toughness",
+     "attribute": "minecraft:generic.armor_toughness",
      "value": 0.15,
      "operation": "addition"
     }
@@ -542,7 +542,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:block_interaction_range",
+     "attribute": "minecraft:player.block_interaction_range",
      "value": 0.01,
      "operation": "addition"
     }
@@ -650,7 +650,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:block_interaction_range",
+     "attribute": "minecraft:player.block_interaction_range",
      "value": 0.04,
      "operation": "addition"
     }
@@ -678,7 +678,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:block_interaction_range",
+     "attribute": "minecraft:player.block_interaction_range",
      "value": 0.75,
      "operation": "addition"
     }

@@ -1,0 +1,13 @@
+name = "Animal Garden - Olive Baboon"
+filename = "animalgarden-olivebaboon-1.0.0-neoforge-1.21.1.249.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MP3x3vuY/versions/mZ9EurhA/animalgarden-olivebaboon-1.0.0-neoforge-1.21.1.249.jar"
+hash-format = "sha512"
+hash = "882154bcecdf6f551c8f5dd72b995074525c67230d3d71aba40e464e7d6bffcbc39319e62a2fb8c072f8daddec05baac4d362ecff0296f0601ce2d59ca3bb5b5"
+
+[update]
+[update.modrinth]
+mod-id = "MP3x3vuY"
+version = "mZ9EurhA"

@@ -1,13 +1,13 @@
 name = "Unimatrix Zero"
 author = "kottmans"
-version = "3.0.0"
+version = "4.0.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "bd90daaac05a10fe36658ff1d3525e53051959f1321caa77444ebdf37d65e4f4"
+hash = "752cb02a2dbf1f254e4a63ac8b5906f5e8072dae35d60aeca40830fd93ef3b4c"
 
 [versions]
-fabric = "0.20.1"
-minecraft = "26.3"
+minecraft = "1.21.1"
+neoforge = "21.1.268"

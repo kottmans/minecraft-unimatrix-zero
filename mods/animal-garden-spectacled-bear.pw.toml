@@ -1,0 +1,13 @@
+name = "Animal Garden - Spectacled Bear"
+filename = "animalgarden-spectacledbear-1.0.0-neoforge-1.21.1.262.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EwO3qNLH/versions/Z7b5VZZY/animalgarden-spectacledbear-1.0.0-neoforge-1.21.1.262.jar"
+hash-format = "sha512"
+hash = "8406e56851a0ebf9b88cbf69eac5a4059c1e82b48d673d3b93f93cbfd055c63b547455e7b780a3bffaa7af8dcdbe9d26d86e2860383583110e6bcaa1a79040fb"
+
+[update]
+[update.modrinth]
+mod-id = "EwO3qNLH"
+version = "Z7b5VZZY"

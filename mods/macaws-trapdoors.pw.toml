@@ -1,13 +1,13 @@
 name = "Macaw's Trapdoors"
-filename = "mcw-trapdoors-1.1.5-mc26.3fabric.jar"
+filename = "mcw-trapdoors-1.1.5-mc1.21.1neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/n2fvCDlM/versions/NWZ83OcB/mcw-trapdoors-1.1.5-mc26.3fabric.jar"
+url = "https://cdn.modrinth.com/data/n2fvCDlM/versions/StnP0RNi/mcw-trapdoors-1.1.5-mc1.21.1neoforge.jar"
 hash-format = "sha512"
-hash = "b599358f3432152cd36984b1e40c504280abdef106ba4135943560b07d07a92e7e33916c8b7c53363a3916f2356accadba53ceafe0c663039db0b8ffd414e227"
+hash = "70721b55802192d678b6fb66619c6e210a49d5e829fc1951c70c27d8ed940c446979e36dd06221c6a35e358e97fb57c22c41ed0b24cd6d03519926b81d58d4b4"
 
 [update]
 [update.modrinth]
 mod-id = "n2fvCDlM"
-version = "NWZ83OcB"
+version = "StnP0RNi"

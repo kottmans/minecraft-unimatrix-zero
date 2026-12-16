@@ -1,12 +1,13 @@
 name = "Aquarius Libs"
-filename = "aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar"
+filename = "aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/KkHnyaL6/versions/ATIOZEGZ/aquariuslibs-1.2.0-fabric-26.3-0.160.5.jar"
+url = "https://cdn.modrinth.com/data/KkHnyaL6/versions/sPrpmle3/aquariuslibs-1.2.0-neoforge-1.21.1-21.1.217.jar"
 hash-format = "sha512"
-hash = "476b7f3903eb36398193ce2060e7d2c62cf3c3b80698c359718fad537c6618fc329dbf449ed1cb377bc1545ebbfa23107b260975fb40905748091d46c2a19e8d"
+hash = "4521e42504e1ecc73aab95895655425eb0914ddb964b242edea77f9bf38c406d63232187212b7cb3295821243599b6ba3d4b21805439aedd0df9f0ed4db9bb42"
 
+[update]
 [update.modrinth]
 mod-id = "KkHnyaL6"
-version = "ATIOZEGZ"
+version = "sPrpmle3"

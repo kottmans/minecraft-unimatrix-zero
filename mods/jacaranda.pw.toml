@@ -1,0 +1,18 @@
+name = "Jacaranda - Enchantment Visuals"
+filename = "jacaranda-1.2.0-neoforge-1.21.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yLDE8hgv/versions/LvfrsR3m/jacaranda-1.2.0-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "90b27f91b5a982d77a427fa953b334d4a331302c7131260dcbd4d03950f62ce4ab2aa9e32d351e590497bd77795c0b8b08dafe746f84306be82136482df8031b"
+
+[update]
+[update.modrinth]
+mod-id = "yLDE8hgv"
+version = "LvfrsR3m"
+
+[option]
+optional = true
+default = true
+description = "Outlines, glows and effects on enchanted and rare items. Turn off for more frame rate."

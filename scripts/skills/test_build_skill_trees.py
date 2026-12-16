@@ -67,7 +67,7 @@ class SkillTreeTest(unittest.TestCase):
 
     def test_limits_are_enforced(self):
         with self.assertRaisesRegex(ValueError, "above the limit"):
-            gen.check_design(self.trees, design.ATTRIBUTES, {**design.LIMITS, "minecraft:max_health": 1})
+            gen.check_design(self.trees, design.ATTRIBUTES, {**design.LIMITS, "minecraft:generic.max_health": 1})
 
     def test_no_free_points(self):
         tags = {k: set(v) for k, v in design.ITEM_TAGS.items()}

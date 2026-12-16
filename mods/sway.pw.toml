@@ -1,13 +1,13 @@
 name = "SWAY API"
-filename = "sway-2.5.0-fabric+26.3.jar"
+filename = "sway-2.5.0-neoforge+1.21.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/Gj6Yce3v/versions/K6Gg5fWD/sway-2.5.0-fabric%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/Gj6Yce3v/versions/aDDjgGP6/sway-2.5.0-neoforge%2B1.21.1.jar"
 hash-format = "sha512"
-hash = "0044ad278d5363e502b9b4dbd74049649f97ac59674f6d79acc9474c95788f29f05a7726e607f98b10a94924598c1956f6d7c6664eee72edd5cedc8acd5fbaf6"
+hash = "865467289429fb858ee7263b7947e121039272f4ba0de644d6249cd20e94d61e28ef094a17da5633b1da32b68cbe7a6358f1f94e935aa3f165bb24edaa48b2ec"
 
 [update]
 [update.modrinth]
 mod-id = "Gj6Yce3v"
-version = "K6Gg5fWD"
+version = "aDDjgGP6"

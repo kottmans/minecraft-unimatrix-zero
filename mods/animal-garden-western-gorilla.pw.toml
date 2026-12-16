@@ -1,0 +1,13 @@
+name = "Animal Garden - Western Gorilla"
+filename = "animalgarden-westerngorilla-1.0.0-neoforge-1.21.1-21.1.216.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OezYkPKQ/versions/DoNJZpnl/animalgarden-westerngorilla-1.0.0-neoforge-1.21.1-21.1.216.jar"
+hash-format = "sha512"
+hash = "e3fe6bea6aa30f0a1b0ea611a6ff2d743ff790428f3193269398e28aa6a0512b8f8e0f4c6780db6ccba226ba13c9b93249e081ce23074aedb5cc7d8c69140863"
+
+[update]
+[update.modrinth]
+mod-id = "OezYkPKQ"
+version = "DoNJZpnl"

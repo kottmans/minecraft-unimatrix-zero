@@ -1,0 +1,13 @@
+name = "Animal Garden -Alligator Gar"
+filename = "animalgarden-alligatorgar-1.0.0-neoforge-1.21.1-21.1.215.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bV68OKwf/versions/DNhkL2PL/animalgarden-alligatorgar-1.0.0-neoforge-1.21.1-21.1.215.jar"
+hash-format = "sha512"
+hash = "5d604b01abfdfd3fbdce1f5843600ff1fe798e51487cdcd93fdcb81a3202511b5495e9896553fbd295882b7bfac5930d1ce7a9b8c765d4f322e86793a843fdf5"
+
+[update]
+[update.modrinth]
+mod-id = "bV68OKwf"
+version = "DNhkL2PL"

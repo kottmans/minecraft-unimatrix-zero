@@ -568,7 +568,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:safe_fall_distance",
+     "attribute": "minecraft:generic.safe_fall_distance",
      "value": 0.08,
      "operation": "addition"
     }
@@ -594,7 +594,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:safe_fall_distance",
+     "attribute": "minecraft:generic.safe_fall_distance",
      "value": 0.2,
      "operation": "addition"
     }
@@ -609,7 +609,7 @@
   "icon": {
    "type": "item",
    "data": {
-    "item": "minecraft:pale_oak_sapling"
+    "item": "minecraft:dark_oak_sapling"
    }
   },
   "frame": {

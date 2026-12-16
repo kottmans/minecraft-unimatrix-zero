@@ -1,13 +1,13 @@
 name = "Stormie's Spiders"
-filename = "stormiespiders-fabric-26.3-3.3.3.jar"
+filename = "stormiespiders-neoforge-1.21.1-3.3.3.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/3dsI6Hle/versions/rXVDOFVt/stormiespiders-fabric-26.3-3.3.3.jar"
+url = "https://cdn.modrinth.com/data/3dsI6Hle/versions/IIHKr914/stormiespiders-neoforge-1.21.1-3.3.3.jar"
 hash-format = "sha512"
-hash = "ee22ed1a52fa9608c34bc8fea3b1f88e20dcef87448d8e4af12fdff0988717843b6dcedca0b4db9bafeb586bb9d3eae0d40ed2528e005b1f353cef2cfbf2d0fd"
+hash = "9208ed33dc620bcc3f55d16781466001e7bcad0d243566f6ca14d3dc575d5b7039e49339f8a30de38a698524f9b6875dcbb0545c25d77eedfc07cdc470193914"
 
 [update]
 [update.modrinth]
 mod-id = "3dsI6Hle"
-version = "rXVDOFVt"
+version = "IIHKr914"

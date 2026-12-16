@@ -1,12 +1,13 @@
 name = "Delight Lib"
-filename = "delightlib-26.09.16-26.3-fabric.jar"
+filename = "delightlib-26.05.18-1.21-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/rmDY6fYt/versions/dABf1m0k/delightlib-26.09.16-26.3-fabric.jar"
+url = "https://cdn.modrinth.com/data/rmDY6fYt/versions/wCR4QGbG/delightlib-26.05.18-1.21-neoforge.jar"
 hash-format = "sha512"
-hash = "644e9a4a518db04aa448f28d6403bceb8d652fd8f538bb9022676d0367057f90099355281f09dcf8e355fc9db1c924296984e1452256129e23617ae7c6620adc"
+hash = "9a383ecf80a0b221d33ce4eb13cec2f8527c9d2e8680cb2147a8d9255a6384c4cb0a8b2987accd2213cd6f1528b9292909d0b0224b9c0d3aaa067fb3320c1a84"
 
+[update]
 [update.modrinth]
 mod-id = "rmDY6fYt"
-version = "dABf1m0k"
+version = "wCR4QGbG"

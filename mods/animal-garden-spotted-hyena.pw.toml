@@ -1,0 +1,13 @@
+name = "Animal Garden - Spotted Hyena"
+filename = "animalgarden-spottedhyena-1.0.0-neoforge-1.21.1-21.1.211.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xFPZRPlU/versions/Wqe6lH2X/animalgarden-spottedhyena-1.0.0-neoforge-1.21.1-21.1.211.jar"
+hash-format = "sha512"
+hash = "3c991bb302b89e0cb836ec2c75f4bd0788f6a192c4b8b17a7efb577afb2b2c6b2dd08912790f470899faeeff353d4b5a72ade446a08eba379c87a83d59dfb823"
+
+[update]
+[update.modrinth]
+mod-id = "xFPZRPlU"
+version = "Wqe6lH2X"

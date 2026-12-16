@@ -1,0 +1,13 @@
+name = "Animal Garden - Bongo"
+filename = "animalgarden-bongo-1.0.1-neoforge-1.21.1.234.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jLcflzN8/versions/KMH5rMLT/animalgarden-bongo-1.0.1-neoforge-1.21.1.234.jar"
+hash-format = "sha512"
+hash = "0d57226a080d1a9e24ae4da77c0f62f41079121e6d4a1d8c0fcf17293824015f28c85bec346985401fde0f0dbde360f82c98860d2e8b5ee2787b52a703ce8a33"
+
+[update]
+[update.modrinth]
+mod-id = "jLcflzN8"
+version = "KMH5rMLT"

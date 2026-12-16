@@ -1,0 +1,13 @@
+name = "Animal Garden - Springhare"
+filename = "animalgarden-springhare-1.0.0-neoforge-1.21.1-21.1.219.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EF3qDSk4/versions/THZaDD9x/animalgarden-springhare-1.0.0-neoforge-1.21.1-21.1.219.jar"
+hash-format = "sha512"
+hash = "17c00ee47fa4840649bb3b7f83802a1487402ddcf8719d35005a6e383fc5b465882b8af0f2d8888fc9f58e7eb58d53536752f6a5b5c1d7777fe06d2feb5819da"
+
+[update]
+[update.modrinth]
+mod-id = "EF3qDSk4"
+version = "THZaDD9x"

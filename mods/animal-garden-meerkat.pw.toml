@@ -1,0 +1,13 @@
+name = "Animal Garden - Meerkat"
+filename = "animalgarden-meerkat-1.0.4-neoforge-1.21.1-21.1.213.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zOJ4MhgQ/versions/IeADhAt4/animalgarden-meerkat-1.0.4-neoforge-1.21.1-21.1.213.jar"
+hash-format = "sha512"
+hash = "77c78d81c14817ef51ee130c835aaf90214d92fe42f7443d7096e106d90b6ebf4800bed5ad430c8ee478f2128239a47c1c30f9725651be1bed32255bfee882d9"
+
+[update]
+[update.modrinth]
+mod-id = "zOJ4MhgQ"
+version = "IeADhAt4"

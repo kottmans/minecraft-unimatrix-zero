@@ -1,16 +1,16 @@
 name = "Interactive Foliage"
-filename = "mc2_interactivefoliage-2.3.0-fabric+26.3.jar"
+filename = "mc2_interactivefoliage-2.3.0-neoforge+1.21.1.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/ba5MV2CF/versions/P4TnZUXS/mc2_interactivefoliage-2.3.0-fabric%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/ba5MV2CF/versions/t2Ou9hM1/mc2_interactivefoliage-2.3.0-neoforge%2B1.21.1.jar"
 hash-format = "sha512"
-hash = "465bbbc403c7515f65c3e4c395feab2c3dc3e1128b0208e1755e4386947fbe072bee2782cc8d1c42b6ee8381927d8e8a66a357de3a365746376f93f082f660dc"
+hash = "0207653ea5ee700eb91812bfc7f7508a927e6a062644929a14275a09961fbd7f97d3981de21ba372fdb57429c358cfa8eab7d9e4edbc53ddd57e24765edb8286"
 
 [update]
 [update.modrinth]
 mod-id = "ba5MV2CF"
-version = "P4TnZUXS"
+version = "t2Ou9hM1"
 
 [option]
 optional = true

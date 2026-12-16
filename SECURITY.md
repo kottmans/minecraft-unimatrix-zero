@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The only currently supported production baseline is Minecraft 26.3 / Fabric 0.20.1 / Java 25 with the exact approved Packwiz metadata. Its release is `v2.0.0`. Development/test revisions are not supported production releases. Update this section when production support changes.
+The supported production baseline is Minecraft 26.3 / Fabric 0.20.1 / Java 25 (pack commit `9cde509`) until production moves to version 4.0.0: Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21, with the exact approved Packwiz metadata. Development/test revisions are not supported production releases. Update this section when production support changes.
 
 ## Reporting
 

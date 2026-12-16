@@ -4,6 +4,8 @@ Maintainer: repository owner. Scope: modpack, persistent multiplayer service and
 
 ## Current status
 
+Since 2026-12-15 the pack is being rebuilt for Minecraft 1.21.1 on NeoForge as version 4.0.0 ([DEC-015](#dec-015--minecraft-1211-on-neoforge), [T-030](TASKS.md#t-030--move-to-minecraft-1211-on-neoforge)). This repository describes that version; production and players stay on 26.3 until it is released. The paragraph below records the 26.3 line.
+
 As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at last test. Exact baseline inventory and client synchronization are implementation-verified; see [completed work](COMPLETED_TASKS.md). Stable and development clients are separate. Version 2.0.0, the RPG expansion on a fresh world, is released and deployed ([T-011](COMPLETED_TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world)). Versions 2.1.0 (building and performance mods, [T-017](COMPLETED_TASKS.md#t-017--release-v210-remaining-macaws-mods-and-performance-mods)) and 2.2.0 (Xaero's maps, [T-019](COMPLETED_TASKS.md#t-019--release-v220-xaeros-maps)) followed on the same world; production runs their server mods and stable clients follow 2.2.0. Current phase: follow-ups and play-testing ([T-016](TASKS.md#t-016--follow-up-the-v200-release)). Baseline server artifacts are staged from an exact commit and boot-tested in isolation on Spock ([T-007](COMPLETED_TASKS.md#t-007--stage-server-releases-and-validate-artifacts)); production's JARs, restored from a nightly backup, match them. Nightly production backups are verified by an isolated restore drill and now stop the server cleanly ([T-008](COMPLETED_TASKS.md#t-008--verify-backup-and-restore)); production pins its image digest and Fabric launcher ([T-014](COMPLETED_TASKS.md#t-014--pin-the-fabric-launcher-in-production)). Version 1.0.0 is released: tag `v1.0.0` on `60ae15e`, with a Prism instance package for players, and the stable client follows the stable selector ([T-009](COMPLETED_TASKS.md#t-009--release-reproducible-baseline)). Permanent API selectors are published and verified; the development Prism hook works. See [T-005](COMPLETED_TASKS.md#t-005--consistent-release-distribution) for bounded verification evidence. The legacy custom distribution hostname serves valid, enforced HTTPS since 2026-12-14 ([T-006](COMPLETED_TASKS.md#t-006--resolve-pack-hostname-https)); it does not gate releases ([DEC-008](#dec-008--release-gating-and-fabric-launcher-pin)). No expansion mods have been deployed as part of this work.
 
 ## Requirements
@@ -251,7 +253,31 @@ Accepted for now, 2026-12-15 (maintainer).
   [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
 - First applied in T-027.
 
+### DEC-015 — Minecraft 1.21.1 on NeoForge
+
+Accepted, 2026-12-15 (maintainer).
+
+- Version 4.0.0 moves the pack from Minecraft 26.3 on Fabric to 1.21.1 on
+  NeoForge, on a new world. Reasons: a player prefers it, better performance is
+  expected (to be measured), and many more mods support it. This supersedes
+  "no forced Minecraft downgrade" in the initial scope and in DEC-004.
+- The 26.3 set carries over wherever a 1.21.1 NeoForge build exists. Vanilla
+  Backport restores most newer Minecraft content. MCA: Quests replaces Village
+  Quest. Mods without a build are dropped, not run through a compatibility layer.
+- Nothing from 26.3 is migrated: no world, player data or old instances. The
+  26.3 selector `launcher/stable-commit.txt` is frozen so old instances never
+  receive NeoForge mods; players of 4.0.0 use `launcher/stable-1.21.1.txt` from a
+  newly imported instance. This amends DEC-006; the development selector is
+  retired with its instance.
+- LuckPerms keeps its data in `config/luckperms/` on NeoForge, not
+  `mods/luckperms/`. Vanilla Permissions has no NeoForge build, so Minecraft's own
+  commands follow operator levels only; ordinary players still cannot teleport.
+- DEC-008's Fabric launcher pin no longer applies. Production pins
+  `NEOFORGE_VERSION` and the image digest.
+
 ## Expansion scope
+
+Superseded for 4.0.0 by DEC-015 and the [mod list](docs/MODS.md); the table below records the 26.3 scope.
 
 Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); each still needs compatibility testing. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.
 

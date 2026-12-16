@@ -1,0 +1,13 @@
+name = "Animal Garden - Red River Hog"
+filename = "animalgarden-redriverhog-1.0.0-neoforge-1.21.1-21.1.222.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LnGMw7NO/versions/pBcmnQep/animalgarden-redriverhog-1.0.0-neoforge-1.21.1-21.1.222.jar"
+hash-format = "sha512"
+hash = "4e6a8f9581780fd1cf7081dfaa118f7a0bb822e0cc2006ff21eaa81ad2ed78319c9f5165b8fe9761f792002d9ce329d1bf818b3e1464d8205ba2f23e3d225a05"
+
+[update]
+[update.modrinth]
+mod-id = "LnGMw7NO"
+version = "pBcmnQep"

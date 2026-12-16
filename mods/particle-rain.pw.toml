@@ -1,16 +1,16 @@
 name = "Particle Rain"
-filename = "particlerain-4.0.5+26.3-fabric.jar"
+filename = "particlerain-4.0.5+1.21.1-neoforge.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/nrikgvxm/versions/SccvbU3Z/particlerain-4.0.5%2B26.3-fabric.jar"
+url = "https://cdn.modrinth.com/data/nrikgvxm/versions/fUkofi3G/particlerain-4.0.5%2B1.21.1-neoforge.jar"
 hash-format = "sha512"
-hash = "b905abcbe06a6d07a0333a8f3dce399756dc068a2bd29ec77eee47aa0c4ffe42cb42e9180365e5edec09e4b40a11a2492dcaa684129514c53886f01f8de8e044"
+hash = "46ed00ab13c5db66ed02105fa3a63bde67dcf12be5ff6810fd0c16915224f1c0db8b10992743ef64ee41782db88686c059934382f5cfaa674afaf479b44e9dfc"
 
 [update]
 [update.modrinth]
 mod-id = "nrikgvxm"
-version = "SccvbU3Z"
+version = "fUkofi3G"
 
 [option]
 optional = true

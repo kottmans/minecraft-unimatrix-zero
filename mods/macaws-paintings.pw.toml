@@ -1,12 +1,13 @@
 name = "Macaw's Paintings"
-filename = "mcw-paintings-1.1.0-mc26.3fabric.jar"
+filename = "mcw-paintings-1.1.0-mc1.21.1neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/okE6QVAY/versions/pzqkBlHr/mcw-paintings-1.1.0-mc26.3fabric.jar"
+url = "https://cdn.modrinth.com/data/okE6QVAY/versions/W9QHKmDh/mcw-paintings-1.1.0-mc1.21.1neoforge.jar"
 hash-format = "sha512"
-hash = "1bd3ff00e3308f2691a2bc4ffa01d35aeefcd9a95ab9c246d6333930d93a961602d72a9d65831729c0c8427f61325918a6a398eaaaa1a15b108642eab3084b74"
+hash = "3a0680c5282f18e4e35071c24b759eb0b217dac5de98ab2e11a523f04c3a1985c26b4740793f1faeb93313a8c3e7f0df6286b6d895ba45c0d636ec8dc3150410"
 
+[update]
 [update.modrinth]
 mod-id = "okE6QVAY"
-version = "pzqkBlHr"
+version = "W9QHKmDh"

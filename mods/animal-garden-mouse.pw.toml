@@ -1,0 +1,13 @@
+name = "Animal Garden - Mouse"
+filename = "animalgarden-mouse-1.0.3-neoforge-1.21.1-21.1.213.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Mm8Kzdc6/versions/js5z0QH2/animalgarden-mouse-1.0.3-neoforge-1.21.1-21.1.213.jar"
+hash-format = "sha512"
+hash = "40cda3c6d4f4782aa0cbca5f155a1f747e2529d7c94f0dd2a1b5627a0067dcfd06320b41f0486cfc6237a774dcaea5ac34348e2b07e094a8fc405f5fb7ca13d3"
+
+[update]
+[update.modrinth]
+mod-id = "Mm8Kzdc6"
+version = "js5z0QH2"

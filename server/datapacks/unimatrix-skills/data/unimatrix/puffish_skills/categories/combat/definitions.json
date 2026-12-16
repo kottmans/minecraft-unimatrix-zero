@@ -96,7 +96,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:attack_speed",
+     "attribute": "minecraft:generic.attack_speed",
      "value": 0.004,
      "operation": "multiply_base"
     }
@@ -204,7 +204,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:attack_speed",
+     "attribute": "minecraft:generic.attack_speed",
      "value": 0.02,
      "operation": "multiply_base"
     }
@@ -240,7 +240,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:entity_interaction_range",
+     "attribute": "minecraft:player.entity_interaction_range",
      "value": 0.5,
      "operation": "addition"
     }
@@ -990,7 +990,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:armor",
+     "attribute": "minecraft:generic.armor",
      "value": 0.08,
      "operation": "addition"
     }
@@ -1042,7 +1042,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:knockback_resistance",
+     "attribute": "minecraft:generic.knockback_resistance",
      "value": 0.005,
      "operation": "addition"
     }
@@ -1068,7 +1068,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:max_health",
+     "attribute": "minecraft:generic.max_health",
      "value": 1,
      "operation": "addition"
     }
@@ -1124,7 +1124,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:armor_toughness",
+     "attribute": "minecraft:generic.armor_toughness",
      "value": 0.5,
      "operation": "addition"
     }
@@ -1160,7 +1160,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:knockback_resistance",
+     "attribute": "minecraft:generic.knockback_resistance",
      "value": 1.0,
      "operation": "addition"
     }
@@ -1464,7 +1464,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:sweeping_damage_ratio",
+     "attribute": "minecraft:player.sweeping_damage_ratio",
      "value": 0.01,
      "operation": "addition"
     }
@@ -1572,7 +1572,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:sweeping_damage_ratio",
+     "attribute": "minecraft:player.sweeping_damage_ratio",
      "value": 0.04,
      "operation": "addition"
     }
@@ -1608,7 +1608,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:sweeping_damage_ratio",
+     "attribute": "minecraft:player.sweeping_damage_ratio",
      "value": 0.4,
      "operation": "addition"
     }
@@ -1912,7 +1912,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:water_movement_efficiency",
+     "attribute": "minecraft:generic.water_movement_efficiency",
      "value": 0.008,
      "operation": "addition"
     }
@@ -1938,7 +1938,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:oxygen_bonus",
+     "attribute": "minecraft:generic.oxygen_bonus",
      "value": 0.03,
      "operation": "addition"
     }
@@ -2020,7 +2020,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:water_movement_efficiency",
+     "attribute": "minecraft:generic.water_movement_efficiency",
      "value": 0.03,
      "operation": "addition"
     }
@@ -2135,7 +2135,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:safe_fall_distance",
+     "attribute": "minecraft:generic.safe_fall_distance",
      "value": 0.15,
      "operation": "addition"
     }
@@ -2279,7 +2279,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:fall_damage_multiplier",
+     "attribute": "minecraft:generic.fall_damage_multiplier",
      "value": -0.5,
      "operation": "multiply_base"
     }

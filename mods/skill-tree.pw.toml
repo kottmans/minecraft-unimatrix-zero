@@ -1,13 +1,13 @@
 name = "Skill Tree (RPG Series)"
-filename = "skill_tree-fabric-1.6.2+26.3.jar"
+filename = "skill_tree-neoforge-1.6.1+1.21.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/PjDhruSC/versions/kOCGxnjf/skill_tree-fabric-1.6.2%2B26.3.jar"
+url = "https://cdn.modrinth.com/data/PjDhruSC/versions/Vr94BeiF/skill_tree-neoforge-1.6.1%2B1.21.1.jar"
 hash-format = "sha512"
-hash = "b8373c5f1fdef1ff4a66b4ba4f2080d797cf2d76d483acf13ded39b54added3748d4b53137cd322e3d2963c483dccfce460a1066715c15a61df5107b04a4b13c"
+hash = "29c05b2049f2baffe371ea8e039106fb8f68854b6ff2877ff06ee78fb2e8e179eef0fc6850324c3eb2778caaa24de5e269dfc4c2b693c9d163c0d7b49410f3b4"
 
 [update]
 [update.modrinth]
 mod-id = "PjDhruSC"
-version = "kOCGxnjf"
+version = "Vr94BeiF"

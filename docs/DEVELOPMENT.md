@@ -21,7 +21,7 @@ Inspect `mods/*.pw.toml` and `pack.toml`, verify compatibility against the chose
 packwiz modrinth add --project-id mOgUt4GM --version-id l3vdx2pJ
 ```
 
-This command is an example, not an instruction to upgrade the stable baseline. The baseline remains 21.0.1. Do not add a separate slug when using ID flags; version ID alone also failed in the tested CLI. Packwiz created `mods/modmenu.pw.toml` instead of replacing imported `mods/mod-menu.pw.toml`. After verifying new metadata (same project ID, expected version, side, URL/hash), the test replaced the original canonical filename:
+This command is an example from the 26.3 baseline, not an instruction to add or upgrade anything. Do not add a separate slug when using ID flags; version ID alone also failed in the tested CLI. Packwiz created `mods/modmenu.pw.toml` instead of replacing imported `mods/mod-menu.pw.toml`. After verifying new metadata (same project ID, expected version, side, URL/hash), the test replaced the original canonical filename:
 
 ```bash
 # Only after confirming both paths refer to the same intended project:
@@ -31,7 +31,7 @@ git diff --stat
 git diff -- mods/ pack.toml index.toml
 ```
 
-Never blindly overwrite a different project's metadata. Check for duplicates by provider project ID, not just filename, including unexpected dependencies. Baseline has 81 entries (79 client, 78 server). Counts change only with approved scope. A useful Modrinth duplicate check:
+Never blindly overwrite a different project's metadata. Check for duplicates by provider project ID, not just filename, including unexpected dependencies. Counts change only with approved scope. A useful Modrinth duplicate check:
 
 ```bash
 python3 - <<'PY'
@@ -51,7 +51,7 @@ raise SystemExit(bool(duplicates))
 PY
 ```
 
-This checks only Modrinth project IDs, not internal Fabric mod IDs or other providers. Verify those separately when introduced.
+This checks only Modrinth project IDs, not internal mod IDs or other providers; staging checks those. Verify those separately when introduced.
 
 `packwiz modrinth add` also adds or replaces declared dependencies: adding Chimes once raised Fabric API from 0.167.0 to 0.169.4. Read `git status` after every add, revert dependency changes you did not intend, and add a needed library first, at the version you chose, so packwiz finds it present. Side comes from Modrinth's metadata; values packwiz does not know (such as `client_only_server_optional`) become `both`. Set the side yourself, by the rule below.
 
@@ -60,8 +60,8 @@ This checks only Modrinth project IDs, not internal Fabric mod IDs or other prov
 Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013--players-install-only-what-their-game-needs)). For each new mod, and for each mod whose role changes:
 
 1. Read the author's client and server settings (Modrinth `client_side` and `server_side`, or the CurseForge page).
-2. Open the JAR: `environment` and entrypoints in `fabric.mod.json`, client mixin configs, and `assets/` beyond `lang/` (textures, models, blockstates, items, sounds, particles, shaders). Blocks, items or entities registered in code, and network payloads, mean both sides.
-3. Check which mods on players' games depend on it; Fabric Loader refuses to start a game with a missing dependency.
+2. Open the JAR: the `side` of its dependencies and any `displayTest` in `META-INF/neoforge.mods.toml`, client mixin configs, and `assets/` beyond `lang/` (textures, models, blockstates, items, sounds, particles, shaders). Blocks, items or entities registered in code, and network payloads, mean both sides.
+3. Check which mods on players' games depend on it; NeoForge refuses to start a game with a missing dependency.
 4. Choose: `client` for players-only effects and tools; `both` when players' games need it or work noticeably better with it; otherwise `server`. World generation, structures and data-only mods (enchantments, skill trees, loot tables) are `server`. Biome and item names for server-only mods must still reach players, for example through the Sparkles resource pack.
 5. When a mod leaves players' games, test a join from a game without it (a boot test with `--join-port`, the test server's whitelist set over its console) before publishing.
 6. Make a `client` mod that only adds visuals or a map optional ([DEC-014](../PROJECT.md#dec-014--players-choose-the-players-only-extras)), unless a required mod depends on it. Add this to its `.pw.toml`, then run `packwiz refresh`:
@@ -110,7 +110,7 @@ Check actual JARs, not menu buttons; verify SHA-512 against approved metadata, s
 ## Release selector
 
 The Java helper and validation test live under `launcher/release-selector/`.
-Build with a JDK 21 or newer; the helper runs under Prism's Java 25 runtime.
+Build with a JDK 21 or newer; the helper runs under the instance's Java 21.
 From the repository root (build in a temporary directory, not in the pack):
 
 ```bash
@@ -130,16 +130,10 @@ Windows and macOS remain unverified.
 
 Permanent selector URLs (published and verified):
 
-- Stable: `https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-commit.txt?ref=main`
-- Development: `https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/development-commit.txt?ref=develop`
+- Stable, 4.0.0 and later (Minecraft 1.21.1): `https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-1.21.1.txt?ref=main` (created when 4.0.0 is released)
+- Frozen, Minecraft 26.3 instances: the same address with `stable-commit.txt`. Never point it at a 1.21.1 commit: those instances run Fabric
 
-Permanent development pre-launch command:
-
-```bash
-"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/development-commit.txt?ref=develop"
-```
-
-The stable instance switched to the stable URL on 2026-12-14 (T-009). The helper
+The stable 26.3 instance switched to the stable URL on 2026-12-14 (T-009). The helper
 makes an unauthenticated HTTPS request with `Accept: application/vnd.github.raw+json`
 and validates a 40-character lowercase commit SHA. It delegates to Packwiz at
 `https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/<sha>/pack.toml`
@@ -159,6 +153,22 @@ rollback, publish a selector pointing to a retained approved commit; never rewri
 published commit history. Do not activate an incompatible stable selector before
 production is ready. The API can cache results; maintenance must accommodate
 stale clients. A push to either branch alone must not change its selected SHA.
+
+### Local test instance
+
+Play-test unpublished work with a separate Prism instance (Minecraft 1.21.1,
+NeoForge 21.1.268, Java 21) whose pre-launch command reads a pack server on the
+same machine:
+
+```bash
+# In the repository, or a copy of pack.toml, index.toml, mods/, resourcepacks/ and config/
+python3 -I -m http.server 8097 --bind 127.0.0.1
+# Pre-launch command of the test instance
+"$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" -g http://127.0.0.1:8097/pack.toml
+```
+
+Server-only mods and the data packs do not appear in its single-player worlds;
+join a boot-test server (`--join-port`) to see them.
 
 ### Prototype verification — 2026-12-14
 
@@ -194,26 +204,31 @@ SHA=$(git rev-parse --verify "$REVISION^{commit}")
 python3 -m unittest discover -s scripts/server
 python3 scripts/server/staging.py stage --commit "$SHA" \
     --output "$S/artifacts/${SHA:0:12}" --cache "$S/cache"
-python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
+python3 scripts/server/staging.py boot-test --accept-eula --heap 4G \
     --artifact "$S/artifacts/${SHA:0:12}" \
-    --workdir "$S/boot-tests/${SHA:0:12}-$(date +%Y%m%d-%H%M%S)"
+    --workdir "$S/boot-tests/${SHA:0:12}-$(date +%Y%m%d-%H%M%S)" \
+    --level-type unimatrix:spaced \
+    --datapack server/datapacks/unimatrix-worldgen \
+    --datapack server/datapacks/unimatrix-skills \
+    --datapack server/datapacks/unimatrix-fixes
 ```
 
 `stage` reads `pack.toml`, `index.toml` and metadata from the commit, not the
 working tree, and fails closed. Index and metadata hashes must match. The pack
-must pin exactly Minecraft and Fabric, and every `.pw.toml` must be indexed.
+must pin exactly Minecraft and NeoForge, and every `.pw.toml` must be indexed.
 URL downloads must be HTTPS from `cdn.modrinth.com` with a SHA-256 or SHA-512
 hash. CurseForge entries (`mode = "metadata:curseforge"`) need numeric project
 and file IDs and a SHA-1; staging downloads them from
 `https://mediafilez.forgecdn.net/files/<file-id / 1000>/<file-id % 1000>/<name>`.
 Filenames must be plain `.jar` names, and Modrinth projects, CurseForge projects
-and Fabric mod IDs unique. Client-only resource and shader
+and mod IDs unique. Client-only resource and shader
 packs (`resourcepacks/`, `shaderpacks/`) and checked `config/` files are allowed
 but never enter the server artifact; other locations are rejected. It selects
 `both` and `server` entries and verifies each download against its pinned
-SHA-512, using a hash-keyed cache. It then reads each JAR's `fabric.mod.json`:
-every required mod ID must come from the staged set, a nested JAR or the loader,
-and client-environment JARs are reported. Fabric Loader at boot remains
+SHA-512, using a hash-keyed cache. It then reads each JAR's
+`META-INF/neoforge.mods.toml`: every dependency required on a server must come
+from the staged set, a nested JAR or the loader. A JAR without that file is
+rejected unless it declares itself a library. NeoForge at boot remains
 authoritative for version ranges. Client mods are not checked yet; T-011 found
 client-only conflicts that way, so launch the development instance before
 production. Output goes to a temporary sibling directory
@@ -230,7 +245,7 @@ on any difference.
 `boot-test` needs `--accept-eula`. It rechecks the artifact, pulls the image and
 runs it by digest. A new data directory receives the artifact's mods, the
 commit's `server/config` (checked against `server/config-snapshot.sha256`) and
-the sanitized Distant Horizons template. The world is fresh, with online mode
+the data packs named with `--datapack`. The world is fresh, with online mode
 and an enforced, empty whitelist. No ports are published and no mod-download
 variables are set. Containers are named `uz-staging-*`, labelled
 `unimatrix-zero.staging=true`, use `--userns=keep-id`, an SELinux-private volume
@@ -239,15 +254,14 @@ checks for the first boot and a restart: server ready, `mc-health` (retried
 every 5 seconds, up to 7 tries, since a new world can refuse status pings for
 about 2 seconds after "Done"), console via `rcon-cli`, mods directory unchanged,
 and clean stop with world save. The first
-boot must also load every staged Fabric mod ID. A final restart with
-`--network=none` is informational. `--fabric-launcher VERSION` sets
-`FABRIC_LAUNCHER_VERSION`. Unset mirrors production, whose image asks
-`meta.fabricmc.net` for the latest launcher at every start, so the offline
-restart is expected to fail without it. The mods check covers top-level JARs
-only. At first boot LuckPerms creates `mods/luckperms/`, holding its database
-and downloaded libraries. Distant Horizons checks Modrinth for updates but does
+boot must also list every staged mod in `/neoforge mods` and every data pack in
+`/datapack list`. A final restart with `--network=none` is informational. The
+mods check covers top-level JARs only. At first boot LuckPerms creates
+`config/luckperms/`, holding its database and downloaded libraries. A world
+preset can be ignored without an error: check the End's
+`land_biomes_size` (448) in the new world's `level.dat`. Distant Horizons checks Modrinth for updates but does
 not install them on a dedicated server. Results go to `boot-report.json`, with
-`online.log` and `offline.log`. The `java25` tag is mutable: the report records
+`online.log` and `offline.log`. The `java21` tag is mutable: the report records
 the digest, and `--image REPOSITORY@sha256:…` repeats a test exactly. Spock's
 memory suits `--heap 3G`; production uses 8G. Delete boot-test directories when
 finished. These commands stage and test; they are not a deployment procedure.
@@ -264,14 +278,14 @@ Compression is detected; zstd needs Python 3.14 or later. It requires
 `level.dat` and, when LuckPerms is installed, its H2 database. It compares the restored top-level JARs with the
 artifact manifest; this check is informational, and a difference means
 production differs from that release. Restored JARs must be unchanged after
-boot, and Fabric must load every restored mod ID. `--join-port PORT --join-wait
+boot, and NeoForge must load every restored mod ID. `--join-port PORT --join-wait
 SECONDS` publishes the game port on `127.0.0.1` only and holds the first boot
 open, so the maintainer can join from a matching client and check their
 inventory. The report counts joins without recording names.
 
 ```bash
 python3 scripts/server/staging.py boot-test --accept-eula --heap 3G \
-    --fabric-launcher 1.1.2 --image "docker.io/itzg/minecraft-server@$DIGEST" \
+    --image "docker.io/itzg/minecraft-server@$DIGEST" \
     --artifact "$S/artifacts/${SHA:0:12}" --restore-archive "$ARCHIVE" \
     --workdir "$S/restore-tests/$(date +%Y%m%d-%H%M%S)" \
     --join-port 25599 --join-wait 600

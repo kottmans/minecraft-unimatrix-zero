@@ -18,7 +18,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.1,
      "operation": "addition"
     }
@@ -44,7 +44,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.03,
      "operation": "addition"
     }
@@ -70,7 +70,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.025,
      "operation": "addition"
     }
@@ -122,7 +122,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.025,
      "operation": "addition"
     }
@@ -148,7 +148,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.08,
      "operation": "addition"
     }
@@ -176,7 +176,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.12,
      "operation": "addition"
     }
@@ -232,7 +232,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:luck",
+     "attribute": "minecraft:generic.luck",
      "value": 0.3,
      "operation": "addition"
     }
@@ -267,7 +267,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:oxygen_bonus",
+     "attribute": "minecraft:generic.oxygen_bonus",
      "value": 0.04,
      "operation": "addition"
     }
@@ -293,7 +293,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:oxygen_bonus",
+     "attribute": "minecraft:generic.oxygen_bonus",
      "value": 0.04,
      "operation": "addition"
     }
@@ -319,7 +319,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:water_movement_efficiency",
+     "attribute": "minecraft:generic.water_movement_efficiency",
      "value": 0.008,
      "operation": "addition"
     }
@@ -345,7 +345,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:submerged_mining_speed",
+     "attribute": "minecraft:player.submerged_mining_speed",
      "value": 0.004,
      "operation": "addition"
     }
@@ -371,7 +371,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:oxygen_bonus",
+     "attribute": "minecraft:generic.oxygen_bonus",
      "value": 0.15,
      "operation": "addition"
     }
@@ -399,7 +399,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:oxygen_bonus",
+     "attribute": "minecraft:generic.oxygen_bonus",
      "value": 0.2,
      "operation": "addition"
     }
@@ -427,7 +427,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:water_movement_efficiency",
+     "attribute": "minecraft:generic.water_movement_efficiency",
      "value": 0.03,
      "operation": "addition"
     }
@@ -455,7 +455,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:water_movement_efficiency",
+     "attribute": "minecraft:generic.water_movement_efficiency",
      "value": 0.05,
      "operation": "addition"
     }
@@ -568,7 +568,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:knockback_resistance",
+     "attribute": "minecraft:generic.knockback_resistance",
      "value": 0.003,
      "operation": "addition"
     }
@@ -637,7 +637,7 @@
   "icon": {
    "type": "item",
    "data": {
-    "item": "minecraft:iron_chain"
+    "item": "minecraft:chain"
    }
   },
   "frame": {
@@ -650,7 +650,7 @@
    {
     "type": "puffish_skills:attribute",
     "data": {
-     "attribute": "minecraft:knockback_resistance",
+     "attribute": "minecraft:generic.knockback_resistance",
      "value": 0.008,
      "operation": "addition"
     }

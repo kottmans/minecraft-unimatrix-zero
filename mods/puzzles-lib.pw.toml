@@ -1,12 +1,13 @@
 name = "Puzzles Lib"
-filename = "puzzleslib-v26.3.18-mc26.3.x+fabric.jar"
+filename = "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/QAGBst4M/versions/TZ0hp2h3/puzzleslib-v26.3.18-mc26.3.x%2Bfabric.jar"
+url = "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar"
 hash-format = "sha512"
-hash = "98c3ce53f06871d1d735efd6fd4a3e968f48808d83c1e4863d599db8e1b8f44e178334aafbf5a4d5a7f003931e5aa7a8bddba4ad56f86857d0990f3d5d22de9a"
+hash = "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b3021b563667eb392599512fe193adfa52b40d99a101ab411dd0b5c5d484"
 
+[update]
 [update.modrinth]
 mod-id = "QAGBst4M"
-version = "TZ0hp2h3"
+version = "kmN5PWk9"

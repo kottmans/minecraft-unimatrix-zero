@@ -1,13 +1,13 @@
 name = "Chimes"
-filename = "Chimes-v2.2.0-26.3-Fabric.jar"
+filename = "Chimes-v2.1.1-1.21.1-NeoForge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/mjGOuygR/versions/bwzF6R4M/Chimes-v2.2.0-26.3-Fabric.jar"
+url = "https://cdn.modrinth.com/data/mjGOuygR/versions/KIYfGvje/Chimes-v2.1.1-1.21.1-NeoForge.jar"
 hash-format = "sha512"
-hash = "f50146e0a525efea11116730aebe3469fc37e26e8c7899704f6e25cf3b971c55b1bd72af84ae0a4249eee3b52bb2fad83f5084ef8f0704168b63c51719178fe2"
+hash = "d4b689f2e3e3f2ff1fb94de5a672c9d06a8198f589ba18b847094fb78cc9236ee3da501b607ea1bbf227cbca80a1e34feb08dc242ccef9313613d9b093b48042"
 
 [update]
 [update.modrinth]
 mod-id = "mjGOuygR"
-version = "bwzF6R4M"
+version = "KIYfGvje"

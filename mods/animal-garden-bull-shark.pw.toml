@@ -1,0 +1,13 @@
+name = "Animal Garden - Bull Shark"
+filename = "animalgarden-bullshark-1.1.0-neoforge-1.21.1-21.1.210.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/d83mmflQ/versions/Of71g6MR/animalgarden-bullshark-1.1.0-neoforge-1.21.1-21.1.210.jar"
+hash-format = "sha512"
+hash = "bfc9e064b39443679ba9c2353ec7edabe23fb9245f62d2dc87c747c772dfc553da7c4dbb492d59b47b553389421699a69f5878ec8db84fc6e7d4fda4bed52e3f"
+
+[update]
+[update.modrinth]
+mod-id = "d83mmflQ"
+version = "Of71g6MR"

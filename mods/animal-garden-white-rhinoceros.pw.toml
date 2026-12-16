@@ -1,0 +1,13 @@
+name = "Animal Garden - White Rhinoceros"
+filename = "animalgarden-whiterhinoceros-1.0.0-neoforge-1.21.1-21.1.213.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LTMmsfd4/versions/jeBNz7gn/animalgarden-whiterhinoceros-1.0.0-neoforge-1.21.1-21.1.213.jar"
+hash-format = "sha512"
+hash = "fe83bf32a8ca5dad89c4409a0e096719c3bdbc805870fc91ea4ec969eb1869105249c72e8562a8a5460cc981bd93874ac6224f46c882c5aaa9eaea883c44fac8"
+
+[update]
+[update.modrinth]
+mod-id = "LTMmsfd4"
+version = "jeBNz7gn"

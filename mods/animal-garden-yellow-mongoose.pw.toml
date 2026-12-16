@@ -1,0 +1,13 @@
+name = "Animal Garden - Yellow Mongoose"
+filename = "animalgarden-yellowmongoose-1.0.0-neoforge-1.21.1.235.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/iIoMOJHK/versions/fCVtc5kj/animalgarden-yellowmongoose-1.0.0-neoforge-1.21.1.235.jar"
+hash-format = "sha512"
+hash = "8b65dd8e0dce0c89d1294d5831ff167731c2ff085c5e65f88ba0c12299236bd9a8a618927c554f08e35a330bb19f0fb53e63dc549cc0d1db7d58e4387d84ec3d"
+
+[update]
+[update.modrinth]
+mod-id = "iIoMOJHK"
+version = "fCVtc5kj"

@@ -2,7 +2,50 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## [3.0.0] - Unreleased
+## [4.0.0] - Unreleased
+
+A new start on Minecraft 1.21.1 with NeoForge, on a new world. Everyone needs a
+new Prism instance; the 26.3 one cannot be updated.
+
+### Added
+- Vanilla Backport: most of what Minecraft added after 1.21.1, such as the Pale
+  Garden, Happy Ghast, Copper Golem and spears
+- Structures (server only): When Dungeons Arise and its Seven Seas add-on, Sky
+  Whale Ship and Sunken Spires
+- MCA: Quests: villagers give you jobs for rewards and hearts
+- Jacaranda: outlines and glows on enchanted and rare items (players only)
+- [Twelve skill trees](docs/SKILL_TREES.md) of our own: Combat, Mining,
+  Woodcutting, Excavation, Farming, Fishing, Exploration, Husbandry, Cooking,
+  Crafting, Alchemy and Nether & End. They are large and slow to fill, with
+  forks, crossroads and a special ability at the end of each branch
+- Eight players-only mods can be switched off in the launcher, which remembers
+  the choice: Interactive Foliage, Particle Rain, Weather Glass, Swinging
+  Hanging Signs, Pulse Trims, Jacaranda, Xaero's Minimap and Xaero's World Map.
+  The launcher waits up to 10 seconds at each start for a change
+- Performance mods for players: Sodium Extra, Reese's Sodium Options, More
+  Culling, Better Block Entities, BadOptimizations, Ixeris, Async Logger and
+  spark; ModernFix on both sides
+
+### Changed
+- BetterEnd is now BetterEnd: New Dawn; Farmer's Delight, My Nether's Delight and
+  Beautify are the NeoForge originals; accessory slots come from Curios
+- Carried over from 3.0.0: biomes 1.75 times as wide, three times as many End
+  cities and Moog's End structures
+
+### Removed
+- No 1.21.1 NeoForge version: Wilder Wild, Village Quest, RpgDifficulty,
+  Nameplate, DragonLoot, Biome Strongholds, World Alive, 3D Maps, Wet Sand and
+  Ripple
+- By choice: ImmersiveVFX, Grassier Grass, Slabbed, Falling Leaves Plus, Particle
+  Interactions, AFK Cinematics, Dynamic FPS and Default Skill Trees
+
+### Fixed
+- Beautify's trellises, hanging pots and lamp jars drop items
+
+## [3.0.0] - Never released
+
+The last version for Minecraft 26.3 with Fabric. It was tested on the live
+server but never tagged; 4.0.0 replaces it.
 
 A fresh world with larger biomes and busier structures. The 2.x world was
 deleted; `world-v1.0.0` is kept.

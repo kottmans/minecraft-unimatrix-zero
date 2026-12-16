@@ -1,13 +1,13 @@
 name = "Async Logger"
-filename = "asynclogger-2.2.3+26.1.2-fabric.jar"
+filename = "asynclogger-2.2.3+1.21.1-neoforge.jar"
 side = "client"
 
 [download]
-url = "https://cdn.modrinth.com/data/zvNzKfGF/versions/3Klv7aWV/asynclogger-2.2.3%2B26.1.2-fabric.jar"
+url = "https://cdn.modrinth.com/data/zvNzKfGF/versions/z6QoWGKq/asynclogger-2.2.3%2B1.21.1-neoforge.jar"
 hash-format = "sha512"
-hash = "b35428bb1c687d2884d92e5a69b6e29653a1ade8bbe91e709a06083214e7c90d6ce49ed6a980a1a98f5673f358eeed252f62137d7d7eef879a1c729392df8bc7"
+hash = "37d55e7088efe00662dd0d162e665feac341809aff87f8e495e04e6f6d5bfaa4bbfc39d0db518540f78cd26d8289c3e74c94c12ee14f74f483cea3a41f5287a7"
 
 [update]
 [update.modrinth]
 mod-id = "zvNzKfGF"
-version = "3Klv7aWV"
+version = "z6QoWGKq"

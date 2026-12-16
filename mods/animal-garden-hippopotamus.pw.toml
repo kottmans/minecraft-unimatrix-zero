@@ -1,0 +1,13 @@
+name = "Animal Garden - Hippopotamus"
+filename = "animalgarden-hippopotamus-1.0.0-neoforge-1.21.1-21.1.219.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/PbzaJXgX/versions/pol9Crkj/animalgarden-hippopotamus-1.0.0-neoforge-1.21.1-21.1.219.jar"
+hash-format = "sha512"
+hash = "fae234c37bb772bd6a67c81f80a22b3254c89cb6217372a737bb6d3c587333a28709f2f8bd5eb8d7a136b9b350db8946808a440366ad421e1029a680cc74fd6e"
+
+[update]
+[update.modrinth]
+mod-id = "PbzaJXgX"
+version = "pol9Crkj"
