@@ -14,19 +14,23 @@ deleted; `world-v1.0.0` is kept.
   City (with GeckoLib)
 - Wet Sand, Stormie's Spiders, 3D Maps and Chimes
 - Ambience: Living Wind, Rustling Leaves and Cinematic Interactions; and, for
-  players only, Interactive Foliage (with SWAY API), Falling Leaves Plus,
-  Weather Glass, ImmersiveVFX, Particle Interactions, Ripple, Swinging Hanging
-  Signs and AFK Cinematics
-- Five of these come from CurseForge, where they are published only: Weather
-  Glass, Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and
-  Living Wind
+  players only, Interactive Foliage (with SWAY API), Weather Glass, Ripple and
+  Swinging Hanging Signs
+- Four of these come from CurseForge, where they are published only: Weather
+  Glass, Cinematic Interactions, Swinging Hanging Signs and Living Wind
 - Structures: Dungeons and Taverns, and (server only) Grim Kingdoms: Lost
   Structures & Ruins and Moog's Soaring Structures
 - Travel and gear: Icy's Better Horses, Do a Barrel Roll, Better Nether
   Portals and Elytra Trims; Pulse Trims for players only
-- Slabbed (alpha) and Subtle Effects; Particle Rain, World Alive and Grassier
-  Grass for players only
+- Subtle Effects; Particle Rain and World Alive for players only
 - Libraries: Fabric Language Kotlin, Fzzy Config, Modonomicon and CICADA
+- [Twelve skill trees](docs/SKILL_TREES.md) of our own: Combat, Mining,
+  Woodcutting, Excavation, Farming, Fishing, Exploration, Husbandry, Cooking,
+  Crafting, Alchemy and Nether & End. They are large and slow to fill, with
+  forks, crossroads and a special ability at the end of each branch
+- Performance mods for players: Sodium Extra, Reese's Sodium Options, More
+  Culling, Better Block Entities, BadOptimizations, ModernFix-mVUS, Ixeris,
+  Async Logger and spark
 
 ### Changed
 - Overworld biomes 1.75 times as wide, and Biomes O' Plenty regions larger
@@ -38,10 +42,18 @@ deleted; `world-v1.0.0` is kept.
   file, so Wet Sand's pre-soaked beaches do not generate
 - New installs skip Cinematic Interactions' first-start question about a
   client-only mode; the server has the mod, so its full mode is used
+- Nine players-only mods can be switched off in the launcher, which remembers
+  the choice: Interactive Foliage, Particle Rain, Ripple, Weather Glass, World
+  Alive, Swinging Hanging Signs, Pulse Trims, Xaero's Minimap and Xaero's World
+  Map. The launcher waits up to 10 seconds at each start for a change
 - Players no longer download 13 mods their game does not need (about 53 MB):
   Terralith, Lithostitched, Nullscape, Incendium, Biome Strongholds, the five
-  Epic structure mods, Enchants Plus, Default Skill Trees and Placeholder API
-  now run on the server only
+  Epic structure mods, Enchants Plus and Placeholder API now run on the server
+  only; Default Skill Trees is gone
+
+### Removed
+- Default Skill Trees, replaced by our own
+- Dynamic FPS
 
 ### Not included
 - When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and

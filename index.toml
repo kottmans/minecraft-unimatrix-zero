@@ -36,11 +36,6 @@ hash = "d1937ba97ee3263982febcc00434cf7c1caffbd5fa59f28b6bb4c1eed7a29213"
 metafile = true
 
 [[files]]
-file = "mods/afk-cinematics.pw.toml"
-hash = "d04fd0bbe485e68dc7cb9fd39d67c740b8e81f79e914c307389fdb053ce685a2"
-metafile = true
-
-[[files]]
 file = "mods/animalgarden-alligatorgar.pw.toml"
 hash = "f2d6c7f564690db39c00d150ca261c8878962cdc17075afabddfa2ef8c78508e"
 metafile = true
@@ -261,8 +256,18 @@ hash = "3d39cb0d738e1306c547fbab2f1873755973aa693a02d25519dfd0d14cf36c71"
 metafile = true
 
 [[files]]
+file = "mods/asynclogger.pw.toml"
+hash = "79fc07f08a2f2defd5a410910259467ba9cf824c4d564b043df12cdfdea80474"
+metafile = true
+
+[[files]]
 file = "mods/attributes.pw.toml"
 hash = "841b9c3d599ddfdaa423f99b295baa1a7e022425f20a39529e62dc55a6ddbe2f"
+metafile = true
+
+[[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "6dfc11687f0e0f28dbda4b13c0f809460f569c20cabd2d6714889d3f5344ec06"
 metafile = true
 
 [[files]]
@@ -278,6 +283,11 @@ metafile = true
 [[files]]
 file = "mods/beautify-refabricated.pw.toml"
 hash = "421291e51b5ce4baba36105dfd3233312d7721057718219546fafec4a00ffebb"
+metafile = true
+
+[[files]]
+file = "mods/better-block-entities.pw.toml"
+hash = "5e7a8a550f9e143b502c46aaeb13c02ea4ab60195cf0afe4a3480730a6815ee7"
 metafile = true
 
 [[files]]
@@ -396,11 +406,6 @@ hash = "769d23f88efc89fa454620d53716fe19ee090421818daffed5ba21676e874af2"
 metafile = true
 
 [[files]]
-file = "mods/dynamic-fps.pw.toml"
-hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
-metafile = true
-
-[[files]]
 file = "mods/elytra-trims.pw.toml"
 hash = "9cf8e441b571192db33a468c577c55c7413f207095e7ea33ef9166ff21693cd0"
 metafile = true
@@ -456,11 +461,6 @@ hash = "df3067d110b603115321ce67f9839cdbd9d7105551215b8e354f8d058fa8511d"
 metafile = true
 
 [[files]]
-file = "mods/falling-leaves-plus.pw.toml"
-hash = "24ea0590ac9a9eea8bd10099ce4e4e24f1463702ae43c6797f19e877c878b9de"
-metafile = true
-
-[[files]]
 file = "mods/farmers-delight-refabricated.pw.toml"
 hash = "6e74b73d14ac89b59b60302377d2784de7eb2061811cc008da886d894631cd1b"
 metafile = true
@@ -506,11 +506,6 @@ hash = "88a4b90bf73535fb7c5c0aac90d3c305952d9ce749e370362d960f3a33847578"
 metafile = true
 
 [[files]]
-file = "mods/grassier-grass.pw.toml"
-hash = "2d61f332a2aae5c73bc0ed75ee74227882489ea6bf524cc5e2f5dc3b394f5c3d"
-metafile = true
-
-[[files]]
 file = "mods/grim-kingdoms-lost-structures-ruins.pw.toml"
 hash = "9f93ea2bbe38998c49fc87189ffc60dfa346e604d69780d524f5fbc6e33441d5"
 metafile = true
@@ -526,11 +521,6 @@ hash = "640dda7b799a6ac12a7c78878faf1cfcaa5c8bd1bff5135a245c1bb1a968ca44"
 metafile = true
 
 [[files]]
-file = "mods/immersivevfx.pw.toml"
-hash = "1a89a926b1cd66a515d10a5a6fc6d7deaf7ef3ac7667831dd59588882638761e"
-metafile = true
-
-[[files]]
 file = "mods/incendium.pw.toml"
 hash = "1ac76bc575e0c33e1b71b399a8e967abaa5d1f2aabf788424c57ea8811fc17fe"
 metafile = true
@@ -538,6 +528,11 @@ metafile = true
 [[files]]
 file = "mods/iris.pw.toml"
 hash = "6577d3d37ef8fe58587cb9e79216e2c2b6ffb0b8d78e09ee36d1271e7c97984c"
+metafile = true
+
+[[files]]
+file = "mods/ixeris.pw.toml"
+hash = "3d12f7f1d9540df394a71d460cc374d46a829e8390b9071ca956aa91b95476f4"
 metafile = true
 
 [[files]]
@@ -666,6 +661,11 @@ hash = "6680a463ee425d9af04668ea7fe6861322fefed8a48b1c2766bcfb3dcbe3d266"
 metafile = true
 
 [[files]]
+file = "mods/modernfix-mvus.pw.toml"
+hash = "6c2eb068978e8eda25ee2a86dc790f5282232cd3aee76c35d1144226645e00c4"
+metafile = true
+
+[[files]]
 file = "mods/modonomicon.pw.toml"
 hash = "e173e386aed40fd5b2b779ce0c02218c9503b7bd8b96a447da7fd413d22d3388"
 metafile = true
@@ -683,6 +683,11 @@ metafile = true
 [[files]]
 file = "mods/more-delight.pw.toml"
 hash = "e354e2079197f8bf44e32c3e6a1eb53be69e242cf76c19c5c84cf05d6cf10a49"
+metafile = true
+
+[[files]]
+file = "mods/moreculling.pw.toml"
+hash = "b02c935ed3d808fb6bc3a89acb8ebe261ed175b86b2542d88d8b2c19240fc2f8"
 metafile = true
 
 [[files]]
@@ -708,11 +713,6 @@ metafile = true
 [[files]]
 file = "mods/paladins-and-priests.pw.toml"
 hash = "7e7bca2d85a6b699928440b5dc070da86126f8f548c90ef6f7c699bbc298ec52"
-metafile = true
-
-[[files]]
-file = "mods/particle-interactions.pw.toml"
-hash = "d190f96166d0e1b23f7b4aa2658fe1e16d3c426b59a8f35e2b0468137311a25e"
 metafile = true
 
 [[files]]
@@ -748,6 +748,11 @@ metafile = true
 [[files]]
 file = "mods/rechiseled.pw.toml"
 hash = "870a9a9596c052c7a7d6b705f02550ceeb27a9b8bab5f7129fd0562bbe5d154c"
+metafile = true
+
+[[files]]
+file = "mods/reeses-sodium-options.pw.toml"
+hash = "038f11a9baea7842bf71b5d05395872b916a91644602e8b6ca3419ca883b20c8"
 metafile = true
 
 [[files]]
@@ -791,13 +796,18 @@ hash = "b4465fd6b01d946649288f92e8b4cbcdb1287732dd3eaa8d55d509563e0f3226"
 metafile = true
 
 [[files]]
-file = "mods/slabbed.pw.toml"
-hash = "ee6469caa04bad9bda413e49aec92d08b22797f4d5593fc06c006e30b1ecefd6"
+file = "mods/sodium-extra.pw.toml"
+hash = "259d2b2f633bf07cd6eb7a99b18a2869ff6c313329631f2802512e40411e2874"
 metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
 hash = "4efa5c428c12487bd6da07d525fb19af4f33ea3adf9bec94a0dedc8f77a08550"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "009fca7d683c73074bbfda96d239ae0174ff31e059cc6ca7304e010e9d725332"
 metafile = true
 
 [[files]]

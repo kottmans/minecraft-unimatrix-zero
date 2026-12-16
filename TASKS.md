@@ -67,6 +67,24 @@ Scope: [DEC-013](PROJECT.md#dec-013--players-install-only-what-their-game-needs)
 
 Audit of the 150 `both` entries against the JARs installed in the maintainer's instance (author's client setting, assets beyond `lang/`, client entrypoints and mixins, and dependencies of client-side mods): 13 have no client role. Epic Structures Villages, Epic Dungeons, Biome Strongholds, Epic Structures Igloo, Epic Jungle Temples, Epic Witch Huts, Nullscape and Default Skill Trees are data only (no entrypoints or assets); Enchants Plus is data only (no entrypoints or mixins; 26.3 syncs enchantments from the server); Incendium and Terralith run world generation on the server, and their biome names reach players through Sparkles (113 Terralith, 8 Incendium and 3 Nullscape names); Lithostitched is needed only by Terralith and its author marks the client unsupported; Placeholder API is required by no mod (the mod list said Mod Menu; corrected). They are client optional or unsupported on Modrinth. About 53 MB less for players: 158 files instead of 171; the server keeps the same 159 JARs. Join test before publishing: a temporary copy of the maintainer's instance, synced from a local copy of the candidate, removed the 13 JARs (158 files, 290 mods loaded) and joined the live server, whose 159 JARs equal the candidate's; its log had no missing-content or registry errors (only World Alive's own invalid texture names). Kept on both: FerriteCore (lowers the game's own memory), libraries that client mods require (for example Structure Pool API for the RPG classes), and mods with textures or client features (Dungeons and Taverns, Elytra Trims, Living Wind, Slabbed, Distant Horizons, Cinematic Interactions).
 
+## T-026 — List the server in new players' games
+
+Status: Proposed (requested by the maintainer 2026-12-15) | Priority: Medium | Risk: Low | Depends on: —
+
+Scope: on first launch, Unimatrix Zero should already be in the Multiplayer list, so a new player only clicks Join. Today each player adds `mc.unimatrixzero.world` by hand: the Prism package deliberately carries no server list ([release procedure](docs/RELEASE.md), player package), so this reverses that choice and must update that note and the README's joining steps.
+
+Options: (1) put `servers.dat` in the Prism package zip, which reaches only new downloads of the zip; (2) ship it through the pack as a preserved file (installed only when missing), like the BetterEnd and Cinematic Interactions defaults, which reaches every install without a server list and never overwrites a player's own list; this needs `staging.py` to accept a preserved root file besides `config/`; (3) a client mod that adds a default server, which is more than a data file needs. Option 2 is the likely choice. `servers.dat` is uncompressed NBT: generate it from the name and the public address (already in the README) with a small standard-library script, and decide whether to pre-accept the server resource-pack prompt (`acceptTextures`). Verify with a headless install that the file appears when missing and that an existing list is kept. Not to be published until the maintainer allows publishing again.
+
+## T-028 — Rework visual and performance mods
+
+Status: Approved to publish (maintainer, 2026-12-15) | Priority: High | Risk: Medium | Depends on: T-025
+
+Scope: the maintainer's laptop (Intel i7-12800H, NVIDIA T600) ran the pack at 7 to 15 fps with Complementary Reimagined. Added for players: ModernFix-mVUS, More Culling, BadOptimizations, Better Block Entities, Ixeris, Async Logger, Sodium Extra 0.9.6 and Reese's Sodium Options 2.2.6 (the last for Sodium 0.9.3) and spark. Removed: AFK Cinematics, Dynamic FPS, Grassier Grass, ImmersiveVFX, Falling Leaves Plus, Particle Interactions and, from players and server, Slabbed.
+
+Evidence (Java Flight Recorder, share of the game's main thread): ImmersiveVFX 17%, Grassier Grass 15%, Slabbed 9% and more than half of chunk rebuild requests. Falling Leaves Plus was already suppressed by Living Wind and Rustling Leaves; Particle Interactions repeated Subtle Effects. Particle Core was tried and dropped: its asynchronous particle ticking failed with the other particle mods. The laptop also lowers its CPU power limit to 19 W under combined load. Frame rate with this exact set is not measured yet.
+
+Blocks placed on slabs with Slabbed disappear where the world is kept. A game without Slabbed cannot join a server with it, so the server changes before the stable selector moves.
+
 ## T-021 — Client display issues
 
 Status: Proposed (logged 2026-12-14) | Priority: Low | Risk: Low | Depends on: T-017, T-019

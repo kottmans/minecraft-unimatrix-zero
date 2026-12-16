@@ -7,14 +7,16 @@ before each start.
 Most mods run on both your game and the server. A few run only on one side:
 
 - *Players only* mods improve your own game (graphics, speed, menus) and are
-  not on the server.
+  not on the server. Those marked *optional* can be switched off: untick them in
+  the launcher's **Optional mods...** window, and it remembers your choice. All
+  other mods are put back at each start.
 - *Server only* mods run on the server; you see their effects without
   installing them.
 
 Exact versions and download hashes are in the `mods/*.pw.toml` files. This list
-is updated with each release. Most mods come from Modrinth. Five are published
+is updated with each release. Most mods come from Modrinth. Four are published
 only on CurseForge, and the launcher fetches them from there: Weather Glass,
-Cinematic Interactions, ImmersiveVFX, Swinging Hanging Signs and Living Wind.
+Cinematic Interactions, Swinging Hanging Signs and Living Wind.
 
 **Contents:** [Classes, magic and combat](#classes-magic-and-combat) ·
 [Character progression](#character-progression) ·
@@ -58,9 +60,8 @@ you play.
 
 | Mod | What it does |
 |---|---|
-| Pufferfish's Skills | Skill trees: earn points by playing and spend them on bonuses |
+| Pufferfish's Skills | Skill trees: earn points by playing and spend them on bonuses. We ship [12 trees of our own](SKILL_TREES.md) |
 | Pufferfish's Attributes | Extra character stats that skills can raise |
-| Default Skill Trees | The general-purpose skill trees for Pufferfish's Skills *(server only)* |
 | Skill Tree (RPG Series) | Class-themed skill trees that shape how you fight |
 | The Leveling | Weapons and armour gain levels as you fight with them |
 | RpgDifficulty | Mobs grow stronger the farther they are from spawn, and can also scale with time |
@@ -187,32 +188,26 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 | Rechiseled | Chisel blocks into decorative variants with connected textures |
 | DarkPaintings | More paintings |
 | Chimes | Wind chimes in several materials that play softly in the wind |
-| Slabbed | Torches, lanterns, signs and blocks can sit on slabs at the slab's real height. In alpha |
 
 ## Ambience and effects
 
 Mostly visual and sound effects that make the world feel alive. Several touch
-the same things, such as moving grass (Interactive Foliage and Grassier Grass),
-falling leaves (Rustling Leaves and Falling Leaves Plus), weather (Particle Rain, ImmersiveVFX and Subtle Effects) or fog and sky
-(ImmersiveVFX); each one can be tuned or switched off in **Mod Menu**.
+the same things, such as moving plants (Interactive Foliage and Living Wind),
+falling leaves (Rustling Leaves and Living Wind) or weather (Particle
+Rain and Subtle Effects); each one can be tuned or switched off in **Mod Menu**.
 
 | Mod | What it does |
 |---|---|
 | Living Wind | A wind system that moves particles, mobs, foliage, signs and chimes, and adds kites, flags, pinwheels, wind vanes, an anemometer and balloons |
-| Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only)* |
-| Grassier Grass | Flat grass blocks become lush, moving fields of grass; costs some frame rate *(players only)* |
+| Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only, optional)* |
 | Rustling Leaves | Physically simulated falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds |
-| Falling Leaves Plus | Falling leaves that match each tree, with twigs, acorns, cones and more *(players only)* |
-| Weather Glass | Rain drops, snow, frost and condensation on windows *(players only)* |
-| ImmersiveVFX | Reworks the atmosphere of each biome and dimension: fog, light, auroras, sandstorms and heavy rain. In alpha; its author does not support Iris shader packs, so expect it to behave differently with a shader on *(players only)* |
-| Particle Interactions | Particles for more actions, such as placing blocks or stripping logs *(players only)* |
+| Weather Glass | Rain drops, snow, frost and condensation on windows *(players only, optional)* |
 | Subtle Effects | Many small particle details and a few sounds |
-| Particle Rain | Rain and snow drawn as particles *(players only)* |
-| World Alive | Birds and other wildlife drawn as particles, desert mirages, and distant riders and boats *(players only)* |
-| Ripple | Particles react to mobs and players moving through them *(players only)* |
-| Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only)* |
+| Particle Rain | Rain and snow drawn as particles *(players only, optional)* |
+| World Alive | Birds and other wildlife drawn as particles, desert mirages, and distant riders and boats *(players only, optional)* |
+| Ripple | Particles react to mobs and players moving through them *(players only, optional)* |
+| Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only, optional)* |
 | Cinematic Interactions | Crafting tables, furnaces, anvils and other workstations become hands-on, animated first-person scenes |
-| AFK Cinematics | Slow cinematic camera shots while you are away from the keyboard *(players only)* |
 
 ## Travel and gear
 
@@ -222,7 +217,7 @@ falling leaves (Rustling Leaves and Falling Leaves Plus), weather (Particle Rain
 | Do a Barrel Roll | Elytra flight like a flight simulator: roll, pitch and yaw |
 | Better Nether Portals | Build Nether portals in any shape or orientation |
 | Elytra Trims | Armour trims, banner patterns and dyes on elytras |
-| Pulse Trims | Armour trims glow and pulse *(players only)* |
+| Pulse Trims | Armour trims glow and pulse *(players only, optional)* |
 
 ## Performance and graphics
 
@@ -232,7 +227,15 @@ falling leaves (Rustling Leaves and Falling Leaves Plus), weather (Particle Rain
 | Iris Shaders | Loads shader packs *(players only)* |
 | ImmediatelyFast | Speeds up parts of rendering such as the HUD and text *(players only)* |
 | Entity Culling | Skips drawing mobs and block entities you cannot see *(players only)* |
-| Dynamic FPS | Lowers the frame rate while the game is in the background or idle, saving power *(players only)* |
+| Sodium Extra | More graphics options for Sodium, such as fog and particle switches *(players only)* |
+| Reese's Sodium Options | A tidier video settings screen with search *(players only)* |
+| More Culling | Skips drawing more hidden faces, such as inside leaves *(players only)* |
+| Better Block Entities | Draws chests, signs, beds and similar blocks faster *(players only)* |
+| BadOptimizations | Avoids repeated work on light, sky and fog *(players only)* |
+| ModernFix-mVUS | Faster starts and lower memory use *(players only)* |
+| Ixeris | Handles mouse and keyboard input off the main thread, for smoother frames *(players only)* |
+| Async Logger | Writes the log in the background *(players only)* |
+| spark | Measures what slows the game down *(players only)* |
 | Distant Horizons | See much farther, using simplified distant terrain |
 | FerriteCore | Uses less memory |
 | Lithium | Speeds up the server's game logic *(server only)* |
@@ -241,8 +244,8 @@ falling leaves (Rustling Leaves and Falling Leaves Plus), weather (Particle Rain
 
 | Mod | What it does |
 |---|---|
-| Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only)* |
-| Xaero's World Map | A full-screen map of everywhere you have explored *(players only)* |
+| Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only, optional)* |
+| Xaero's World Map | A full-screen map of everywhere you have explored *(players only, optional)* |
 | 3D Maps | Maps in item frames show the terrain in 3D, with adjustable style |
 | Mod Menu | An in-game list of installed mods, with their settings *(players only)* |
 | LuckPerms | Permission groups that decide who can use which commands *(server only)* |
@@ -288,7 +291,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Cloth Config | Beautify, Better Combat, Combat Roll, DragonLoot, Nameplate, RpgDifficulty, Spell Engine |
 | Delight Lib | More Delight |
 | Fabric Language Kotlin | Elytra Trims, Fzzy Config |
-| Forge Config API Port | Enchanting Infuser, Falling Leaves Plus, ImmersiveVFX, Puzzles Lib, Rustling Leaves |
+| Forge Config API Port | Enchanting Infuser, Puzzles Lib, Rustling Leaves |
 | FrozenLib | Wilder Wild |
 | GeckoLib | Icy's Better Horses, Mielon's The Sift |
 | Fusion (Connected Textures) | Rechiseled |
@@ -300,7 +303,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Moog's Structure Lib | Moog's Voyager, Soaring, Nether and End Structures *(server only)* |
 | Placeholder API | No mod here requires it; a server-side text library *(server only)* |
 | Player Animation Library | Better Combat, Combat Roll, Spell Engine |
-| Puzzles Lib | Enchanting Infuser, Falling Leaves Plus |
+| Puzzles Lib | Enchanting Infuser |
 | Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics, Skill Tree) |
 | Structure Pool API | Archers, Paladins & Priests, Rogues & Warriors, Wizards |
 | SuperMartijn642's Config Lib | Rechiseled |
@@ -308,7 +311,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | SWAY API | Interactive Foliage *(players only)* |
 | TerraBlender | Biomes O' Plenty, Macaw's Biomes O' Plenty |
 | World Weaver | BetterEnd and BCLib; it also provides the world type the server uses |
-| YetAnotherConfigLib | No mod here requires it; Particle Interactions and Do a Barrel Roll use it for their settings screens when present |
+| YetAnotherConfigLib | No mod here requires it; Do a Barrel Roll uses it for its settings screen when present |
 
 ## Settings we change
 
@@ -347,6 +350,7 @@ world.
 | TerraBlender | `overworld_region_size` | `4` (`3`) | Biomes O' Plenty areas grow along with the rest; whole steps only, so 4 (2×) is the closest to 1.75× | [`server/config/terrablender.toml`](../server/config/terrablender.toml) |
 | WorldWeaver | World type | `unimatrix:spaced` (`wover:normal`) | Same as `wover:normal`, but End land, void and barrens biomes at size 448 (256): 1.75 times as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities as now | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
+| Pufferfish's Skills | Skill trees | 12 trees of our own (none without a data pack) | Long-term progress for fighting, gathering, exploring and crafting; see [skill trees](SKILL_TREES.md) | [`server/datapacks/unimatrix-skills/`](../server/datapacks/unimatrix-skills/) |
 | Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
 | Terralith and Wet Sand | Overworld noise settings, `minecraft:overworld` | Terralith 2.6.5's file, unchanged (Wet Sand's vanilla-based copy) | Both mods replace this whole file and only one can win; Wet Sand's would drop Terralith's terrain shaping. Pinning Terralith's file keeps the terrain; Wet Sand loses only its pre-soaked beaches in new chunks. Refresh this copy when Terralith is updated | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 
