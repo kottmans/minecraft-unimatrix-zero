@@ -1,0 +1,29 @@
+{
+ "structures": [
+  {
+   "structure": "ati_structures:gnome_hut",
+   "weight": 1
+  },
+  {
+   "structure": "ati_structures:warden_monument",
+   "weight": 1
+  },
+  {
+   "structure": "ati_structures:ancient_vessel",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "spacing": 150,
+  "separation": 125,
+  "salt": 34562347,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

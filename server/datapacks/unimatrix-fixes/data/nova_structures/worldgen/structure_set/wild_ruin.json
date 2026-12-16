@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "nova_structures:wild_ruin",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "spacing": 27,
+  "separation": 18,
+  "salt": 75489234,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

@@ -1,0 +1,273 @@
+{
+ "structures": [
+  {
+   "structure": "grim_kingdoms:eldermoor",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:chillhall_plains_refuge",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:glacierfall_keep_plains",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:glimmervault_fortress_plains",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:gnomish_hut",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:grain_sack_fort",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:grain_sack_hold",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:grain_sack_keep",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:meadow_flower_ruin",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:meadow_ruin",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:mill_stone",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:river_bend_watch",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:sandfell_outpost",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:silentgale_citadel_plains",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:slate_needle",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:slate_thin_needle",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:stonyfell_outpost_plains",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:thatch_outpost",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:thatch_roof",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:tor_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:weathered_colosseum",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:zweiberg_plains",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:camp1",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:camp2",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:camp3",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:gnome_tall_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:gnome_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:nordic_cabin1",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:nordic_cabin2",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:nordic_cabin3",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:nordic_cabin4",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:blackridge_watch",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:decrown_monolith",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:frostbloom_bastion",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:frozen_onion_fort",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:glacierfall_keep",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:glimmervault_fortress",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:shardspire_castle",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:silentgale_citadel",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:snowgrave_citadel",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:stonyfell_outpost",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:whitewarden_keep",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:winterhold_citadel",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:zweiberg",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:chill_hallmanor",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:travelers_lodge",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:blackridge_watch_taiga",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:bramblepath",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:east_spur_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:frozen_onion_fort_taiga",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:high_spur_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:long_pine_cabin",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:old_timber_watch",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:north_spur_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:pine_cabin",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:secluded_cabin",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:south_spur_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:spruce_needle",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:spruce_thin_needle",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:west_spur_tower",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:decrown_monolith_taiga",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:winterhold_citadel_taiga",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:zweiberg_taiga",
+   "weight": 1
+  },
+  {
+   "structure": "grim_kingdoms:shipwreck1",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "spacing": 60,
+  "separation": 25,
+  "salt": 11148869,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

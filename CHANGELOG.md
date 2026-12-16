@@ -2,6 +2,13 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
+## Unreleased
+
+Server only; players need no update. New land only.
+
+### Fixed
+- Buildings of other mods no longer stand in villages
+
 ## [4.0.0] - 2026-12-16
 
 Minecraft 1.21.1 with NeoForge.

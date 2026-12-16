@@ -1,0 +1,41 @@
+{
+ "structures": [
+  {
+   "structure": "dungeons_arise:fishing_hut",
+   "weight": 1
+  },
+  {
+   "structure": "dungeons_arise:wishing_well",
+   "weight": 1
+  },
+  {
+   "structure": "dungeons_arise:jungle_tree_house",
+   "weight": 1
+  },
+  {
+   "structure": "dungeons_arise:bathhouse",
+   "weight": 1
+  },
+  {
+   "structure": "dungeons_arise:abandoned_temple",
+   "weight": 1
+  },
+  {
+   "structure": "dungeons_arise:lighthouse",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "salt": 342415935,
+  "spacing": 45,
+  "separation": 40,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

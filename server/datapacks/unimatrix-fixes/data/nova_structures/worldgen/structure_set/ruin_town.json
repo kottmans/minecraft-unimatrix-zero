@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "nova_structures:ruin_town",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "spacing": 72,
+  "separation": 30,
+  "salt": 39043,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

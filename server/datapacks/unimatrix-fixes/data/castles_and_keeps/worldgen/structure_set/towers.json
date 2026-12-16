@@ -1,0 +1,33 @@
+{
+ "structures": [
+  {
+   "structure": "castles_and_keeps:medium_tower",
+   "weight": 1
+  },
+  {
+   "structure": "castles_and_keeps:small_abandoned_tower",
+   "weight": 1
+  },
+  {
+   "structure": "castles_and_keeps:two_towers",
+   "weight": 1
+  },
+  {
+   "structure": "castles_and_keeps:zombie_villager_tower",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 1205663300,
+  "spacing": 70,
+  "separation": 50,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

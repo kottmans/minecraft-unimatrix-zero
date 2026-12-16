@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "irons_spellbooks:mountain_tower",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "salt": 194767080,
+  "spacing": 45,
+  "separation": 33,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

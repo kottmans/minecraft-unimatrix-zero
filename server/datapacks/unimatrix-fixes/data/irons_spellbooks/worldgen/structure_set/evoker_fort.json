@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "irons_spellbooks:evoker_fort",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "salt": 684512,
+  "spacing": 85,
+  "separation": 50,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

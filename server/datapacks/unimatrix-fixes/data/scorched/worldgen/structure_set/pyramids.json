@@ -1,0 +1,25 @@
+{
+ "structures": [
+  {
+   "structure": "scorched:badlands_pyramid",
+   "weight": 1
+  },
+  {
+   "structure": "scorched:desert_pyramid",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 14357617,
+  "spacing": 38,
+  "separation": 19,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

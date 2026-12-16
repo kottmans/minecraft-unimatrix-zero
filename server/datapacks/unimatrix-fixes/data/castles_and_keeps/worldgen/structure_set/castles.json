@@ -1,0 +1,25 @@
+{
+ "structures": [
+  {
+   "structure": "castles_and_keeps:villager_keep",
+   "weight": 1
+  },
+  {
+   "structure": "castles_and_keeps:undead_castle",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 1205663304,
+  "spacing": 160,
+  "separation": 80,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

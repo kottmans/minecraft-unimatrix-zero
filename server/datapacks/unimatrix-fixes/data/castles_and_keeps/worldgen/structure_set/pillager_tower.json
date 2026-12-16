@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "castles_and_keeps:pillager_tower",
+   "weight": 5
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 1205663302,
+  "spacing": 120,
+  "separation": 60,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

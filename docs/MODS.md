@@ -384,6 +384,7 @@ Our own small files that make mods work together. They change neither mod.
 | Skill trees + Farmer's Delight, More Delight, My Nether's Delight | Their meals earn points in the Cooking tree | Only vanilla food would count | [`trees.py`](../scripts/skills/trees.py) |
 | Skill trees + Critical Strike, Combat Roll, Spell Engine | The Combat tree improves critical hits, dodge rolls and evasion | Those mods' stats could only come from gear | [`trees.py`](../scripts/skills/trees.py) |
 | Dungeons and Taverns + MCA Reborn | After your first trade with a tavern's quest villager, they offer two maps to structures, each for 14 emeralds and a compass | Nothing happens: the trigger has a mistake, and the mod does not recognise MCA's villagers | [`quest_trader.mcfunction`](../server/datapacks/unimatrix-fixes/data/unimatrix/function/quest_trader.mcfunction) |
+| Villages (Terralith, Epic Structures Villages) + the buildings of ten other mods, and L_Ender's Cataclysm | Their buildings stay about 9 chunks (145 blocks) away from a village's centre | They were built into villages and cut the ground away: an ATi camp and an Iron's Spells tower stood in a Terralith village | `worldgen/structure_set/` in [`unimatrix-fixes`](../server/datapacks/unimatrix-fixes/), made by [`village_zones.py`](../scripts/server/village_zones.py) |
 
 The magic damage and magic resistance skills already work for both RPG Series and
 Iron's Spells without a link. Ideas not built yet are in

@@ -1,0 +1,61 @@
+{
+ "structures": [
+  {
+   "structure": "nova_structures:tavern_acacia",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_birch",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_cherry",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_dark_oak",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_desert",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_jungle",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_mangrove",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_oak",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_snowy",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_spruce",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:tavern_swamp",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "spacing": 40,
+  "separation": 15,
+  "salt": 783,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

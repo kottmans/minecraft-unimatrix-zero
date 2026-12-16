@@ -1,0 +1,41 @@
+{
+ "structures": [
+  {
+   "structure": "nova_structures:well_spruce",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:well_birch",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:well_dark_oak",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:well_jungle",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:well_oak",
+   "weight": 1
+  },
+  {
+   "structure": "nova_structures:well_savana",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "spacing": 40,
+  "separation": 15,
+  "salt": 430930,
+  "type": "moogs_structures:advanced_random_spread",
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

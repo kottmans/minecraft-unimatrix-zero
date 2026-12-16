@@ -1,0 +1,21 @@
+{
+ "structures": [
+  {
+   "structure": "beautify:botanist_house_snowy",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 1994267089,
+  "spacing": 20,
+  "separation": 6,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

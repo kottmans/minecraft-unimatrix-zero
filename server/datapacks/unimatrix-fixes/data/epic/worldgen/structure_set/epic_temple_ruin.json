@@ -1,0 +1,26 @@
+{
+ "structures": [
+  {
+   "structure": "epic:epic_temple_ruin",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "moogs_structures:advanced_random_spread",
+  "salt": 14357619,
+  "locate_offset": [
+   10,
+   0,
+   10
+  ],
+  "spacing": 32,
+  "separation": 8,
+  "super_exclusion_zone": {
+   "other_set": [
+    "minecraft:villages",
+    "terralith:rare_village"
+   ],
+   "chunk_count": 9
+  }
+ }
+}

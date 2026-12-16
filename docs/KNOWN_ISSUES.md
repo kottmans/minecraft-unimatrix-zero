@@ -26,6 +26,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 8 | Distant Horizons warns about a "G1 garbage collector" at the start | Advice only: it cost about 1% of the time when measured | Ignore it, or set `showGarbageCollectorWarning = false` in `config/DistantHorizons.toml` |
 | 9 | A villager in a mineshaft dies in a wall | Seen once on a test server: Moog's mineshafts spawn villagers in tight spots | None |
 | 22 | A large building hangs over a slope or valley | Many mods measure the ground at one spot. Solved for the four largest of When Dungeons Arise, in newly created land only. Two palaces built with the fix still had 1% and 5% of their base more than 10 blocks up | Tell us which building and where; others can get the same ground check |
+| 23 | Two buildings stand in each other | Mods don't know where other mods build. Solved for villages, in newly created land only; small scenery of Moog's mods, and the birch, jungle and swamp villages of Dungeons and Taverns, can still overlap with others | Tell us which and where. The mod Structurify prevents all overlaps, but fills the memory together with Distant Horizons ([report](https://github.com/Faboslav/structurify/issues/98)); look again when that is solved |
 
 ## Missing features
 
@@ -68,6 +69,7 @@ You can ignore these in the server's log.
 
 | Fixed on | Problem | Solution |
 |---|---|---|
+| 2026-12-16 | Buildings of other mods stood in villages | They keep 9 chunks away; see 23 for what remains |
 | 2026-12-16 | The Shiraz Palace hung in the air (63% of its base more than 10 blocks up) | Ground check in the `unimatrix-fixes` data pack; see 22 for other buildings |
 | 2026-12-16 | "Invalid player data" when joining the server | LuckPerms 5.4.150 instead of 5.4.140 ([details](DEVELOPMENT.md#luckperms-on-1211)). A player has joined the live server since (was 15) |
 | 2026-12-16 | Tavern quest villagers did not offer their maps | [Link between Dungeons and Taverns and MCA Reborn](MODS.md#links-between-mods) |
