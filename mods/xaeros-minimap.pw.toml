@@ -11,3 +11,8 @@ hash = "e1d2c59576032afb0dbff284d5af99d2641964430f8540e7f49dfb393cad18769546e38d
 [update.modrinth]
 mod-id = "1bokaNcj"
 version = "nlWMQvIZ"
+
+[option]
+optional = true
+default = true
+description = "A small map in the corner of the screen, with waypoints."

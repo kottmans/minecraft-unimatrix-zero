@@ -11,3 +11,8 @@ hash = "465bbbc403c7515f65c3e4c395feab2c3dc3e1128b0208e1755e4386947fbe072bee2782
 [update.modrinth]
 mod-id = "ba5MV2CF"
 version = "P4TnZUXS"
+
+[option]
+optional = true
+default = true
+description = "Grass, flowers and leaves sway and bend as you walk through them. Turn off for more frame rate."

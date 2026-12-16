@@ -239,6 +239,18 @@ Accepted, 2026-12-15 (maintainer).
   before publishing. Procedure: [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
 - First applied in T-025: 13 mods moved to server only.
 
+### DEC-014 — Players choose the players-only extras
+
+Accepted for now, 2026-12-15 (maintainer).
+
+- A `client` mod that only adds visuals or a map is optional and on by default;
+  each player can switch it off in the launcher, which remembers the choice.
+- Everything else stays required: every `both` mod, and `client` mods for
+  performance, shaders, menus and libraries.
+- A mod is optional only if no required mod depends on it. Procedure:
+  [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
+- First applied in T-027.
+
 ## Expansion scope
 
 Approved for installation in T-011 where a 26.3 Fabric build exists (DEC-010); each still needs compatibility testing. Versions and required/incompatible dependencies must be resolved against actual 26.3 Fabric metadata before staging.

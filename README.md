@@ -33,7 +33,9 @@ See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
    the same spawn.
 
 Your options, keybindings, resource packs, shaders and worlds stay yours; the
-pack does not replace them. If a mod offers to update itself, choose **Don't
+pack does not replace them. The launcher puts back any mod you remove, except
+the optional ones: choose those with **Optional mods...** in the window that
+opens before each start. If a mod offers to update itself, choose **Don't
 show again**: the pack chooses mod versions to match the server, and a
 self-update leaves two copies that stop the game from starting. The package is
 tested on Linux; Windows and macOS are not yet tested.

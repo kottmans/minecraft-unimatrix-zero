@@ -64,6 +64,16 @@ Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013
 3. Check which mods on players' games depend on it; Fabric Loader refuses to start a game with a missing dependency.
 4. Choose: `client` for players-only effects and tools; `both` when players' games need it or work noticeably better with it; otherwise `server`. World generation, structures and data-only mods (enchantments, skill trees, loot tables) are `server`. Biome and item names for server-only mods must still reach players, for example through the Sparkles resource pack.
 5. When a mod leaves players' games, test a join from a game without it (a boot test with `--join-port`, the test server's whitelist set over its console) before publishing.
+6. Make a `client` mod that only adds visuals or a map optional ([DEC-014](../PROJECT.md#dec-014--players-choose-the-players-only-extras)), unless a required mod depends on it. Add this to its `.pw.toml`, then run `packwiz refresh`:
+
+   ```toml
+   [option]
+   optional = true
+   default = true
+   description = "One sentence the player reads in the launcher."
+   ```
+
+   The installer asks once when a mod becomes optional, then shows **Optional mods...** for 10 seconds at each start. It stores the choice in the instance's `packwiz.json`. With `-g` (no window) it keeps the stored choice, or the default.
 
 ### Skill trees
 

@@ -11,3 +11,8 @@ mode = "metadata:curseforge"
 [update.curseforge]
 file-id = 9613436
 project-id = 1757481
+
+[option]
+optional = true
+default = true
+description = "Rain drops, snow and frost on windows."

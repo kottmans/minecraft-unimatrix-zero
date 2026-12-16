@@ -75,6 +75,16 @@ Scope: on first launch, Unimatrix Zero should already be in the Multiplayer list
 
 Options: (1) put `servers.dat` in the Prism package zip, which reaches only new downloads of the zip; (2) ship it through the pack as a preserved file (installed only when missing), like the BetterEnd and Cinematic Interactions defaults, which reaches every install without a server list and never overwrites a player's own list; this needs `staging.py` to accept a preserved root file besides `config/`; (3) a client mod that adds a default server, which is more than a data file needs. Option 2 is the likely choice. `servers.dat` is uncompressed NBT: generate it from the name and the public address (already in the README) with a small standard-library script, and decide whether to pre-accept the server resource-pack prompt (`acceptTextures`). Verify with a headless install that the file appears when missing and that an existing list is kept. Not to be published until the maintainer allows publishing again.
 
+## T-027 — Let players switch off players-only extras
+
+Status: Approved to publish (maintainer, 2026-12-15) | Priority: Medium | Risk: Low | Depends on: T-025
+
+Scope: a player reported that mods they remove come back at every start. Confirmed with the real launcher in a throwaway copy: it changes no settings file (213 checked across an update and two starts), but downloads any removed or disabled mod again. [DEC-014](PROJECT.md#dec-014--players-choose-the-players-only-extras): nine `client` mods are optional, on by default: Interactive Foliage, Particle Rain, Ripple, Weather Glass, World Alive, Swinging Hanging Signs, Pulse Trims, Xaero's Minimap and Xaero's World Map.
+
+Evidence, 2026-12-15, packwiz-installer 0.5.14 on Linux: no required mod depends on any of the nine (SWAY API only recommends Interactive Foliage; each Xaero mod bundles XaeroLib). On an existing install the checkbox window opened by itself; unticking all nine removed them, and they stayed off at the next start. Not tested: Windows, and starting the game with the nine off.
+
+Remaining: start the game with the nine off.
+
 ## T-028 — Rework visual and performance mods
 
 Status: Approved to publish (maintainer, 2026-12-15) | Priority: High | Risk: Medium | Depends on: T-025

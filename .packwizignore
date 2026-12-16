@@ -9,6 +9,7 @@ CHANGELOG.md
 LICENSE
 .gitignore
 .gitattributes
+*.log
 
 # Project coordination and security documentation (not client pack content)
 /AGENTS.md

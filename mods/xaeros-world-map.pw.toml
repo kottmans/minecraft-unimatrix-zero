@@ -11,3 +11,8 @@ hash = "2ee42557b724817008e82161cc91ea103e7900301b7065ecd39d01e9c68f5726d0c7a58d
 [update.modrinth]
 mod-id = "NcUtCpym"
 version = "WcnIWnOg"
+
+[option]
+optional = true
+default = true
+description = "A full-screen map of where you have been."

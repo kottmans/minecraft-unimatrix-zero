@@ -11,3 +11,8 @@ mode = "metadata:curseforge"
 [update.curseforge]
 file-id = 9421567
 project-id = 1747756
+
+[option]
+optional = true
+default = true
+description = "Hanging signs swing when you walk into them."

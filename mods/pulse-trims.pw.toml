@@ -11,3 +11,8 @@ hash = "b7784864187e858967591155ec909e2972c8e2396af1fefda7f25113e64119746fc81c78
 [update.modrinth]
 mod-id = "5YOjKSuq"
 version = "hV9vDnL2"
+
+[option]
+optional = true
+default = true
+description = "Animated, glowing armor trims."

@@ -622,7 +622,7 @@ metafile = true
 
 [[files]]
 file = "mods/mc2-interactive-foliage.pw.toml"
-hash = "3f676c91e26405f670caa1e58dbabdf262bc979e6b1f2d7a7fb1a8115ead8e35"
+hash = "bf20de2ee99d1b863c25ca246d616b36bebb71175ac74bd2db3527b86ce12dde"
 metafile = true
 
 [[files]]
@@ -712,7 +712,7 @@ metafile = true
 
 [[files]]
 file = "mods/particle-rain.pw.toml"
-hash = "8990f820b020321119f928ae0119fc3f85af8d88203af984d2df7c7cba06eca7"
+hash = "d9368724420cf216b78d5732c50d661c43b63cb9a6484a7c3e2be28a9afe506b"
 metafile = true
 
 [[files]]
@@ -727,7 +727,7 @@ metafile = true
 
 [[files]]
 file = "mods/pulse-trims.pw.toml"
-hash = "09eb033bcac2e61d659410eb0de8951023e9a63726c36df283b7e7bbd8cad3af"
+hash = "b37835b3d16c354a1e8d7c03b054e1c60db43d37321e1466b0d22cebf48b9268"
 metafile = true
 
 [[files]]
@@ -757,7 +757,7 @@ metafile = true
 
 [[files]]
 file = "mods/ripple.pw.toml"
-hash = "ee7c0139b0884587fb2f9085575ef2344e94c90ffda6b44cf72b115828a48d35"
+hash = "229f922d8dfa7c8fbb3e833f8269aa22fbf93c330621a10131d7948bb39fd12b"
 metafile = true
 
 [[files]]
@@ -847,7 +847,7 @@ metafile = true
 
 [[files]]
 file = "mods/swinging-hanging-signs.pw.toml"
-hash = "b0e6593418a78c487451ec34f2330c991b84e231a3f6c72e5f85ebead41f6eaa"
+hash = "01da1d5d62ec69e3b567841c7a3f182b623cf79ac1681d7ed25c3d3dca3c3998"
 metafile = true
 
 [[files]]
@@ -882,7 +882,7 @@ metafile = true
 
 [[files]]
 file = "mods/weather-glass.pw.toml"
-hash = "e5755389d77439f3ffa228f5eb399127756ee8d527074a3bfc6c4685197b242e"
+hash = "db84a4d6155ac6fbf75a3ff7f15710309ae8eeada16a54b793e2c72230af5a38"
 metafile = true
 
 [[files]]
@@ -907,7 +907,7 @@ metafile = true
 
 [[files]]
 file = "mods/world-alive.pw.toml"
-hash = "64075d03440af8d474037c95ecf44f5e0469af0b33238698c51da48e06f7803f"
+hash = "b34382bd864b5d26f9ddd8a58a1ddf3648ab2b5945f3d1835f2ceb168a75c6cb"
 metafile = true
 
 [[files]]
@@ -917,12 +917,12 @@ metafile = true
 
 [[files]]
 file = "mods/xaeros-minimap.pw.toml"
-hash = "c79f1ea4ec857a82fee0cc3ac705f78abfd9d6e12c6bdeac72142e436663d220"
+hash = "4ef6918ed9293811d0afbc09cf88a130cd9757ef62a6517c6af2c86e1eee7fd9"
 metafile = true
 
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
-hash = "8912ddcd8cff216a92d5a57fbcebb36e8aef2fd761fbe83c1125da2bef815d3b"
+hash = "293699502e28dc6fcceb0ea2f847af077b6f3eff19ccd99a41bf493ba8715c8b"
 metafile = true
 
 [[files]]

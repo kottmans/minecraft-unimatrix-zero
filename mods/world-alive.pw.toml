@@ -11,3 +11,8 @@ hash = "b55bf720654b2da920120cb8545312ca9f4b95aea7aacf481600e3defe51587df0bee517
 [update.modrinth]
 mod-id = "YFkuYUFq"
 version = "gBkVJgEG"
+
+[option]
+optional = true
+default = true
+description = "Ambient birds, insects and distant travellers drawn as particles."
