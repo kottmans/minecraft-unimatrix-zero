@@ -1,0 +1,164 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(320 + 2.97237 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:kill_entity",
+   "data": {
+    "variables": {
+     "orbs": {
+      "operations": [
+       {
+        "type": "get_dropped_experience"
+       }
+      ]
+     },
+     "health": {
+      "operations": [
+       {
+        "type": "get_killed_living_entity"
+       },
+       {
+        "type": "get_max_health"
+       }
+      ]
+     },
+     "nether": {
+      "operations": [
+       {
+        "type": "get_player"
+       },
+       {
+        "type": "get_world"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "dimension": "minecraft:the_nether"
+        }
+       }
+      ]
+     },
+     "end": {
+      "operations": [
+       {
+        "type": "get_player"
+       },
+       {
+        "type": "get_world"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "dimension": "minecraft:the_end"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "nether | end",
+      "expression": "orbs + health / 20 + 3"
+     }
+    ],
+    "anti_farming": {
+     "limit_per_chunk": 15,
+     "reset_after_seconds": 300
+    }
+   }
+  },
+  {
+   "type": "puffish_skills:mine_block",
+   "data": {
+    "variables": {
+     "silk": {
+      "operations": [
+       {
+        "type": "get_tool_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "predicates": {
+          "minecraft:enchantments": [
+           {
+            "enchantments": "minecraft:silk_touch",
+            "levels": {
+             "min": 1
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "nether": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#minecraft:base_stone_nether"
+        }
+       }
+      ]
+     },
+     "end": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:end_stone"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "(nether | end) & !silk",
+      "expression": "1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "puffish_skills:smelt_item",
+   "data": {
+    "variables": {
+     "scrap": {
+      "operations": [
+       {
+        "type": "get_smelted_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "item": "minecraft:netherite_scrap"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "scrap",
+      "expression": "40"
+     }
+    ]
+   }
+  }
+ ]
+}

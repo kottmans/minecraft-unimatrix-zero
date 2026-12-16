@@ -1,0 +1,12 @@
+{
+ "title": "Husbandry",
+ "description": "Strong companions, fast mounts and a way with animals.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:lead"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png",
+ "unlocked_by_default": true
+}

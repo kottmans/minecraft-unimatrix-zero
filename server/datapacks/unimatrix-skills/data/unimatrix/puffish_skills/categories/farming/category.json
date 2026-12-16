@@ -1,0 +1,12 @@
+{
+ "title": "Farming",
+ "description": "Better harvests, hearty meals and good health.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:iron_hoe"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png",
+ "unlocked_by_default": true
+}

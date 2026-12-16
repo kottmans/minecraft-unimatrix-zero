@@ -376,11 +376,6 @@ hash = "0dab482c95ba7e2501507e570d8c3988d15b54a86846ae0c6b7019b29b2f579b"
 metafile = true
 
 [[files]]
-file = "mods/default-skill-trees.pw.toml"
-hash = "c99538b059efe56d0c7a8923adc885e1a5180423644a608ecf39577c4d2f1dab"
-metafile = true
-
-[[files]]
 file = "mods/delight-lib.pw.toml"
 hash = "e0d9479e62ffb6123d905932947b99f903fbfa26992e9f25a4ed6437a76f702e"
 metafile = true

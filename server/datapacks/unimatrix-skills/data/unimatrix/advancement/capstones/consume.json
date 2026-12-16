@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "event": {
+   "trigger": "minecraft:consume_item"
+  }
+ },
+ "rewards": {
+  "function": "unimatrix:capstones/on_consume"
+ }
+}

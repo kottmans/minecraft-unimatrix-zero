@@ -1,0 +1,923 @@
+{
+ "root": {
+  "definition": "root",
+  "x": 0,
+  "y": 0,
+  "root": true
+ },
+ "smithing_0_trunk0": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -56
+ },
+ "smithing_0_trunk1": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -90
+ },
+ "smithing_0_a0": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -124
+ },
+ "smithing_0_a1": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -158
+ },
+ "smithing_0_a2": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -192
+ },
+ "smithing_0_a3": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -226
+ },
+ "smithing_0_b0": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -124
+ },
+ "smithing_0_b1": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -158
+ },
+ "smithing_0_b2": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -192
+ },
+ "smithing_0_b3": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -226
+ },
+ "smithing_0_side0": {
+  "definition": "smithing_side",
+  "x": 68,
+  "y": -158
+ },
+ "smithing_0_side1": {
+  "definition": "smithing_side",
+  "x": 68,
+  "y": -192
+ },
+ "smithing_0_side2": {
+  "definition": "smithing_gem",
+  "x": 68,
+  "y": -226
+ },
+ "smithing_0_choice0": {
+  "definition": "smithing_choice0",
+  "x": 21,
+  "y": -260
+ },
+ "smithing_0_choice1": {
+  "definition": "smithing_choice1",
+  "x": -21,
+  "y": -260
+ },
+ "smithing_1_trunk0": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -294
+ },
+ "smithing_1_trunk1": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -328
+ },
+ "smithing_1_a0": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -362
+ },
+ "smithing_1_a1": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -396
+ },
+ "smithing_1_a2": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -430
+ },
+ "smithing_1_a3": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -464
+ },
+ "smithing_1_b0": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -362
+ },
+ "smithing_1_b1": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -396
+ },
+ "smithing_1_b2": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -430
+ },
+ "smithing_1_b3": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -464
+ },
+ "smithing_1_side0": {
+  "definition": "smithing_side",
+  "x": -68,
+  "y": -396
+ },
+ "smithing_1_side1": {
+  "definition": "smithing_side",
+  "x": -68,
+  "y": -430
+ },
+ "smithing_1_side2": {
+  "definition": "smithing_gem",
+  "x": -68,
+  "y": -464
+ },
+ "smithing_1_choice0": {
+  "definition": "smithing_choice0",
+  "x": 21,
+  "y": -498
+ },
+ "smithing_1_choice1": {
+  "definition": "smithing_choice1",
+  "x": -21,
+  "y": -498
+ },
+ "smithing_2_trunk0": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -532
+ },
+ "smithing_2_trunk1": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -566
+ },
+ "smithing_2_a0": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -600
+ },
+ "smithing_2_a1": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -634
+ },
+ "smithing_2_a2": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -668
+ },
+ "smithing_2_a3": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -702
+ },
+ "smithing_2_b0": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -600
+ },
+ "smithing_2_b1": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -634
+ },
+ "smithing_2_b2": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -668
+ },
+ "smithing_2_b3": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -702
+ },
+ "smithing_2_side0": {
+  "definition": "smithing_side",
+  "x": 68,
+  "y": -634
+ },
+ "smithing_2_side1": {
+  "definition": "smithing_side",
+  "x": 68,
+  "y": -668
+ },
+ "smithing_2_side2": {
+  "definition": "smithing_gem",
+  "x": 68,
+  "y": -702
+ },
+ "smithing_2_choice0": {
+  "definition": "smithing_choice0",
+  "x": 21,
+  "y": -736
+ },
+ "smithing_2_choice1": {
+  "definition": "smithing_choice1",
+  "x": -21,
+  "y": -736
+ },
+ "smithing_3_trunk0": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -770
+ },
+ "smithing_3_trunk1": {
+  "definition": "smithing_trunk",
+  "x": 0,
+  "y": -804
+ },
+ "smithing_3_a0": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -838
+ },
+ "smithing_3_a1": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -872
+ },
+ "smithing_3_a2": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -906
+ },
+ "smithing_3_a3": {
+  "definition": "smithing_lane_a",
+  "x": 34,
+  "y": -940
+ },
+ "smithing_3_b0": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -838
+ },
+ "smithing_3_b1": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -872
+ },
+ "smithing_3_b2": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -906
+ },
+ "smithing_3_b3": {
+  "definition": "smithing_lane_b",
+  "x": -34,
+  "y": -940
+ },
+ "smithing_3_side0": {
+  "definition": "smithing_side",
+  "x": -68,
+  "y": -872
+ },
+ "smithing_3_side1": {
+  "definition": "smithing_side",
+  "x": -68,
+  "y": -906
+ },
+ "smithing_3_side2": {
+  "definition": "smithing_gem",
+  "x": -68,
+  "y": -940
+ },
+ "smithing_3_choice0": {
+  "definition": "smithing_choice0",
+  "x": 21,
+  "y": -974
+ },
+ "smithing_3_choice1": {
+  "definition": "smithing_choice1",
+  "x": -21,
+  "y": -974
+ },
+ "smithing_capstone": {
+  "definition": "smithing_capstone",
+  "x": 0,
+  "y": -1008
+ },
+ "enchanting_0_trunk0": {
+  "definition": "enchanting_trunk",
+  "x": 48,
+  "y": 28
+ },
+ "enchanting_0_trunk1": {
+  "definition": "enchanting_trunk",
+  "x": 78,
+  "y": 45
+ },
+ "enchanting_0_a0": {
+  "definition": "enchanting_lane_a",
+  "x": 90,
+  "y": 91
+ },
+ "enchanting_0_a1": {
+  "definition": "enchanting_lane_a",
+  "x": 120,
+  "y": 108
+ },
+ "enchanting_0_a2": {
+  "definition": "enchanting_lane_a",
+  "x": 149,
+  "y": 125
+ },
+ "enchanting_0_a3": {
+  "definition": "enchanting_lane_a",
+  "x": 179,
+  "y": 142
+ },
+ "enchanting_0_b0": {
+  "definition": "enchanting_lane_b",
+  "x": 124,
+  "y": 33
+ },
+ "enchanting_0_b1": {
+  "definition": "enchanting_lane_b",
+  "x": 154,
+  "y": 50
+ },
+ "enchanting_0_b2": {
+  "definition": "enchanting_lane_b",
+  "x": 183,
+  "y": 67
+ },
+ "enchanting_0_b3": {
+  "definition": "enchanting_lane_b",
+  "x": 213,
+  "y": 84
+ },
+ "enchanting_0_side0": {
+  "definition": "enchanting_side",
+  "x": 103,
+  "y": 138
+ },
+ "enchanting_0_side1": {
+  "definition": "enchanting_side",
+  "x": 132,
+  "y": 155
+ },
+ "enchanting_0_side2": {
+  "definition": "enchanting_gem",
+  "x": 162,
+  "y": 172
+ },
+ "enchanting_0_choice0": {
+  "definition": "enchanting_choice0",
+  "x": 215,
+  "y": 148
+ },
+ "enchanting_0_choice1": {
+  "definition": "enchanting_choice1",
+  "x": 236,
+  "y": 112
+ },
+ "enchanting_1_trunk0": {
+  "definition": "enchanting_trunk",
+  "x": 255,
+  "y": 147
+ },
+ "enchanting_1_trunk1": {
+  "definition": "enchanting_trunk",
+  "x": 284,
+  "y": 164
+ },
+ "enchanting_1_a0": {
+  "definition": "enchanting_lane_a",
+  "x": 297,
+  "y": 210
+ },
+ "enchanting_1_a1": {
+  "definition": "enchanting_lane_a",
+  "x": 326,
+  "y": 227
+ },
+ "enchanting_1_a2": {
+  "definition": "enchanting_lane_a",
+  "x": 355,
+  "y": 244
+ },
+ "enchanting_1_a3": {
+  "definition": "enchanting_lane_a",
+  "x": 385,
+  "y": 261
+ },
+ "enchanting_1_b0": {
+  "definition": "enchanting_lane_b",
+  "x": 331,
+  "y": 152
+ },
+ "enchanting_1_b1": {
+  "definition": "enchanting_lane_b",
+  "x": 360,
+  "y": 169
+ },
+ "enchanting_1_b2": {
+  "definition": "enchanting_lane_b",
+  "x": 389,
+  "y": 186
+ },
+ "enchanting_1_b3": {
+  "definition": "enchanting_lane_b",
+  "x": 419,
+  "y": 203
+ },
+ "enchanting_1_side0": {
+  "definition": "enchanting_side",
+  "x": 377,
+  "y": 139
+ },
+ "enchanting_1_side1": {
+  "definition": "enchanting_side",
+  "x": 406,
+  "y": 156
+ },
+ "enchanting_1_side2": {
+  "definition": "enchanting_gem",
+  "x": 436,
+  "y": 173
+ },
+ "enchanting_1_choice0": {
+  "definition": "enchanting_choice0",
+  "x": 421,
+  "y": 267
+ },
+ "enchanting_1_choice1": {
+  "definition": "enchanting_choice1",
+  "x": 442,
+  "y": 231
+ },
+ "enchanting_2_trunk0": {
+  "definition": "enchanting_trunk",
+  "x": 461,
+  "y": 266
+ },
+ "enchanting_2_trunk1": {
+  "definition": "enchanting_trunk",
+  "x": 490,
+  "y": 283
+ },
+ "enchanting_2_a0": {
+  "definition": "enchanting_lane_a",
+  "x": 503,
+  "y": 329
+ },
+ "enchanting_2_a1": {
+  "definition": "enchanting_lane_a",
+  "x": 532,
+  "y": 346
+ },
+ "enchanting_2_a2": {
+  "definition": "enchanting_lane_a",
+  "x": 562,
+  "y": 363
+ },
+ "enchanting_2_a3": {
+  "definition": "enchanting_lane_a",
+  "x": 591,
+  "y": 380
+ },
+ "enchanting_2_b0": {
+  "definition": "enchanting_lane_b",
+  "x": 537,
+  "y": 271
+ },
+ "enchanting_2_b1": {
+  "definition": "enchanting_lane_b",
+  "x": 566,
+  "y": 288
+ },
+ "enchanting_2_b2": {
+  "definition": "enchanting_lane_b",
+  "x": 596,
+  "y": 305
+ },
+ "enchanting_2_b3": {
+  "definition": "enchanting_lane_b",
+  "x": 625,
+  "y": 322
+ },
+ "enchanting_2_side0": {
+  "definition": "enchanting_side",
+  "x": 515,
+  "y": 376
+ },
+ "enchanting_2_side1": {
+  "definition": "enchanting_side",
+  "x": 545,
+  "y": 393
+ },
+ "enchanting_2_side2": {
+  "definition": "enchanting_gem",
+  "x": 574,
+  "y": 410
+ },
+ "enchanting_2_choice0": {
+  "definition": "enchanting_choice0",
+  "x": 627,
+  "y": 386
+ },
+ "enchanting_2_choice1": {
+  "definition": "enchanting_choice1",
+  "x": 648,
+  "y": 350
+ },
+ "enchanting_3_trunk0": {
+  "definition": "enchanting_trunk",
+  "x": 667,
+  "y": 385
+ },
+ "enchanting_3_trunk1": {
+  "definition": "enchanting_trunk",
+  "x": 696,
+  "y": 402
+ },
+ "enchanting_3_a0": {
+  "definition": "enchanting_lane_a",
+  "x": 709,
+  "y": 448
+ },
+ "enchanting_3_a1": {
+  "definition": "enchanting_lane_a",
+  "x": 738,
+  "y": 465
+ },
+ "enchanting_3_a2": {
+  "definition": "enchanting_lane_a",
+  "x": 768,
+  "y": 482
+ },
+ "enchanting_3_a3": {
+  "definition": "enchanting_lane_a",
+  "x": 797,
+  "y": 499
+ },
+ "enchanting_3_b0": {
+  "definition": "enchanting_lane_b",
+  "x": 743,
+  "y": 390
+ },
+ "enchanting_3_b1": {
+  "definition": "enchanting_lane_b",
+  "x": 772,
+  "y": 407
+ },
+ "enchanting_3_b2": {
+  "definition": "enchanting_lane_b",
+  "x": 802,
+  "y": 424
+ },
+ "enchanting_3_b3": {
+  "definition": "enchanting_lane_b",
+  "x": 831,
+  "y": 441
+ },
+ "enchanting_3_side0": {
+  "definition": "enchanting_side",
+  "x": 789,
+  "y": 377
+ },
+ "enchanting_3_side1": {
+  "definition": "enchanting_side",
+  "x": 819,
+  "y": 394
+ },
+ "enchanting_3_side2": {
+  "definition": "enchanting_gem",
+  "x": 848,
+  "y": 411
+ },
+ "enchanting_3_choice0": {
+  "definition": "enchanting_choice0",
+  "x": 833,
+  "y": 505
+ },
+ "enchanting_3_choice1": {
+  "definition": "enchanting_choice1",
+  "x": 854,
+  "y": 469
+ },
+ "enchanting_capstone": {
+  "definition": "enchanting_capstone",
+  "x": 873,
+  "y": 504
+ },
+ "tinkering_0_trunk0": {
+  "definition": "tinkering_trunk",
+  "x": -48,
+  "y": 28
+ },
+ "tinkering_0_trunk1": {
+  "definition": "tinkering_trunk",
+  "x": -78,
+  "y": 45
+ },
+ "tinkering_0_a0": {
+  "definition": "tinkering_lane_a",
+  "x": -124,
+  "y": 33
+ },
+ "tinkering_0_a1": {
+  "definition": "tinkering_lane_a",
+  "x": -154,
+  "y": 50
+ },
+ "tinkering_0_a2": {
+  "definition": "tinkering_lane_a",
+  "x": -183,
+  "y": 67
+ },
+ "tinkering_0_a3": {
+  "definition": "tinkering_lane_a",
+  "x": -213,
+  "y": 84
+ },
+ "tinkering_0_b0": {
+  "definition": "tinkering_lane_b",
+  "x": -90,
+  "y": 91
+ },
+ "tinkering_0_b1": {
+  "definition": "tinkering_lane_b",
+  "x": -120,
+  "y": 108
+ },
+ "tinkering_0_b2": {
+  "definition": "tinkering_lane_b",
+  "x": -149,
+  "y": 125
+ },
+ "tinkering_0_b3": {
+  "definition": "tinkering_lane_b",
+  "x": -179,
+  "y": 142
+ },
+ "tinkering_0_side0": {
+  "definition": "tinkering_side",
+  "x": -171,
+  "y": 20
+ },
+ "tinkering_0_side1": {
+  "definition": "tinkering_side",
+  "x": -200,
+  "y": 37
+ },
+ "tinkering_0_side2": {
+  "definition": "tinkering_gem",
+  "x": -230,
+  "y": 54
+ },
+ "tinkering_0_choice0": {
+  "definition": "tinkering_choice0",
+  "x": -236,
+  "y": 112
+ },
+ "tinkering_0_choice1": {
+  "definition": "tinkering_choice1",
+  "x": -215,
+  "y": 148
+ },
+ "tinkering_1_trunk0": {
+  "definition": "tinkering_trunk",
+  "x": -255,
+  "y": 147
+ },
+ "tinkering_1_trunk1": {
+  "definition": "tinkering_trunk",
+  "x": -284,
+  "y": 164
+ },
+ "tinkering_1_a0": {
+  "definition": "tinkering_lane_a",
+  "x": -331,
+  "y": 152
+ },
+ "tinkering_1_a1": {
+  "definition": "tinkering_lane_a",
+  "x": -360,
+  "y": 169
+ },
+ "tinkering_1_a2": {
+  "definition": "tinkering_lane_a",
+  "x": -389,
+  "y": 186
+ },
+ "tinkering_1_a3": {
+  "definition": "tinkering_lane_a",
+  "x": -419,
+  "y": 203
+ },
+ "tinkering_1_b0": {
+  "definition": "tinkering_lane_b",
+  "x": -297,
+  "y": 210
+ },
+ "tinkering_1_b1": {
+  "definition": "tinkering_lane_b",
+  "x": -326,
+  "y": 227
+ },
+ "tinkering_1_b2": {
+  "definition": "tinkering_lane_b",
+  "x": -355,
+  "y": 244
+ },
+ "tinkering_1_b3": {
+  "definition": "tinkering_lane_b",
+  "x": -385,
+  "y": 261
+ },
+ "tinkering_1_side0": {
+  "definition": "tinkering_side",
+  "x": -309,
+  "y": 257
+ },
+ "tinkering_1_side1": {
+  "definition": "tinkering_side",
+  "x": -338,
+  "y": 274
+ },
+ "tinkering_1_side2": {
+  "definition": "tinkering_gem",
+  "x": -368,
+  "y": 291
+ },
+ "tinkering_1_choice0": {
+  "definition": "tinkering_choice0",
+  "x": -442,
+  "y": 231
+ },
+ "tinkering_1_choice1": {
+  "definition": "tinkering_choice1",
+  "x": -421,
+  "y": 267
+ },
+ "tinkering_2_trunk0": {
+  "definition": "tinkering_trunk",
+  "x": -461,
+  "y": 266
+ },
+ "tinkering_2_trunk1": {
+  "definition": "tinkering_trunk",
+  "x": -490,
+  "y": 283
+ },
+ "tinkering_2_a0": {
+  "definition": "tinkering_lane_a",
+  "x": -537,
+  "y": 271
+ },
+ "tinkering_2_a1": {
+  "definition": "tinkering_lane_a",
+  "x": -566,
+  "y": 288
+ },
+ "tinkering_2_a2": {
+  "definition": "tinkering_lane_a",
+  "x": -596,
+  "y": 305
+ },
+ "tinkering_2_a3": {
+  "definition": "tinkering_lane_a",
+  "x": -625,
+  "y": 322
+ },
+ "tinkering_2_b0": {
+  "definition": "tinkering_lane_b",
+  "x": -503,
+  "y": 329
+ },
+ "tinkering_2_b1": {
+  "definition": "tinkering_lane_b",
+  "x": -532,
+  "y": 346
+ },
+ "tinkering_2_b2": {
+  "definition": "tinkering_lane_b",
+  "x": -562,
+  "y": 363
+ },
+ "tinkering_2_b3": {
+  "definition": "tinkering_lane_b",
+  "x": -591,
+  "y": 380
+ },
+ "tinkering_2_side0": {
+  "definition": "tinkering_side",
+  "x": -583,
+  "y": 258
+ },
+ "tinkering_2_side1": {
+  "definition": "tinkering_side",
+  "x": -613,
+  "y": 275
+ },
+ "tinkering_2_side2": {
+  "definition": "tinkering_gem",
+  "x": -642,
+  "y": 292
+ },
+ "tinkering_2_choice0": {
+  "definition": "tinkering_choice0",
+  "x": -648,
+  "y": 350
+ },
+ "tinkering_2_choice1": {
+  "definition": "tinkering_choice1",
+  "x": -627,
+  "y": 386
+ },
+ "tinkering_3_trunk0": {
+  "definition": "tinkering_trunk",
+  "x": -667,
+  "y": 385
+ },
+ "tinkering_3_trunk1": {
+  "definition": "tinkering_trunk",
+  "x": -696,
+  "y": 402
+ },
+ "tinkering_3_a0": {
+  "definition": "tinkering_lane_a",
+  "x": -743,
+  "y": 390
+ },
+ "tinkering_3_a1": {
+  "definition": "tinkering_lane_a",
+  "x": -772,
+  "y": 407
+ },
+ "tinkering_3_a2": {
+  "definition": "tinkering_lane_a",
+  "x": -802,
+  "y": 424
+ },
+ "tinkering_3_a3": {
+  "definition": "tinkering_lane_a",
+  "x": -831,
+  "y": 441
+ },
+ "tinkering_3_b0": {
+  "definition": "tinkering_lane_b",
+  "x": -709,
+  "y": 448
+ },
+ "tinkering_3_b1": {
+  "definition": "tinkering_lane_b",
+  "x": -738,
+  "y": 465
+ },
+ "tinkering_3_b2": {
+  "definition": "tinkering_lane_b",
+  "x": -768,
+  "y": 482
+ },
+ "tinkering_3_b3": {
+  "definition": "tinkering_lane_b",
+  "x": -797,
+  "y": 499
+ },
+ "tinkering_3_side0": {
+  "definition": "tinkering_side",
+  "x": -721,
+  "y": 495
+ },
+ "tinkering_3_side1": {
+  "definition": "tinkering_side",
+  "x": -751,
+  "y": 512
+ },
+ "tinkering_3_side2": {
+  "definition": "tinkering_gem",
+  "x": -780,
+  "y": 529
+ },
+ "tinkering_3_choice0": {
+  "definition": "tinkering_choice0",
+  "x": -854,
+  "y": 469
+ },
+ "tinkering_3_choice1": {
+  "definition": "tinkering_choice1",
+  "x": -833,
+  "y": 505
+ },
+ "tinkering_capstone": {
+  "definition": "tinkering_capstone",
+  "x": -873,
+  "y": 504
+ }
+}

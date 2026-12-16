@@ -1,0 +1,697 @@
+{
+ "root": {
+  "title": "Cook",
+  "description": "+0.5% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bread"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "chef_trunk": {
+  "title": "Seasoning",
+  "description": "+0.3% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:sugar"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "chef_lane_a": {
+  "title": "Stock",
+  "description": "+0.3% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bone_meal"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "chef_lane_b": {
+  "title": "Quick Bite",
+  "description": "+0.6% eating speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cookie"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:consuming_speed",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "chef_side": {
+  "title": "Garnish",
+  "description": "+0.3% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:beetroot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "chef_gem": {
+  "title": "Gourmet",
+  "description": "+0.8% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:rabbit_stew"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "chef_choice0": {
+  "title": "Comfort Food",
+  "description": "+1% healing",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:mushroom_stew"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:healing",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "chef_choice1": {
+  "title": "Fast Food",
+  "description": "+2% eating speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_chicken"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:consuming_speed",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "chef_capstone": {
+  "title": "Head Chef",
+  "description": "Everything you eat or drink gives two extra hearts for half a minute.\n+5% eating speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cake"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:consuming_speed",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.head_chef"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "hearty_trunk": {
+  "title": "Simmer",
+  "description": "+0.6% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:campfire"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "hearty_lane_a": {
+  "title": "Broth",
+  "description": "+0.6% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bowl"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "hearty_lane_b": {
+  "title": "Second Helping",
+  "description": "+0.4% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_porkchop"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "hearty_side": {
+  "title": "Warmth",
+  "description": "+0.6% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:furnace"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "hearty_gem": {
+  "title": "Stew Pot",
+  "description": "+2% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cauldron"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "hearty_choice0": {
+  "title": "Slow Cooked",
+  "description": "+2% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:smoker"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "hearty_choice1": {
+  "title": "Packed Lunch",
+  "description": "+1.5% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bundle"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "hearty_capstone": {
+  "title": "Feast",
+  "description": "While you are well fed, you work and strike faster.\n+4% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_apple"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.feast"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "provisions_trunk": {
+  "title": "Salted",
+  "description": "+0.08% damage resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_cod"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:resistance",
+     "value": 0.0008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "provisions_lane_a": {
+  "title": "Protein",
+  "description": "+0.04 armour",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_beef"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:armor",
+     "value": 0.04,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "provisions_lane_b": {
+  "title": "Herbs",
+  "description": "+0.25% magic resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:fern"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:magic_resistance",
+     "value": 0.0025,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "provisions_side": {
+  "title": "Ballast",
+  "description": "+0.2% knockback resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:melon"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:knockback_resistance",
+     "value": 0.002,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "provisions_gem": {
+  "title": "Full Belly",
+  "description": "+0.5 max health (2 is one heart)",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:pumpkin_pie"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:max_health",
+     "value": 0.5,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "provisions_choice0": {
+  "title": "Iron Stomach",
+  "description": "+0.4% damage resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:resistance",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "provisions_choice1": {
+  "title": "Larder",
+  "description": "+0.15 armour",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:barrel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:armor",
+     "value": 0.15,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "provisions_capstone": {
+  "title": "Banquet",
+  "description": "When you eat, everyone around you heals a little.\n+1 max health (2 is one heart)",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:enchanted_golden_apple"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:max_health",
+     "value": 1,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.banquet"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ }
+}

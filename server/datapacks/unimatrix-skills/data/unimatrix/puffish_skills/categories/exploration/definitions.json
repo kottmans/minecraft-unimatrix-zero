@@ -1,0 +1,916 @@
+{
+ "root": {
+  "title": "Wanderer",
+  "description": "+0.5% movement speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:compass"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_speed",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "travel_trunk": {
+  "title": "Pace",
+  "description": "+0.1% movement speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:leather_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_speed",
+     "value": 0.001,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "travel_lane_a": {
+  "title": "Stride",
+  "description": "+0.1% movement speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:map"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_speed",
+     "value": 0.001,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "travel_lane_b": {
+  "title": "Dash",
+  "description": "+0.15% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:sugar"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.0015,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "travel_side": {
+  "title": "Trail Mix",
+  "description": "+0.4% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:sweet_berries"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "travel_gem": {
+  "title": "Trailblazer",
+  "description": "+0.4% movement speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:spyglass"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_speed",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "travel_choice0": {
+  "title": "Wayfarer",
+  "description": "+0.5% movement speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:recovery_compass"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_speed",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "travel_choice1": {
+  "title": "Courier",
+  "description": "+0.6% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:paper"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "travel_capstone": {
+  "title": "Globetrotter",
+  "description": "You travel faster under the open sky by day.\n+1% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:filled_map"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.globetrotter"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 60
+ },
+ "agility_trunk": {
+  "title": "Foothold",
+  "description": "+0.06 blocks of safe fall",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:ladder"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:safe_fall_distance",
+     "value": 0.06,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "agility_lane_a": {
+  "title": "Spring",
+  "description": "+0.3% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:slime_ball"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "agility_lane_b": {
+  "title": "Roll",
+  "description": "+0.4% shorter falls",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:hay_block"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "agility_side": {
+  "title": "Brace",
+  "description": "+0.06 blocks of safe fall",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:leather"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:safe_fall_distance",
+     "value": 0.06,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "agility_gem": {
+  "title": "Acrobat",
+  "description": "+1.5% shorter falls",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:wind_charge"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "agility_choice0": {
+  "title": "High Jump",
+  "description": "+1% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:rabbit_foot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "agility_choice1": {
+  "title": "Soft Landing",
+  "description": "+2% shorter falls",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:white_wool"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "agility_capstone": {
+  "title": "Mountaineer",
+  "description": "You walk up full blocks without jumping.\n+0.4 step height (walk up full blocks)\n+4% shorter falls",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:goat_horn"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:step_height",
+     "value": 0.4,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 60
+ },
+ "endurance_trunk": {
+  "title": "Second Breath",
+  "description": "+0.6% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bread"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "endurance_lane_a": {
+  "title": "Rations",
+  "description": "+0.6% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_mutton"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "endurance_lane_b": {
+  "title": "Rough Ground",
+  "description": "+0.8% speed on slow ground",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:gravel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_efficiency",
+     "value": 0.008,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "endurance_side": {
+  "title": "Calm",
+  "description": "+0.3% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:honey_bottle"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "endurance_gem": {
+  "title": "Long Haul",
+  "description": "+2% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_beef"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "endurance_choice0": {
+  "title": "Marathon",
+  "description": "+3% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "endurance_choice1": {
+  "title": "Campfire",
+  "description": "+1.5% natural regeneration",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:campfire"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:natural_regeneration",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "endurance_capstone": {
+  "title": "Tireless",
+  "description": "Running and jumping barely make you hungry.\n+60% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_carrot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.6,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 60
+ },
+ "stealth_trunk": {
+  "title": "Hush",
+  "description": "+0.4% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:gray_wool"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "stealth_lane_a": {
+  "title": "Shade",
+  "description": "+0.5% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:black_dye"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "stealth_lane_b": {
+  "title": "Creep",
+  "description": "+0.8% sneaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:leather_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:sneaking_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "stealth_side": {
+  "title": "Stillness",
+  "description": "+0.4% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cobweb"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "stealth_gem": {
+  "title": "Shadow",
+  "description": "+1.5% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:coal"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "stealth_choice0": {
+  "title": "Unseen",
+  "description": "+2% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:ender_pearl"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "stealth_choice1": {
+  "title": "Prowler",
+  "description": "+3% sneaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:ocelot_spawn_egg"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:sneaking_speed",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "stealth_capstone": {
+  "title": "Phantom",
+  "description": "You turn invisible while sneaking. Armour still shows.\n+6% harder to notice",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:phantom_membrane"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stealth",
+     "value": 0.06,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.phantom"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 60
+ }
+}

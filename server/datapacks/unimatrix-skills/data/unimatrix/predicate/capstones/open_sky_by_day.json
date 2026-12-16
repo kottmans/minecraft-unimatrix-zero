@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:all_of",
+ "terms": [
+  {
+   "type": "minecraft:entity_properties",
+   "entity": "this",
+   "predicate": {
+    "minecraft:location": {
+     "can_see_sky": true,
+     "dimension": "minecraft:overworld"
+    }
+   }
+  },
+  {
+   "type": "minecraft:time_check",
+   "clock": "minecraft:overworld",
+   "period": 24000,
+   "value": {
+    "min": 0,
+    "max": 12500
+   }
+  }
+ ]
+}

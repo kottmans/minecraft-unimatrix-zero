@@ -1,0 +1,895 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(220 + 2.04351 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:increase_stat",
+   "data": {
+    "variables": {
+     "amount": {
+      "operations": [
+       {
+        "type": "get_increase_amount"
+       }
+      ]
+     },
+     "pot_0": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.baked_cod_stew"
+        }
+       }
+      ]
+     },
+     "pot_1": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.beef_stew"
+        }
+       }
+      ]
+     },
+     "pot_2": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.bone_broth"
+        }
+       }
+      ]
+     },
+     "pot_3": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.cabbage_rolls"
+        }
+       }
+      ]
+     },
+     "pot_4": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.chicken_soup"
+        }
+       }
+      ]
+     },
+     "pot_5": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.dumplings"
+        }
+       }
+      ]
+     },
+     "pot_6": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.fish_stew"
+        }
+       }
+      ]
+     },
+     "pot_7": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.fried_rice"
+        }
+       }
+      ]
+     },
+     "pot_8": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.glow_berry_custard"
+        }
+       }
+      ]
+     },
+     "pot_9": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.mushroom_rice"
+        }
+       }
+      ]
+     },
+     "pot_10": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.noodle_soup"
+        }
+       }
+      ]
+     },
+     "pot_11": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.onion_soup"
+        }
+       }
+      ]
+     },
+     "pot_12": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.pasta_with_meatballs"
+        }
+       }
+      ]
+     },
+     "pot_13": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.pasta_with_mutton_chop"
+        }
+       }
+      ]
+     },
+     "pot_14": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.pumpkin_soup"
+        }
+       }
+      ]
+     },
+     "pot_15": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.ratatouille"
+        }
+       }
+      ]
+     },
+     "pot_16": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.squid_ink_pasta"
+        }
+       }
+      ]
+     },
+     "pot_17": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.stuffed_pumpkin_block"
+        }
+       }
+      ]
+     },
+     "pot_18": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.vegetable_noodles"
+        }
+       }
+      ]
+     },
+     "pot_19": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:farmersdelight.vegetable_soup"
+        }
+       }
+      ]
+     },
+     "pot_20": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.carrot_soup"
+        }
+       }
+      ]
+     },
+     "pot_21": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.cooked_rice_with_beef"
+        }
+       }
+      ]
+     },
+     "pot_22": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.cooked_rice_with_chicken_cuts"
+        }
+       }
+      ]
+     },
+     "pot_23": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.cooked_rice_with_porkchop"
+        }
+       }
+      ]
+     },
+     "pot_24": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.creamy_pasta_with_chicken_cuts"
+        }
+       }
+      ]
+     },
+     "pot_25": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.creamy_pasta_with_ham"
+        }
+       }
+      ]
+     },
+     "pot_26": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.diced_potatoes_with_beef"
+        }
+       }
+      ]
+     },
+     "pot_27": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.diced_potatoes_with_chicken_cuts"
+        }
+       }
+      ]
+     },
+     "pot_28": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.diced_potatoes_with_egg_and_tomato"
+        }
+       }
+      ]
+     },
+     "pot_29": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.diced_potatoes_with_porkchop"
+        }
+       }
+      ]
+     },
+     "pot_30": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.mashed_potatoes"
+        }
+       }
+      ]
+     },
+     "pot_31": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:moredelight.potato_salad"
+        }
+       }
+      ]
+     },
+     "pot_32": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.chilidog"
+        }
+       }
+      ]
+     },
+     "pot_33": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.crimson_stroganoff"
+        }
+       }
+      ]
+     },
+     "pot_34": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.deviled_egg"
+        }
+       }
+      ]
+     },
+     "pot_35": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.egg_soup"
+        }
+       }
+      ]
+     },
+     "pot_36": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.fried_hoglin_chop"
+        }
+       }
+      ]
+     },
+     "pot_37": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.fries_ghasta"
+        }
+       }
+      ]
+     },
+     "pot_38": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.giant_takoyaki"
+        }
+       }
+      ]
+     },
+     "pot_39": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.roast_stuffed_hoglin"
+        }
+       }
+      ]
+     },
+     "pot_40": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.sausage_and_potatoes"
+        }
+       }
+      ]
+     },
+     "pot_41": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.scotch_eggs"
+        }
+       }
+      ]
+     },
+     "pot_42": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.spicy_curry"
+        }
+       }
+      ]
+     },
+     "pot_43": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.spicy_hoglin_stew"
+        }
+       }
+      ]
+     },
+     "pot_44": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.spicy_noodle_soup"
+        }
+       }
+      ]
+     },
+     "pot_45": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.strider_stew"
+        }
+       }
+      ]
+     },
+     "pot_46": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.strider_with_grilled_fungus"
+        }
+       }
+      ]
+     },
+     "pot_47": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.crafted:mynethersdelight.twisted_ghasta"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "pot_0",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_1",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_2",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_3",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_4",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_5",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_6",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_7",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_8",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_9",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_10",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_11",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_12",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_13",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_14",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_15",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_16",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_17",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_18",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_19",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_20",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_21",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_22",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_23",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_24",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_25",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_26",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_27",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_28",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_29",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_30",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_31",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_32",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_33",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_34",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_35",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_36",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_37",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_38",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_39",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_40",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_41",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_42",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_43",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_44",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_45",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_46",
+      "expression": "amount * 12"
+     },
+     {
+      "condition": "pot_47",
+      "expression": "amount * 12"
+     }
+    ]
+   }
+  },
+  {
+   "type": "puffish_skills:craft_item",
+   "data": {
+    "variables": {
+     "meal": {
+      "operations": [
+       {
+        "type": "get_crafted_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "item": "#unimatrix:cooking/crafted_meals"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "meal",
+      "expression": "5"
+     }
+    ]
+   }
+  },
+  {
+   "type": "puffish_skills:smelt_item",
+   "data": {
+    "variables": {
+     "cooked": {
+      "operations": [
+       {
+        "type": "get_smelted_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "item": "#unimatrix:cooking/cooked"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "cooked",
+      "expression": "1"
+     }
+    ]
+   }
+  }
+ ]
+}

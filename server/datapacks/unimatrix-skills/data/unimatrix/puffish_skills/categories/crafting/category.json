@@ -1,0 +1,12 @@
+{
+ "title": "Crafting",
+ "description": "Cheaper repairs, deeper knowledge and steadier hands.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:anvil"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/stone.png",
+ "unlocked_by_default": true
+}

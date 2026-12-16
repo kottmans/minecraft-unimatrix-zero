@@ -1,0 +1,12 @@
+{
+ "title": "Mining",
+ "description": "Faster picks, richer ore and safer caves.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:diamond_pickaxe"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/stone.png",
+ "unlocked_by_default": true
+}

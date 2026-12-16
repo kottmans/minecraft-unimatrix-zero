@@ -1,0 +1,140 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(360 + 3.34392 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:break_block",
+   "data": {
+    "variables": {
+     "wheat": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:wheat",
+         "state": {
+          "age": "7"
+         }
+        }
+       }
+      ]
+     },
+     "carrots": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:carrots",
+         "state": {
+          "age": "7"
+         }
+        }
+       }
+      ]
+     },
+     "potatoes": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:potatoes",
+         "state": {
+          "age": "7"
+         }
+        }
+       }
+      ]
+     },
+     "beetroots": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:beetroots",
+         "state": {
+          "age": "3"
+         }
+        }
+       }
+      ]
+     },
+     "nether_wart": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:nether_wart",
+         "state": {
+          "age": "3"
+         }
+        }
+       }
+      ]
+     },
+     "cocoa": {
+      "operations": [
+       {
+        "type": "get_broken_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "minecraft:cocoa",
+         "state": {
+          "age": "2"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "wheat",
+      "expression": "2"
+     },
+     {
+      "condition": "carrots",
+      "expression": "2"
+     },
+     {
+      "condition": "potatoes",
+      "expression": "2"
+     },
+     {
+      "condition": "beetroots",
+      "expression": "2"
+     },
+     {
+      "condition": "nether_wart",
+      "expression": "2"
+     },
+     {
+      "condition": "cocoa",
+      "expression": "2"
+     }
+    ]
+   }
+  }
+ ]
+}

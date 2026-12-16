@@ -1,0 +1,12 @@
+{
+ "title": "Exploration",
+ "description": "Go further, faster, higher and quieter.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:compass"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/adventure.png",
+ "unlocked_by_default": true
+}

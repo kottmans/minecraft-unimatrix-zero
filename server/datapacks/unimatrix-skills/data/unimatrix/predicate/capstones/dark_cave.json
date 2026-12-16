@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:entity_properties",
+ "entity": "this",
+ "predicate": {
+  "minecraft:location": {
+   "can_see_sky": false,
+   "light": {
+    "light": {
+     "max": 7
+    }
+   },
+   "position": {
+    "y": {
+     "max": 55
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1228 @@
+{
+ "root": {
+  "definition": "root",
+  "x": 0,
+  "y": 0,
+  "root": true
+ },
+ "speed_0_trunk0": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -56
+ },
+ "speed_0_trunk1": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -90
+ },
+ "speed_0_a0": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -124
+ },
+ "speed_0_a1": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -158
+ },
+ "speed_0_a2": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -192
+ },
+ "speed_0_a3": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -226
+ },
+ "speed_0_b0": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -124
+ },
+ "speed_0_b1": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -158
+ },
+ "speed_0_b2": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -192
+ },
+ "speed_0_b3": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -226
+ },
+ "speed_0_side0": {
+  "definition": "speed_side",
+  "x": 68,
+  "y": -158
+ },
+ "speed_0_side1": {
+  "definition": "speed_side",
+  "x": 68,
+  "y": -192
+ },
+ "speed_0_side2": {
+  "definition": "speed_gem",
+  "x": 68,
+  "y": -226
+ },
+ "speed_0_choice0": {
+  "definition": "speed_choice0",
+  "x": 21,
+  "y": -260
+ },
+ "speed_0_choice1": {
+  "definition": "speed_choice1",
+  "x": -21,
+  "y": -260
+ },
+ "speed_1_trunk0": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -294
+ },
+ "speed_1_trunk1": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -328
+ },
+ "speed_1_a0": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -362
+ },
+ "speed_1_a1": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -396
+ },
+ "speed_1_a2": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -430
+ },
+ "speed_1_a3": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -464
+ },
+ "speed_1_b0": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -362
+ },
+ "speed_1_b1": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -396
+ },
+ "speed_1_b2": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -430
+ },
+ "speed_1_b3": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -464
+ },
+ "speed_1_side0": {
+  "definition": "speed_side",
+  "x": -68,
+  "y": -396
+ },
+ "speed_1_side1": {
+  "definition": "speed_side",
+  "x": -68,
+  "y": -430
+ },
+ "speed_1_side2": {
+  "definition": "speed_gem",
+  "x": -68,
+  "y": -464
+ },
+ "speed_1_choice0": {
+  "definition": "speed_choice0",
+  "x": 21,
+  "y": -498
+ },
+ "speed_1_choice1": {
+  "definition": "speed_choice1",
+  "x": -21,
+  "y": -498
+ },
+ "speed_2_trunk0": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -532
+ },
+ "speed_2_trunk1": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -566
+ },
+ "speed_2_a0": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -600
+ },
+ "speed_2_a1": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -634
+ },
+ "speed_2_a2": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -668
+ },
+ "speed_2_a3": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -702
+ },
+ "speed_2_b0": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -600
+ },
+ "speed_2_b1": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -634
+ },
+ "speed_2_b2": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -668
+ },
+ "speed_2_b3": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -702
+ },
+ "speed_2_side0": {
+  "definition": "speed_side",
+  "x": 68,
+  "y": -634
+ },
+ "speed_2_side1": {
+  "definition": "speed_side",
+  "x": 68,
+  "y": -668
+ },
+ "speed_2_side2": {
+  "definition": "speed_gem",
+  "x": 68,
+  "y": -702
+ },
+ "speed_2_choice0": {
+  "definition": "speed_choice0",
+  "x": 21,
+  "y": -736
+ },
+ "speed_2_choice1": {
+  "definition": "speed_choice1",
+  "x": -21,
+  "y": -736
+ },
+ "speed_3_trunk0": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -770
+ },
+ "speed_3_trunk1": {
+  "definition": "speed_trunk",
+  "x": 0,
+  "y": -804
+ },
+ "speed_3_a0": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -838
+ },
+ "speed_3_a1": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -872
+ },
+ "speed_3_a2": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -906
+ },
+ "speed_3_a3": {
+  "definition": "speed_lane_a",
+  "x": 34,
+  "y": -940
+ },
+ "speed_3_b0": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -838
+ },
+ "speed_3_b1": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -872
+ },
+ "speed_3_b2": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -906
+ },
+ "speed_3_b3": {
+  "definition": "speed_lane_b",
+  "x": -34,
+  "y": -940
+ },
+ "speed_3_side0": {
+  "definition": "speed_side",
+  "x": -68,
+  "y": -872
+ },
+ "speed_3_side1": {
+  "definition": "speed_side",
+  "x": -68,
+  "y": -906
+ },
+ "speed_3_side2": {
+  "definition": "speed_gem",
+  "x": -68,
+  "y": -940
+ },
+ "speed_3_choice0": {
+  "definition": "speed_choice0",
+  "x": 21,
+  "y": -974
+ },
+ "speed_3_choice1": {
+  "definition": "speed_choice1",
+  "x": -21,
+  "y": -974
+ },
+ "speed_capstone": {
+  "definition": "speed_capstone",
+  "x": 0,
+  "y": -1008
+ },
+ "prospecting_0_trunk0": {
+  "definition": "prospecting_trunk",
+  "x": 56,
+  "y": 0
+ },
+ "prospecting_0_trunk1": {
+  "definition": "prospecting_trunk",
+  "x": 90,
+  "y": 0
+ },
+ "prospecting_0_a0": {
+  "definition": "prospecting_lane_a",
+  "x": 124,
+  "y": 34
+ },
+ "prospecting_0_a1": {
+  "definition": "prospecting_lane_a",
+  "x": 158,
+  "y": 34
+ },
+ "prospecting_0_a2": {
+  "definition": "prospecting_lane_a",
+  "x": 192,
+  "y": 34
+ },
+ "prospecting_0_a3": {
+  "definition": "prospecting_lane_a",
+  "x": 226,
+  "y": 34
+ },
+ "prospecting_0_b0": {
+  "definition": "prospecting_lane_b",
+  "x": 124,
+  "y": -34
+ },
+ "prospecting_0_b1": {
+  "definition": "prospecting_lane_b",
+  "x": 158,
+  "y": -34
+ },
+ "prospecting_0_b2": {
+  "definition": "prospecting_lane_b",
+  "x": 192,
+  "y": -34
+ },
+ "prospecting_0_b3": {
+  "definition": "prospecting_lane_b",
+  "x": 226,
+  "y": -34
+ },
+ "prospecting_0_side0": {
+  "definition": "prospecting_side",
+  "x": 158,
+  "y": 68
+ },
+ "prospecting_0_side1": {
+  "definition": "prospecting_side",
+  "x": 192,
+  "y": 68
+ },
+ "prospecting_0_side2": {
+  "definition": "prospecting_gem",
+  "x": 226,
+  "y": 68
+ },
+ "prospecting_0_choice0": {
+  "definition": "prospecting_choice0",
+  "x": 260,
+  "y": 21
+ },
+ "prospecting_0_choice1": {
+  "definition": "prospecting_choice1",
+  "x": 260,
+  "y": -21
+ },
+ "prospecting_1_trunk0": {
+  "definition": "prospecting_trunk",
+  "x": 294,
+  "y": 0
+ },
+ "prospecting_1_trunk1": {
+  "definition": "prospecting_trunk",
+  "x": 328,
+  "y": 0
+ },
+ "prospecting_1_a0": {
+  "definition": "prospecting_lane_a",
+  "x": 362,
+  "y": 34
+ },
+ "prospecting_1_a1": {
+  "definition": "prospecting_lane_a",
+  "x": 396,
+  "y": 34
+ },
+ "prospecting_1_a2": {
+  "definition": "prospecting_lane_a",
+  "x": 430,
+  "y": 34
+ },
+ "prospecting_1_a3": {
+  "definition": "prospecting_lane_a",
+  "x": 464,
+  "y": 34
+ },
+ "prospecting_1_b0": {
+  "definition": "prospecting_lane_b",
+  "x": 362,
+  "y": -34
+ },
+ "prospecting_1_b1": {
+  "definition": "prospecting_lane_b",
+  "x": 396,
+  "y": -34
+ },
+ "prospecting_1_b2": {
+  "definition": "prospecting_lane_b",
+  "x": 430,
+  "y": -34
+ },
+ "prospecting_1_b3": {
+  "definition": "prospecting_lane_b",
+  "x": 464,
+  "y": -34
+ },
+ "prospecting_1_side0": {
+  "definition": "prospecting_side",
+  "x": 396,
+  "y": -68
+ },
+ "prospecting_1_side1": {
+  "definition": "prospecting_side",
+  "x": 430,
+  "y": -68
+ },
+ "prospecting_1_side2": {
+  "definition": "prospecting_gem",
+  "x": 464,
+  "y": -68
+ },
+ "prospecting_1_choice0": {
+  "definition": "prospecting_choice0",
+  "x": 498,
+  "y": 21
+ },
+ "prospecting_1_choice1": {
+  "definition": "prospecting_choice1",
+  "x": 498,
+  "y": -21
+ },
+ "prospecting_2_trunk0": {
+  "definition": "prospecting_trunk",
+  "x": 532,
+  "y": 0
+ },
+ "prospecting_2_trunk1": {
+  "definition": "prospecting_trunk",
+  "x": 566,
+  "y": 0
+ },
+ "prospecting_2_a0": {
+  "definition": "prospecting_lane_a",
+  "x": 600,
+  "y": 34
+ },
+ "prospecting_2_a1": {
+  "definition": "prospecting_lane_a",
+  "x": 634,
+  "y": 34
+ },
+ "prospecting_2_a2": {
+  "definition": "prospecting_lane_a",
+  "x": 668,
+  "y": 34
+ },
+ "prospecting_2_a3": {
+  "definition": "prospecting_lane_a",
+  "x": 702,
+  "y": 34
+ },
+ "prospecting_2_b0": {
+  "definition": "prospecting_lane_b",
+  "x": 600,
+  "y": -34
+ },
+ "prospecting_2_b1": {
+  "definition": "prospecting_lane_b",
+  "x": 634,
+  "y": -34
+ },
+ "prospecting_2_b2": {
+  "definition": "prospecting_lane_b",
+  "x": 668,
+  "y": -34
+ },
+ "prospecting_2_b3": {
+  "definition": "prospecting_lane_b",
+  "x": 702,
+  "y": -34
+ },
+ "prospecting_2_side0": {
+  "definition": "prospecting_side",
+  "x": 634,
+  "y": 68
+ },
+ "prospecting_2_side1": {
+  "definition": "prospecting_side",
+  "x": 668,
+  "y": 68
+ },
+ "prospecting_2_side2": {
+  "definition": "prospecting_gem",
+  "x": 702,
+  "y": 68
+ },
+ "prospecting_2_choice0": {
+  "definition": "prospecting_choice0",
+  "x": 736,
+  "y": 21
+ },
+ "prospecting_2_choice1": {
+  "definition": "prospecting_choice1",
+  "x": 736,
+  "y": -21
+ },
+ "prospecting_3_trunk0": {
+  "definition": "prospecting_trunk",
+  "x": 770,
+  "y": 0
+ },
+ "prospecting_3_trunk1": {
+  "definition": "prospecting_trunk",
+  "x": 804,
+  "y": 0
+ },
+ "prospecting_3_a0": {
+  "definition": "prospecting_lane_a",
+  "x": 838,
+  "y": 34
+ },
+ "prospecting_3_a1": {
+  "definition": "prospecting_lane_a",
+  "x": 872,
+  "y": 34
+ },
+ "prospecting_3_a2": {
+  "definition": "prospecting_lane_a",
+  "x": 906,
+  "y": 34
+ },
+ "prospecting_3_a3": {
+  "definition": "prospecting_lane_a",
+  "x": 940,
+  "y": 34
+ },
+ "prospecting_3_b0": {
+  "definition": "prospecting_lane_b",
+  "x": 838,
+  "y": -34
+ },
+ "prospecting_3_b1": {
+  "definition": "prospecting_lane_b",
+  "x": 872,
+  "y": -34
+ },
+ "prospecting_3_b2": {
+  "definition": "prospecting_lane_b",
+  "x": 906,
+  "y": -34
+ },
+ "prospecting_3_b3": {
+  "definition": "prospecting_lane_b",
+  "x": 940,
+  "y": -34
+ },
+ "prospecting_3_side0": {
+  "definition": "prospecting_side",
+  "x": 872,
+  "y": -68
+ },
+ "prospecting_3_side1": {
+  "definition": "prospecting_side",
+  "x": 906,
+  "y": -68
+ },
+ "prospecting_3_side2": {
+  "definition": "prospecting_gem",
+  "x": 940,
+  "y": -68
+ },
+ "prospecting_3_choice0": {
+  "definition": "prospecting_choice0",
+  "x": 974,
+  "y": 21
+ },
+ "prospecting_3_choice1": {
+  "definition": "prospecting_choice1",
+  "x": 974,
+  "y": -21
+ },
+ "prospecting_capstone": {
+  "definition": "prospecting_capstone",
+  "x": 1008,
+  "y": 0
+ },
+ "spelunking_0_trunk0": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 56
+ },
+ "spelunking_0_trunk1": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 90
+ },
+ "spelunking_0_a0": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 124
+ },
+ "spelunking_0_a1": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 158
+ },
+ "spelunking_0_a2": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 192
+ },
+ "spelunking_0_a3": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 226
+ },
+ "spelunking_0_b0": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 124
+ },
+ "spelunking_0_b1": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 158
+ },
+ "spelunking_0_b2": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 192
+ },
+ "spelunking_0_b3": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 226
+ },
+ "spelunking_0_side0": {
+  "definition": "spelunking_side",
+  "x": -68,
+  "y": 158
+ },
+ "spelunking_0_side1": {
+  "definition": "spelunking_side",
+  "x": -68,
+  "y": 192
+ },
+ "spelunking_0_side2": {
+  "definition": "spelunking_gem",
+  "x": -68,
+  "y": 226
+ },
+ "spelunking_0_choice0": {
+  "definition": "spelunking_choice0",
+  "x": -21,
+  "y": 260
+ },
+ "spelunking_0_choice1": {
+  "definition": "spelunking_choice1",
+  "x": 21,
+  "y": 260
+ },
+ "spelunking_1_trunk0": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 294
+ },
+ "spelunking_1_trunk1": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 328
+ },
+ "spelunking_1_a0": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 362
+ },
+ "spelunking_1_a1": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 396
+ },
+ "spelunking_1_a2": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 430
+ },
+ "spelunking_1_a3": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 464
+ },
+ "spelunking_1_b0": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 362
+ },
+ "spelunking_1_b1": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 396
+ },
+ "spelunking_1_b2": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 430
+ },
+ "spelunking_1_b3": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 464
+ },
+ "spelunking_1_side0": {
+  "definition": "spelunking_side",
+  "x": 68,
+  "y": 396
+ },
+ "spelunking_1_side1": {
+  "definition": "spelunking_side",
+  "x": 68,
+  "y": 430
+ },
+ "spelunking_1_side2": {
+  "definition": "spelunking_gem",
+  "x": 68,
+  "y": 464
+ },
+ "spelunking_1_choice0": {
+  "definition": "spelunking_choice0",
+  "x": -21,
+  "y": 498
+ },
+ "spelunking_1_choice1": {
+  "definition": "spelunking_choice1",
+  "x": 21,
+  "y": 498
+ },
+ "spelunking_2_trunk0": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 532
+ },
+ "spelunking_2_trunk1": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 566
+ },
+ "spelunking_2_a0": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 600
+ },
+ "spelunking_2_a1": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 634
+ },
+ "spelunking_2_a2": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 668
+ },
+ "spelunking_2_a3": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 702
+ },
+ "spelunking_2_b0": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 600
+ },
+ "spelunking_2_b1": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 634
+ },
+ "spelunking_2_b2": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 668
+ },
+ "spelunking_2_b3": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 702
+ },
+ "spelunking_2_side0": {
+  "definition": "spelunking_side",
+  "x": -68,
+  "y": 634
+ },
+ "spelunking_2_side1": {
+  "definition": "spelunking_side",
+  "x": -68,
+  "y": 668
+ },
+ "spelunking_2_side2": {
+  "definition": "spelunking_gem",
+  "x": -68,
+  "y": 702
+ },
+ "spelunking_2_choice0": {
+  "definition": "spelunking_choice0",
+  "x": -21,
+  "y": 736
+ },
+ "spelunking_2_choice1": {
+  "definition": "spelunking_choice1",
+  "x": 21,
+  "y": 736
+ },
+ "spelunking_3_trunk0": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 770
+ },
+ "spelunking_3_trunk1": {
+  "definition": "spelunking_trunk",
+  "x": 0,
+  "y": 804
+ },
+ "spelunking_3_a0": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 838
+ },
+ "spelunking_3_a1": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 872
+ },
+ "spelunking_3_a2": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 906
+ },
+ "spelunking_3_a3": {
+  "definition": "spelunking_lane_a",
+  "x": -34,
+  "y": 940
+ },
+ "spelunking_3_b0": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 838
+ },
+ "spelunking_3_b1": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 872
+ },
+ "spelunking_3_b2": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 906
+ },
+ "spelunking_3_b3": {
+  "definition": "spelunking_lane_b",
+  "x": 34,
+  "y": 940
+ },
+ "spelunking_3_side0": {
+  "definition": "spelunking_side",
+  "x": 68,
+  "y": 872
+ },
+ "spelunking_3_side1": {
+  "definition": "spelunking_side",
+  "x": 68,
+  "y": 906
+ },
+ "spelunking_3_side2": {
+  "definition": "spelunking_gem",
+  "x": 68,
+  "y": 940
+ },
+ "spelunking_3_choice0": {
+  "definition": "spelunking_choice0",
+  "x": -21,
+  "y": 974
+ },
+ "spelunking_3_choice1": {
+  "definition": "spelunking_choice1",
+  "x": 21,
+  "y": 974
+ },
+ "spelunking_capstone": {
+  "definition": "spelunking_capstone",
+  "x": 0,
+  "y": 1008
+ },
+ "depths_0_trunk0": {
+  "definition": "depths_trunk",
+  "x": -56,
+  "y": 0
+ },
+ "depths_0_trunk1": {
+  "definition": "depths_trunk",
+  "x": -90,
+  "y": 0
+ },
+ "depths_0_a0": {
+  "definition": "depths_lane_a",
+  "x": -124,
+  "y": -34
+ },
+ "depths_0_a1": {
+  "definition": "depths_lane_a",
+  "x": -158,
+  "y": -34
+ },
+ "depths_0_a2": {
+  "definition": "depths_lane_a",
+  "x": -192,
+  "y": -34
+ },
+ "depths_0_a3": {
+  "definition": "depths_lane_a",
+  "x": -226,
+  "y": -34
+ },
+ "depths_0_b0": {
+  "definition": "depths_lane_b",
+  "x": -124,
+  "y": 34
+ },
+ "depths_0_b1": {
+  "definition": "depths_lane_b",
+  "x": -158,
+  "y": 34
+ },
+ "depths_0_b2": {
+  "definition": "depths_lane_b",
+  "x": -192,
+  "y": 34
+ },
+ "depths_0_b3": {
+  "definition": "depths_lane_b",
+  "x": -226,
+  "y": 34
+ },
+ "depths_0_side0": {
+  "definition": "depths_side",
+  "x": -158,
+  "y": -68
+ },
+ "depths_0_side1": {
+  "definition": "depths_side",
+  "x": -192,
+  "y": -68
+ },
+ "depths_0_side2": {
+  "definition": "depths_gem",
+  "x": -226,
+  "y": -68
+ },
+ "depths_0_choice0": {
+  "definition": "depths_choice0",
+  "x": -260,
+  "y": -21
+ },
+ "depths_0_choice1": {
+  "definition": "depths_choice1",
+  "x": -260,
+  "y": 21
+ },
+ "depths_1_trunk0": {
+  "definition": "depths_trunk",
+  "x": -294,
+  "y": 0
+ },
+ "depths_1_trunk1": {
+  "definition": "depths_trunk",
+  "x": -328,
+  "y": 0
+ },
+ "depths_1_a0": {
+  "definition": "depths_lane_a",
+  "x": -362,
+  "y": -34
+ },
+ "depths_1_a1": {
+  "definition": "depths_lane_a",
+  "x": -396,
+  "y": -34
+ },
+ "depths_1_a2": {
+  "definition": "depths_lane_a",
+  "x": -430,
+  "y": -34
+ },
+ "depths_1_a3": {
+  "definition": "depths_lane_a",
+  "x": -464,
+  "y": -34
+ },
+ "depths_1_b0": {
+  "definition": "depths_lane_b",
+  "x": -362,
+  "y": 34
+ },
+ "depths_1_b1": {
+  "definition": "depths_lane_b",
+  "x": -396,
+  "y": 34
+ },
+ "depths_1_b2": {
+  "definition": "depths_lane_b",
+  "x": -430,
+  "y": 34
+ },
+ "depths_1_b3": {
+  "definition": "depths_lane_b",
+  "x": -464,
+  "y": 34
+ },
+ "depths_1_side0": {
+  "definition": "depths_side",
+  "x": -396,
+  "y": 68
+ },
+ "depths_1_side1": {
+  "definition": "depths_side",
+  "x": -430,
+  "y": 68
+ },
+ "depths_1_side2": {
+  "definition": "depths_gem",
+  "x": -464,
+  "y": 68
+ },
+ "depths_1_choice0": {
+  "definition": "depths_choice0",
+  "x": -498,
+  "y": -21
+ },
+ "depths_1_choice1": {
+  "definition": "depths_choice1",
+  "x": -498,
+  "y": 21
+ },
+ "depths_2_trunk0": {
+  "definition": "depths_trunk",
+  "x": -532,
+  "y": 0
+ },
+ "depths_2_trunk1": {
+  "definition": "depths_trunk",
+  "x": -566,
+  "y": 0
+ },
+ "depths_2_a0": {
+  "definition": "depths_lane_a",
+  "x": -600,
+  "y": -34
+ },
+ "depths_2_a1": {
+  "definition": "depths_lane_a",
+  "x": -634,
+  "y": -34
+ },
+ "depths_2_a2": {
+  "definition": "depths_lane_a",
+  "x": -668,
+  "y": -34
+ },
+ "depths_2_a3": {
+  "definition": "depths_lane_a",
+  "x": -702,
+  "y": -34
+ },
+ "depths_2_b0": {
+  "definition": "depths_lane_b",
+  "x": -600,
+  "y": 34
+ },
+ "depths_2_b1": {
+  "definition": "depths_lane_b",
+  "x": -634,
+  "y": 34
+ },
+ "depths_2_b2": {
+  "definition": "depths_lane_b",
+  "x": -668,
+  "y": 34
+ },
+ "depths_2_b3": {
+  "definition": "depths_lane_b",
+  "x": -702,
+  "y": 34
+ },
+ "depths_2_side0": {
+  "definition": "depths_side",
+  "x": -634,
+  "y": -68
+ },
+ "depths_2_side1": {
+  "definition": "depths_side",
+  "x": -668,
+  "y": -68
+ },
+ "depths_2_side2": {
+  "definition": "depths_gem",
+  "x": -702,
+  "y": -68
+ },
+ "depths_2_choice0": {
+  "definition": "depths_choice0",
+  "x": -736,
+  "y": -21
+ },
+ "depths_2_choice1": {
+  "definition": "depths_choice1",
+  "x": -736,
+  "y": 21
+ },
+ "depths_3_trunk0": {
+  "definition": "depths_trunk",
+  "x": -770,
+  "y": 0
+ },
+ "depths_3_trunk1": {
+  "definition": "depths_trunk",
+  "x": -804,
+  "y": 0
+ },
+ "depths_3_a0": {
+  "definition": "depths_lane_a",
+  "x": -838,
+  "y": -34
+ },
+ "depths_3_a1": {
+  "definition": "depths_lane_a",
+  "x": -872,
+  "y": -34
+ },
+ "depths_3_a2": {
+  "definition": "depths_lane_a",
+  "x": -906,
+  "y": -34
+ },
+ "depths_3_a3": {
+  "definition": "depths_lane_a",
+  "x": -940,
+  "y": -34
+ },
+ "depths_3_b0": {
+  "definition": "depths_lane_b",
+  "x": -838,
+  "y": 34
+ },
+ "depths_3_b1": {
+  "definition": "depths_lane_b",
+  "x": -872,
+  "y": 34
+ },
+ "depths_3_b2": {
+  "definition": "depths_lane_b",
+  "x": -906,
+  "y": 34
+ },
+ "depths_3_b3": {
+  "definition": "depths_lane_b",
+  "x": -940,
+  "y": 34
+ },
+ "depths_3_side0": {
+  "definition": "depths_side",
+  "x": -872,
+  "y": 68
+ },
+ "depths_3_side1": {
+  "definition": "depths_side",
+  "x": -906,
+  "y": 68
+ },
+ "depths_3_side2": {
+  "definition": "depths_gem",
+  "x": -940,
+  "y": 68
+ },
+ "depths_3_choice0": {
+  "definition": "depths_choice0",
+  "x": -974,
+  "y": -21
+ },
+ "depths_3_choice1": {
+  "definition": "depths_choice1",
+  "x": -974,
+  "y": 21
+ },
+ "depths_capstone": {
+  "definition": "depths_capstone",
+  "x": -1008,
+  "y": 0
+ }
+}

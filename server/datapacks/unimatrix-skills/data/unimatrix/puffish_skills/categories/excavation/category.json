@@ -1,0 +1,12 @@
+{
+ "title": "Excavation",
+ "description": "Dig faster, find more, and keep your footing.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:iron_shovel"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/stone.png",
+ "unlocked_by_default": true
+}

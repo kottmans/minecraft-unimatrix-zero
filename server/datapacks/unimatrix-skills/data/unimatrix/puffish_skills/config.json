@@ -1,0 +1,17 @@
+{
+ "version": 3,
+ "categories": [
+  "combat",
+  "mining",
+  "woodcutting",
+  "excavation",
+  "farming",
+  "fishing",
+  "exploration",
+  "husbandry",
+  "cooking",
+  "crafting",
+  "alchemy",
+  "nether_end"
+ ]
+}

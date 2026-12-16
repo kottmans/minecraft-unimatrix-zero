@@ -1,0 +1,923 @@
+{
+ "root": {
+  "definition": "root",
+  "x": 0,
+  "y": 0,
+  "root": true
+ },
+ "infernal_0_trunk0": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -56
+ },
+ "infernal_0_trunk1": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -90
+ },
+ "infernal_0_a0": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -124
+ },
+ "infernal_0_a1": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -158
+ },
+ "infernal_0_a2": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -192
+ },
+ "infernal_0_a3": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -226
+ },
+ "infernal_0_b0": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -124
+ },
+ "infernal_0_b1": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -158
+ },
+ "infernal_0_b2": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -192
+ },
+ "infernal_0_b3": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -226
+ },
+ "infernal_0_side0": {
+  "definition": "infernal_side",
+  "x": 68,
+  "y": -158
+ },
+ "infernal_0_side1": {
+  "definition": "infernal_side",
+  "x": 68,
+  "y": -192
+ },
+ "infernal_0_side2": {
+  "definition": "infernal_gem",
+  "x": 68,
+  "y": -226
+ },
+ "infernal_0_choice0": {
+  "definition": "infernal_choice0",
+  "x": 21,
+  "y": -260
+ },
+ "infernal_0_choice1": {
+  "definition": "infernal_choice1",
+  "x": -21,
+  "y": -260
+ },
+ "infernal_1_trunk0": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -294
+ },
+ "infernal_1_trunk1": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -328
+ },
+ "infernal_1_a0": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -362
+ },
+ "infernal_1_a1": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -396
+ },
+ "infernal_1_a2": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -430
+ },
+ "infernal_1_a3": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -464
+ },
+ "infernal_1_b0": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -362
+ },
+ "infernal_1_b1": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -396
+ },
+ "infernal_1_b2": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -430
+ },
+ "infernal_1_b3": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -464
+ },
+ "infernal_1_side0": {
+  "definition": "infernal_side",
+  "x": -68,
+  "y": -396
+ },
+ "infernal_1_side1": {
+  "definition": "infernal_side",
+  "x": -68,
+  "y": -430
+ },
+ "infernal_1_side2": {
+  "definition": "infernal_gem",
+  "x": -68,
+  "y": -464
+ },
+ "infernal_1_choice0": {
+  "definition": "infernal_choice0",
+  "x": 21,
+  "y": -498
+ },
+ "infernal_1_choice1": {
+  "definition": "infernal_choice1",
+  "x": -21,
+  "y": -498
+ },
+ "infernal_2_trunk0": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -532
+ },
+ "infernal_2_trunk1": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -566
+ },
+ "infernal_2_a0": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -600
+ },
+ "infernal_2_a1": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -634
+ },
+ "infernal_2_a2": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -668
+ },
+ "infernal_2_a3": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -702
+ },
+ "infernal_2_b0": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -600
+ },
+ "infernal_2_b1": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -634
+ },
+ "infernal_2_b2": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -668
+ },
+ "infernal_2_b3": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -702
+ },
+ "infernal_2_side0": {
+  "definition": "infernal_side",
+  "x": 68,
+  "y": -634
+ },
+ "infernal_2_side1": {
+  "definition": "infernal_side",
+  "x": 68,
+  "y": -668
+ },
+ "infernal_2_side2": {
+  "definition": "infernal_gem",
+  "x": 68,
+  "y": -702
+ },
+ "infernal_2_choice0": {
+  "definition": "infernal_choice0",
+  "x": 21,
+  "y": -736
+ },
+ "infernal_2_choice1": {
+  "definition": "infernal_choice1",
+  "x": -21,
+  "y": -736
+ },
+ "infernal_3_trunk0": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -770
+ },
+ "infernal_3_trunk1": {
+  "definition": "infernal_trunk",
+  "x": 0,
+  "y": -804
+ },
+ "infernal_3_a0": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -838
+ },
+ "infernal_3_a1": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -872
+ },
+ "infernal_3_a2": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -906
+ },
+ "infernal_3_a3": {
+  "definition": "infernal_lane_a",
+  "x": 34,
+  "y": -940
+ },
+ "infernal_3_b0": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -838
+ },
+ "infernal_3_b1": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -872
+ },
+ "infernal_3_b2": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -906
+ },
+ "infernal_3_b3": {
+  "definition": "infernal_lane_b",
+  "x": -34,
+  "y": -940
+ },
+ "infernal_3_side0": {
+  "definition": "infernal_side",
+  "x": -68,
+  "y": -872
+ },
+ "infernal_3_side1": {
+  "definition": "infernal_side",
+  "x": -68,
+  "y": -906
+ },
+ "infernal_3_side2": {
+  "definition": "infernal_gem",
+  "x": -68,
+  "y": -940
+ },
+ "infernal_3_choice0": {
+  "definition": "infernal_choice0",
+  "x": 21,
+  "y": -974
+ },
+ "infernal_3_choice1": {
+  "definition": "infernal_choice1",
+  "x": -21,
+  "y": -974
+ },
+ "infernal_capstone": {
+  "definition": "infernal_capstone",
+  "x": 0,
+  "y": -1008
+ },
+ "voidwalker_0_trunk0": {
+  "definition": "voidwalker_trunk",
+  "x": 48,
+  "y": 28
+ },
+ "voidwalker_0_trunk1": {
+  "definition": "voidwalker_trunk",
+  "x": 78,
+  "y": 45
+ },
+ "voidwalker_0_a0": {
+  "definition": "voidwalker_lane_a",
+  "x": 90,
+  "y": 91
+ },
+ "voidwalker_0_a1": {
+  "definition": "voidwalker_lane_a",
+  "x": 120,
+  "y": 108
+ },
+ "voidwalker_0_a2": {
+  "definition": "voidwalker_lane_a",
+  "x": 149,
+  "y": 125
+ },
+ "voidwalker_0_a3": {
+  "definition": "voidwalker_lane_a",
+  "x": 179,
+  "y": 142
+ },
+ "voidwalker_0_b0": {
+  "definition": "voidwalker_lane_b",
+  "x": 124,
+  "y": 33
+ },
+ "voidwalker_0_b1": {
+  "definition": "voidwalker_lane_b",
+  "x": 154,
+  "y": 50
+ },
+ "voidwalker_0_b2": {
+  "definition": "voidwalker_lane_b",
+  "x": 183,
+  "y": 67
+ },
+ "voidwalker_0_b3": {
+  "definition": "voidwalker_lane_b",
+  "x": 213,
+  "y": 84
+ },
+ "voidwalker_0_side0": {
+  "definition": "voidwalker_side",
+  "x": 103,
+  "y": 138
+ },
+ "voidwalker_0_side1": {
+  "definition": "voidwalker_side",
+  "x": 132,
+  "y": 155
+ },
+ "voidwalker_0_side2": {
+  "definition": "voidwalker_gem",
+  "x": 162,
+  "y": 172
+ },
+ "voidwalker_0_choice0": {
+  "definition": "voidwalker_choice0",
+  "x": 215,
+  "y": 148
+ },
+ "voidwalker_0_choice1": {
+  "definition": "voidwalker_choice1",
+  "x": 236,
+  "y": 112
+ },
+ "voidwalker_1_trunk0": {
+  "definition": "voidwalker_trunk",
+  "x": 255,
+  "y": 147
+ },
+ "voidwalker_1_trunk1": {
+  "definition": "voidwalker_trunk",
+  "x": 284,
+  "y": 164
+ },
+ "voidwalker_1_a0": {
+  "definition": "voidwalker_lane_a",
+  "x": 297,
+  "y": 210
+ },
+ "voidwalker_1_a1": {
+  "definition": "voidwalker_lane_a",
+  "x": 326,
+  "y": 227
+ },
+ "voidwalker_1_a2": {
+  "definition": "voidwalker_lane_a",
+  "x": 355,
+  "y": 244
+ },
+ "voidwalker_1_a3": {
+  "definition": "voidwalker_lane_a",
+  "x": 385,
+  "y": 261
+ },
+ "voidwalker_1_b0": {
+  "definition": "voidwalker_lane_b",
+  "x": 331,
+  "y": 152
+ },
+ "voidwalker_1_b1": {
+  "definition": "voidwalker_lane_b",
+  "x": 360,
+  "y": 169
+ },
+ "voidwalker_1_b2": {
+  "definition": "voidwalker_lane_b",
+  "x": 389,
+  "y": 186
+ },
+ "voidwalker_1_b3": {
+  "definition": "voidwalker_lane_b",
+  "x": 419,
+  "y": 203
+ },
+ "voidwalker_1_side0": {
+  "definition": "voidwalker_side",
+  "x": 377,
+  "y": 139
+ },
+ "voidwalker_1_side1": {
+  "definition": "voidwalker_side",
+  "x": 406,
+  "y": 156
+ },
+ "voidwalker_1_side2": {
+  "definition": "voidwalker_gem",
+  "x": 436,
+  "y": 173
+ },
+ "voidwalker_1_choice0": {
+  "definition": "voidwalker_choice0",
+  "x": 421,
+  "y": 267
+ },
+ "voidwalker_1_choice1": {
+  "definition": "voidwalker_choice1",
+  "x": 442,
+  "y": 231
+ },
+ "voidwalker_2_trunk0": {
+  "definition": "voidwalker_trunk",
+  "x": 461,
+  "y": 266
+ },
+ "voidwalker_2_trunk1": {
+  "definition": "voidwalker_trunk",
+  "x": 490,
+  "y": 283
+ },
+ "voidwalker_2_a0": {
+  "definition": "voidwalker_lane_a",
+  "x": 503,
+  "y": 329
+ },
+ "voidwalker_2_a1": {
+  "definition": "voidwalker_lane_a",
+  "x": 532,
+  "y": 346
+ },
+ "voidwalker_2_a2": {
+  "definition": "voidwalker_lane_a",
+  "x": 562,
+  "y": 363
+ },
+ "voidwalker_2_a3": {
+  "definition": "voidwalker_lane_a",
+  "x": 591,
+  "y": 380
+ },
+ "voidwalker_2_b0": {
+  "definition": "voidwalker_lane_b",
+  "x": 537,
+  "y": 271
+ },
+ "voidwalker_2_b1": {
+  "definition": "voidwalker_lane_b",
+  "x": 566,
+  "y": 288
+ },
+ "voidwalker_2_b2": {
+  "definition": "voidwalker_lane_b",
+  "x": 596,
+  "y": 305
+ },
+ "voidwalker_2_b3": {
+  "definition": "voidwalker_lane_b",
+  "x": 625,
+  "y": 322
+ },
+ "voidwalker_2_side0": {
+  "definition": "voidwalker_side",
+  "x": 515,
+  "y": 376
+ },
+ "voidwalker_2_side1": {
+  "definition": "voidwalker_side",
+  "x": 545,
+  "y": 393
+ },
+ "voidwalker_2_side2": {
+  "definition": "voidwalker_gem",
+  "x": 574,
+  "y": 410
+ },
+ "voidwalker_2_choice0": {
+  "definition": "voidwalker_choice0",
+  "x": 627,
+  "y": 386
+ },
+ "voidwalker_2_choice1": {
+  "definition": "voidwalker_choice1",
+  "x": 648,
+  "y": 350
+ },
+ "voidwalker_3_trunk0": {
+  "definition": "voidwalker_trunk",
+  "x": 667,
+  "y": 385
+ },
+ "voidwalker_3_trunk1": {
+  "definition": "voidwalker_trunk",
+  "x": 696,
+  "y": 402
+ },
+ "voidwalker_3_a0": {
+  "definition": "voidwalker_lane_a",
+  "x": 709,
+  "y": 448
+ },
+ "voidwalker_3_a1": {
+  "definition": "voidwalker_lane_a",
+  "x": 738,
+  "y": 465
+ },
+ "voidwalker_3_a2": {
+  "definition": "voidwalker_lane_a",
+  "x": 768,
+  "y": 482
+ },
+ "voidwalker_3_a3": {
+  "definition": "voidwalker_lane_a",
+  "x": 797,
+  "y": 499
+ },
+ "voidwalker_3_b0": {
+  "definition": "voidwalker_lane_b",
+  "x": 743,
+  "y": 390
+ },
+ "voidwalker_3_b1": {
+  "definition": "voidwalker_lane_b",
+  "x": 772,
+  "y": 407
+ },
+ "voidwalker_3_b2": {
+  "definition": "voidwalker_lane_b",
+  "x": 802,
+  "y": 424
+ },
+ "voidwalker_3_b3": {
+  "definition": "voidwalker_lane_b",
+  "x": 831,
+  "y": 441
+ },
+ "voidwalker_3_side0": {
+  "definition": "voidwalker_side",
+  "x": 789,
+  "y": 377
+ },
+ "voidwalker_3_side1": {
+  "definition": "voidwalker_side",
+  "x": 819,
+  "y": 394
+ },
+ "voidwalker_3_side2": {
+  "definition": "voidwalker_gem",
+  "x": 848,
+  "y": 411
+ },
+ "voidwalker_3_choice0": {
+  "definition": "voidwalker_choice0",
+  "x": 833,
+  "y": 505
+ },
+ "voidwalker_3_choice1": {
+  "definition": "voidwalker_choice1",
+  "x": 854,
+  "y": 469
+ },
+ "voidwalker_capstone": {
+  "definition": "voidwalker_capstone",
+  "x": 873,
+  "y": 504
+ },
+ "conqueror_0_trunk0": {
+  "definition": "conqueror_trunk",
+  "x": -48,
+  "y": 28
+ },
+ "conqueror_0_trunk1": {
+  "definition": "conqueror_trunk",
+  "x": -78,
+  "y": 45
+ },
+ "conqueror_0_a0": {
+  "definition": "conqueror_lane_a",
+  "x": -124,
+  "y": 33
+ },
+ "conqueror_0_a1": {
+  "definition": "conqueror_lane_a",
+  "x": -154,
+  "y": 50
+ },
+ "conqueror_0_a2": {
+  "definition": "conqueror_lane_a",
+  "x": -183,
+  "y": 67
+ },
+ "conqueror_0_a3": {
+  "definition": "conqueror_lane_a",
+  "x": -213,
+  "y": 84
+ },
+ "conqueror_0_b0": {
+  "definition": "conqueror_lane_b",
+  "x": -90,
+  "y": 91
+ },
+ "conqueror_0_b1": {
+  "definition": "conqueror_lane_b",
+  "x": -120,
+  "y": 108
+ },
+ "conqueror_0_b2": {
+  "definition": "conqueror_lane_b",
+  "x": -149,
+  "y": 125
+ },
+ "conqueror_0_b3": {
+  "definition": "conqueror_lane_b",
+  "x": -179,
+  "y": 142
+ },
+ "conqueror_0_side0": {
+  "definition": "conqueror_side",
+  "x": -171,
+  "y": 20
+ },
+ "conqueror_0_side1": {
+  "definition": "conqueror_side",
+  "x": -200,
+  "y": 37
+ },
+ "conqueror_0_side2": {
+  "definition": "conqueror_gem",
+  "x": -230,
+  "y": 54
+ },
+ "conqueror_0_choice0": {
+  "definition": "conqueror_choice0",
+  "x": -236,
+  "y": 112
+ },
+ "conqueror_0_choice1": {
+  "definition": "conqueror_choice1",
+  "x": -215,
+  "y": 148
+ },
+ "conqueror_1_trunk0": {
+  "definition": "conqueror_trunk",
+  "x": -255,
+  "y": 147
+ },
+ "conqueror_1_trunk1": {
+  "definition": "conqueror_trunk",
+  "x": -284,
+  "y": 164
+ },
+ "conqueror_1_a0": {
+  "definition": "conqueror_lane_a",
+  "x": -331,
+  "y": 152
+ },
+ "conqueror_1_a1": {
+  "definition": "conqueror_lane_a",
+  "x": -360,
+  "y": 169
+ },
+ "conqueror_1_a2": {
+  "definition": "conqueror_lane_a",
+  "x": -389,
+  "y": 186
+ },
+ "conqueror_1_a3": {
+  "definition": "conqueror_lane_a",
+  "x": -419,
+  "y": 203
+ },
+ "conqueror_1_b0": {
+  "definition": "conqueror_lane_b",
+  "x": -297,
+  "y": 210
+ },
+ "conqueror_1_b1": {
+  "definition": "conqueror_lane_b",
+  "x": -326,
+  "y": 227
+ },
+ "conqueror_1_b2": {
+  "definition": "conqueror_lane_b",
+  "x": -355,
+  "y": 244
+ },
+ "conqueror_1_b3": {
+  "definition": "conqueror_lane_b",
+  "x": -385,
+  "y": 261
+ },
+ "conqueror_1_side0": {
+  "definition": "conqueror_side",
+  "x": -309,
+  "y": 257
+ },
+ "conqueror_1_side1": {
+  "definition": "conqueror_side",
+  "x": -338,
+  "y": 274
+ },
+ "conqueror_1_side2": {
+  "definition": "conqueror_gem",
+  "x": -368,
+  "y": 291
+ },
+ "conqueror_1_choice0": {
+  "definition": "conqueror_choice0",
+  "x": -442,
+  "y": 231
+ },
+ "conqueror_1_choice1": {
+  "definition": "conqueror_choice1",
+  "x": -421,
+  "y": 267
+ },
+ "conqueror_2_trunk0": {
+  "definition": "conqueror_trunk",
+  "x": -461,
+  "y": 266
+ },
+ "conqueror_2_trunk1": {
+  "definition": "conqueror_trunk",
+  "x": -490,
+  "y": 283
+ },
+ "conqueror_2_a0": {
+  "definition": "conqueror_lane_a",
+  "x": -537,
+  "y": 271
+ },
+ "conqueror_2_a1": {
+  "definition": "conqueror_lane_a",
+  "x": -566,
+  "y": 288
+ },
+ "conqueror_2_a2": {
+  "definition": "conqueror_lane_a",
+  "x": -596,
+  "y": 305
+ },
+ "conqueror_2_a3": {
+  "definition": "conqueror_lane_a",
+  "x": -625,
+  "y": 322
+ },
+ "conqueror_2_b0": {
+  "definition": "conqueror_lane_b",
+  "x": -503,
+  "y": 329
+ },
+ "conqueror_2_b1": {
+  "definition": "conqueror_lane_b",
+  "x": -532,
+  "y": 346
+ },
+ "conqueror_2_b2": {
+  "definition": "conqueror_lane_b",
+  "x": -562,
+  "y": 363
+ },
+ "conqueror_2_b3": {
+  "definition": "conqueror_lane_b",
+  "x": -591,
+  "y": 380
+ },
+ "conqueror_2_side0": {
+  "definition": "conqueror_side",
+  "x": -583,
+  "y": 258
+ },
+ "conqueror_2_side1": {
+  "definition": "conqueror_side",
+  "x": -613,
+  "y": 275
+ },
+ "conqueror_2_side2": {
+  "definition": "conqueror_gem",
+  "x": -642,
+  "y": 292
+ },
+ "conqueror_2_choice0": {
+  "definition": "conqueror_choice0",
+  "x": -648,
+  "y": 350
+ },
+ "conqueror_2_choice1": {
+  "definition": "conqueror_choice1",
+  "x": -627,
+  "y": 386
+ },
+ "conqueror_3_trunk0": {
+  "definition": "conqueror_trunk",
+  "x": -667,
+  "y": 385
+ },
+ "conqueror_3_trunk1": {
+  "definition": "conqueror_trunk",
+  "x": -696,
+  "y": 402
+ },
+ "conqueror_3_a0": {
+  "definition": "conqueror_lane_a",
+  "x": -743,
+  "y": 390
+ },
+ "conqueror_3_a1": {
+  "definition": "conqueror_lane_a",
+  "x": -772,
+  "y": 407
+ },
+ "conqueror_3_a2": {
+  "definition": "conqueror_lane_a",
+  "x": -802,
+  "y": 424
+ },
+ "conqueror_3_a3": {
+  "definition": "conqueror_lane_a",
+  "x": -831,
+  "y": 441
+ },
+ "conqueror_3_b0": {
+  "definition": "conqueror_lane_b",
+  "x": -709,
+  "y": 448
+ },
+ "conqueror_3_b1": {
+  "definition": "conqueror_lane_b",
+  "x": -738,
+  "y": 465
+ },
+ "conqueror_3_b2": {
+  "definition": "conqueror_lane_b",
+  "x": -768,
+  "y": 482
+ },
+ "conqueror_3_b3": {
+  "definition": "conqueror_lane_b",
+  "x": -797,
+  "y": 499
+ },
+ "conqueror_3_side0": {
+  "definition": "conqueror_side",
+  "x": -721,
+  "y": 495
+ },
+ "conqueror_3_side1": {
+  "definition": "conqueror_side",
+  "x": -751,
+  "y": 512
+ },
+ "conqueror_3_side2": {
+  "definition": "conqueror_gem",
+  "x": -780,
+  "y": 529
+ },
+ "conqueror_3_choice0": {
+  "definition": "conqueror_choice0",
+  "x": -854,
+  "y": 469
+ },
+ "conqueror_3_choice1": {
+  "definition": "conqueror_choice1",
+  "x": -833,
+  "y": 505
+ },
+ "conqueror_capstone": {
+  "definition": "conqueror_capstone",
+  "x": -873,
+  "y": 504
+ }
+}

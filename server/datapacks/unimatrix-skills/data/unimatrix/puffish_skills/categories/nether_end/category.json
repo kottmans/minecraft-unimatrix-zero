@@ -1,0 +1,12 @@
+{
+ "title": "Nether & End",
+ "description": "Survive fire, falls and what lives beyond the portals.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:end_portal_frame"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/end.png",
+ "unlocked_by_default": true
+}

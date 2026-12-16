@@ -1,0 +1,923 @@
+{
+ "root": {
+  "definition": "root",
+  "x": 0,
+  "y": 0,
+  "root": true
+ },
+ "harvest_0_trunk0": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -56
+ },
+ "harvest_0_trunk1": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -90
+ },
+ "harvest_0_a0": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -124
+ },
+ "harvest_0_a1": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -158
+ },
+ "harvest_0_a2": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -192
+ },
+ "harvest_0_a3": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -226
+ },
+ "harvest_0_b0": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -124
+ },
+ "harvest_0_b1": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -158
+ },
+ "harvest_0_b2": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -192
+ },
+ "harvest_0_b3": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -226
+ },
+ "harvest_0_side0": {
+  "definition": "harvest_side",
+  "x": 68,
+  "y": -158
+ },
+ "harvest_0_side1": {
+  "definition": "harvest_side",
+  "x": 68,
+  "y": -192
+ },
+ "harvest_0_side2": {
+  "definition": "harvest_gem",
+  "x": 68,
+  "y": -226
+ },
+ "harvest_0_choice0": {
+  "definition": "harvest_choice0",
+  "x": 21,
+  "y": -260
+ },
+ "harvest_0_choice1": {
+  "definition": "harvest_choice1",
+  "x": -21,
+  "y": -260
+ },
+ "harvest_1_trunk0": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -294
+ },
+ "harvest_1_trunk1": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -328
+ },
+ "harvest_1_a0": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -362
+ },
+ "harvest_1_a1": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -396
+ },
+ "harvest_1_a2": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -430
+ },
+ "harvest_1_a3": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -464
+ },
+ "harvest_1_b0": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -362
+ },
+ "harvest_1_b1": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -396
+ },
+ "harvest_1_b2": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -430
+ },
+ "harvest_1_b3": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -464
+ },
+ "harvest_1_side0": {
+  "definition": "harvest_side",
+  "x": -68,
+  "y": -396
+ },
+ "harvest_1_side1": {
+  "definition": "harvest_side",
+  "x": -68,
+  "y": -430
+ },
+ "harvest_1_side2": {
+  "definition": "harvest_gem",
+  "x": -68,
+  "y": -464
+ },
+ "harvest_1_choice0": {
+  "definition": "harvest_choice0",
+  "x": 21,
+  "y": -498
+ },
+ "harvest_1_choice1": {
+  "definition": "harvest_choice1",
+  "x": -21,
+  "y": -498
+ },
+ "harvest_2_trunk0": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -532
+ },
+ "harvest_2_trunk1": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -566
+ },
+ "harvest_2_a0": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -600
+ },
+ "harvest_2_a1": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -634
+ },
+ "harvest_2_a2": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -668
+ },
+ "harvest_2_a3": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -702
+ },
+ "harvest_2_b0": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -600
+ },
+ "harvest_2_b1": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -634
+ },
+ "harvest_2_b2": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -668
+ },
+ "harvest_2_b3": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -702
+ },
+ "harvest_2_side0": {
+  "definition": "harvest_side",
+  "x": 68,
+  "y": -634
+ },
+ "harvest_2_side1": {
+  "definition": "harvest_side",
+  "x": 68,
+  "y": -668
+ },
+ "harvest_2_side2": {
+  "definition": "harvest_gem",
+  "x": 68,
+  "y": -702
+ },
+ "harvest_2_choice0": {
+  "definition": "harvest_choice0",
+  "x": 21,
+  "y": -736
+ },
+ "harvest_2_choice1": {
+  "definition": "harvest_choice1",
+  "x": -21,
+  "y": -736
+ },
+ "harvest_3_trunk0": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -770
+ },
+ "harvest_3_trunk1": {
+  "definition": "harvest_trunk",
+  "x": 0,
+  "y": -804
+ },
+ "harvest_3_a0": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -838
+ },
+ "harvest_3_a1": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -872
+ },
+ "harvest_3_a2": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -906
+ },
+ "harvest_3_a3": {
+  "definition": "harvest_lane_a",
+  "x": 34,
+  "y": -940
+ },
+ "harvest_3_b0": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -838
+ },
+ "harvest_3_b1": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -872
+ },
+ "harvest_3_b2": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -906
+ },
+ "harvest_3_b3": {
+  "definition": "harvest_lane_b",
+  "x": -34,
+  "y": -940
+ },
+ "harvest_3_side0": {
+  "definition": "harvest_side",
+  "x": -68,
+  "y": -872
+ },
+ "harvest_3_side1": {
+  "definition": "harvest_side",
+  "x": -68,
+  "y": -906
+ },
+ "harvest_3_side2": {
+  "definition": "harvest_gem",
+  "x": -68,
+  "y": -940
+ },
+ "harvest_3_choice0": {
+  "definition": "harvest_choice0",
+  "x": 21,
+  "y": -974
+ },
+ "harvest_3_choice1": {
+  "definition": "harvest_choice1",
+  "x": -21,
+  "y": -974
+ },
+ "harvest_capstone": {
+  "definition": "harvest_capstone",
+  "x": 0,
+  "y": -1008
+ },
+ "nourishment_0_trunk0": {
+  "definition": "nourishment_trunk",
+  "x": 48,
+  "y": 28
+ },
+ "nourishment_0_trunk1": {
+  "definition": "nourishment_trunk",
+  "x": 78,
+  "y": 45
+ },
+ "nourishment_0_a0": {
+  "definition": "nourishment_lane_a",
+  "x": 90,
+  "y": 91
+ },
+ "nourishment_0_a1": {
+  "definition": "nourishment_lane_a",
+  "x": 120,
+  "y": 108
+ },
+ "nourishment_0_a2": {
+  "definition": "nourishment_lane_a",
+  "x": 149,
+  "y": 125
+ },
+ "nourishment_0_a3": {
+  "definition": "nourishment_lane_a",
+  "x": 179,
+  "y": 142
+ },
+ "nourishment_0_b0": {
+  "definition": "nourishment_lane_b",
+  "x": 124,
+  "y": 33
+ },
+ "nourishment_0_b1": {
+  "definition": "nourishment_lane_b",
+  "x": 154,
+  "y": 50
+ },
+ "nourishment_0_b2": {
+  "definition": "nourishment_lane_b",
+  "x": 183,
+  "y": 67
+ },
+ "nourishment_0_b3": {
+  "definition": "nourishment_lane_b",
+  "x": 213,
+  "y": 84
+ },
+ "nourishment_0_side0": {
+  "definition": "nourishment_side",
+  "x": 103,
+  "y": 138
+ },
+ "nourishment_0_side1": {
+  "definition": "nourishment_side",
+  "x": 132,
+  "y": 155
+ },
+ "nourishment_0_side2": {
+  "definition": "nourishment_gem",
+  "x": 162,
+  "y": 172
+ },
+ "nourishment_0_choice0": {
+  "definition": "nourishment_choice0",
+  "x": 215,
+  "y": 148
+ },
+ "nourishment_0_choice1": {
+  "definition": "nourishment_choice1",
+  "x": 236,
+  "y": 112
+ },
+ "nourishment_1_trunk0": {
+  "definition": "nourishment_trunk",
+  "x": 255,
+  "y": 147
+ },
+ "nourishment_1_trunk1": {
+  "definition": "nourishment_trunk",
+  "x": 284,
+  "y": 164
+ },
+ "nourishment_1_a0": {
+  "definition": "nourishment_lane_a",
+  "x": 297,
+  "y": 210
+ },
+ "nourishment_1_a1": {
+  "definition": "nourishment_lane_a",
+  "x": 326,
+  "y": 227
+ },
+ "nourishment_1_a2": {
+  "definition": "nourishment_lane_a",
+  "x": 355,
+  "y": 244
+ },
+ "nourishment_1_a3": {
+  "definition": "nourishment_lane_a",
+  "x": 385,
+  "y": 261
+ },
+ "nourishment_1_b0": {
+  "definition": "nourishment_lane_b",
+  "x": 331,
+  "y": 152
+ },
+ "nourishment_1_b1": {
+  "definition": "nourishment_lane_b",
+  "x": 360,
+  "y": 169
+ },
+ "nourishment_1_b2": {
+  "definition": "nourishment_lane_b",
+  "x": 389,
+  "y": 186
+ },
+ "nourishment_1_b3": {
+  "definition": "nourishment_lane_b",
+  "x": 419,
+  "y": 203
+ },
+ "nourishment_1_side0": {
+  "definition": "nourishment_side",
+  "x": 377,
+  "y": 139
+ },
+ "nourishment_1_side1": {
+  "definition": "nourishment_side",
+  "x": 406,
+  "y": 156
+ },
+ "nourishment_1_side2": {
+  "definition": "nourishment_gem",
+  "x": 436,
+  "y": 173
+ },
+ "nourishment_1_choice0": {
+  "definition": "nourishment_choice0",
+  "x": 421,
+  "y": 267
+ },
+ "nourishment_1_choice1": {
+  "definition": "nourishment_choice1",
+  "x": 442,
+  "y": 231
+ },
+ "nourishment_2_trunk0": {
+  "definition": "nourishment_trunk",
+  "x": 461,
+  "y": 266
+ },
+ "nourishment_2_trunk1": {
+  "definition": "nourishment_trunk",
+  "x": 490,
+  "y": 283
+ },
+ "nourishment_2_a0": {
+  "definition": "nourishment_lane_a",
+  "x": 503,
+  "y": 329
+ },
+ "nourishment_2_a1": {
+  "definition": "nourishment_lane_a",
+  "x": 532,
+  "y": 346
+ },
+ "nourishment_2_a2": {
+  "definition": "nourishment_lane_a",
+  "x": 562,
+  "y": 363
+ },
+ "nourishment_2_a3": {
+  "definition": "nourishment_lane_a",
+  "x": 591,
+  "y": 380
+ },
+ "nourishment_2_b0": {
+  "definition": "nourishment_lane_b",
+  "x": 537,
+  "y": 271
+ },
+ "nourishment_2_b1": {
+  "definition": "nourishment_lane_b",
+  "x": 566,
+  "y": 288
+ },
+ "nourishment_2_b2": {
+  "definition": "nourishment_lane_b",
+  "x": 596,
+  "y": 305
+ },
+ "nourishment_2_b3": {
+  "definition": "nourishment_lane_b",
+  "x": 625,
+  "y": 322
+ },
+ "nourishment_2_side0": {
+  "definition": "nourishment_side",
+  "x": 515,
+  "y": 376
+ },
+ "nourishment_2_side1": {
+  "definition": "nourishment_side",
+  "x": 545,
+  "y": 393
+ },
+ "nourishment_2_side2": {
+  "definition": "nourishment_gem",
+  "x": 574,
+  "y": 410
+ },
+ "nourishment_2_choice0": {
+  "definition": "nourishment_choice0",
+  "x": 627,
+  "y": 386
+ },
+ "nourishment_2_choice1": {
+  "definition": "nourishment_choice1",
+  "x": 648,
+  "y": 350
+ },
+ "nourishment_3_trunk0": {
+  "definition": "nourishment_trunk",
+  "x": 667,
+  "y": 385
+ },
+ "nourishment_3_trunk1": {
+  "definition": "nourishment_trunk",
+  "x": 696,
+  "y": 402
+ },
+ "nourishment_3_a0": {
+  "definition": "nourishment_lane_a",
+  "x": 709,
+  "y": 448
+ },
+ "nourishment_3_a1": {
+  "definition": "nourishment_lane_a",
+  "x": 738,
+  "y": 465
+ },
+ "nourishment_3_a2": {
+  "definition": "nourishment_lane_a",
+  "x": 768,
+  "y": 482
+ },
+ "nourishment_3_a3": {
+  "definition": "nourishment_lane_a",
+  "x": 797,
+  "y": 499
+ },
+ "nourishment_3_b0": {
+  "definition": "nourishment_lane_b",
+  "x": 743,
+  "y": 390
+ },
+ "nourishment_3_b1": {
+  "definition": "nourishment_lane_b",
+  "x": 772,
+  "y": 407
+ },
+ "nourishment_3_b2": {
+  "definition": "nourishment_lane_b",
+  "x": 802,
+  "y": 424
+ },
+ "nourishment_3_b3": {
+  "definition": "nourishment_lane_b",
+  "x": 831,
+  "y": 441
+ },
+ "nourishment_3_side0": {
+  "definition": "nourishment_side",
+  "x": 789,
+  "y": 377
+ },
+ "nourishment_3_side1": {
+  "definition": "nourishment_side",
+  "x": 819,
+  "y": 394
+ },
+ "nourishment_3_side2": {
+  "definition": "nourishment_gem",
+  "x": 848,
+  "y": 411
+ },
+ "nourishment_3_choice0": {
+  "definition": "nourishment_choice0",
+  "x": 833,
+  "y": 505
+ },
+ "nourishment_3_choice1": {
+  "definition": "nourishment_choice1",
+  "x": 854,
+  "y": 469
+ },
+ "nourishment_capstone": {
+  "definition": "nourishment_capstone",
+  "x": 873,
+  "y": 504
+ },
+ "vigour_0_trunk0": {
+  "definition": "vigour_trunk",
+  "x": -48,
+  "y": 28
+ },
+ "vigour_0_trunk1": {
+  "definition": "vigour_trunk",
+  "x": -78,
+  "y": 45
+ },
+ "vigour_0_a0": {
+  "definition": "vigour_lane_a",
+  "x": -124,
+  "y": 33
+ },
+ "vigour_0_a1": {
+  "definition": "vigour_lane_a",
+  "x": -154,
+  "y": 50
+ },
+ "vigour_0_a2": {
+  "definition": "vigour_lane_a",
+  "x": -183,
+  "y": 67
+ },
+ "vigour_0_a3": {
+  "definition": "vigour_lane_a",
+  "x": -213,
+  "y": 84
+ },
+ "vigour_0_b0": {
+  "definition": "vigour_lane_b",
+  "x": -90,
+  "y": 91
+ },
+ "vigour_0_b1": {
+  "definition": "vigour_lane_b",
+  "x": -120,
+  "y": 108
+ },
+ "vigour_0_b2": {
+  "definition": "vigour_lane_b",
+  "x": -149,
+  "y": 125
+ },
+ "vigour_0_b3": {
+  "definition": "vigour_lane_b",
+  "x": -179,
+  "y": 142
+ },
+ "vigour_0_side0": {
+  "definition": "vigour_side",
+  "x": -171,
+  "y": 20
+ },
+ "vigour_0_side1": {
+  "definition": "vigour_side",
+  "x": -200,
+  "y": 37
+ },
+ "vigour_0_side2": {
+  "definition": "vigour_gem",
+  "x": -230,
+  "y": 54
+ },
+ "vigour_0_choice0": {
+  "definition": "vigour_choice0",
+  "x": -236,
+  "y": 112
+ },
+ "vigour_0_choice1": {
+  "definition": "vigour_choice1",
+  "x": -215,
+  "y": 148
+ },
+ "vigour_1_trunk0": {
+  "definition": "vigour_trunk",
+  "x": -255,
+  "y": 147
+ },
+ "vigour_1_trunk1": {
+  "definition": "vigour_trunk",
+  "x": -284,
+  "y": 164
+ },
+ "vigour_1_a0": {
+  "definition": "vigour_lane_a",
+  "x": -331,
+  "y": 152
+ },
+ "vigour_1_a1": {
+  "definition": "vigour_lane_a",
+  "x": -360,
+  "y": 169
+ },
+ "vigour_1_a2": {
+  "definition": "vigour_lane_a",
+  "x": -389,
+  "y": 186
+ },
+ "vigour_1_a3": {
+  "definition": "vigour_lane_a",
+  "x": -419,
+  "y": 203
+ },
+ "vigour_1_b0": {
+  "definition": "vigour_lane_b",
+  "x": -297,
+  "y": 210
+ },
+ "vigour_1_b1": {
+  "definition": "vigour_lane_b",
+  "x": -326,
+  "y": 227
+ },
+ "vigour_1_b2": {
+  "definition": "vigour_lane_b",
+  "x": -355,
+  "y": 244
+ },
+ "vigour_1_b3": {
+  "definition": "vigour_lane_b",
+  "x": -385,
+  "y": 261
+ },
+ "vigour_1_side0": {
+  "definition": "vigour_side",
+  "x": -309,
+  "y": 257
+ },
+ "vigour_1_side1": {
+  "definition": "vigour_side",
+  "x": -338,
+  "y": 274
+ },
+ "vigour_1_side2": {
+  "definition": "vigour_gem",
+  "x": -368,
+  "y": 291
+ },
+ "vigour_1_choice0": {
+  "definition": "vigour_choice0",
+  "x": -442,
+  "y": 231
+ },
+ "vigour_1_choice1": {
+  "definition": "vigour_choice1",
+  "x": -421,
+  "y": 267
+ },
+ "vigour_2_trunk0": {
+  "definition": "vigour_trunk",
+  "x": -461,
+  "y": 266
+ },
+ "vigour_2_trunk1": {
+  "definition": "vigour_trunk",
+  "x": -490,
+  "y": 283
+ },
+ "vigour_2_a0": {
+  "definition": "vigour_lane_a",
+  "x": -537,
+  "y": 271
+ },
+ "vigour_2_a1": {
+  "definition": "vigour_lane_a",
+  "x": -566,
+  "y": 288
+ },
+ "vigour_2_a2": {
+  "definition": "vigour_lane_a",
+  "x": -596,
+  "y": 305
+ },
+ "vigour_2_a3": {
+  "definition": "vigour_lane_a",
+  "x": -625,
+  "y": 322
+ },
+ "vigour_2_b0": {
+  "definition": "vigour_lane_b",
+  "x": -503,
+  "y": 329
+ },
+ "vigour_2_b1": {
+  "definition": "vigour_lane_b",
+  "x": -532,
+  "y": 346
+ },
+ "vigour_2_b2": {
+  "definition": "vigour_lane_b",
+  "x": -562,
+  "y": 363
+ },
+ "vigour_2_b3": {
+  "definition": "vigour_lane_b",
+  "x": -591,
+  "y": 380
+ },
+ "vigour_2_side0": {
+  "definition": "vigour_side",
+  "x": -583,
+  "y": 258
+ },
+ "vigour_2_side1": {
+  "definition": "vigour_side",
+  "x": -613,
+  "y": 275
+ },
+ "vigour_2_side2": {
+  "definition": "vigour_gem",
+  "x": -642,
+  "y": 292
+ },
+ "vigour_2_choice0": {
+  "definition": "vigour_choice0",
+  "x": -648,
+  "y": 350
+ },
+ "vigour_2_choice1": {
+  "definition": "vigour_choice1",
+  "x": -627,
+  "y": 386
+ },
+ "vigour_3_trunk0": {
+  "definition": "vigour_trunk",
+  "x": -667,
+  "y": 385
+ },
+ "vigour_3_trunk1": {
+  "definition": "vigour_trunk",
+  "x": -696,
+  "y": 402
+ },
+ "vigour_3_a0": {
+  "definition": "vigour_lane_a",
+  "x": -743,
+  "y": 390
+ },
+ "vigour_3_a1": {
+  "definition": "vigour_lane_a",
+  "x": -772,
+  "y": 407
+ },
+ "vigour_3_a2": {
+  "definition": "vigour_lane_a",
+  "x": -802,
+  "y": 424
+ },
+ "vigour_3_a3": {
+  "definition": "vigour_lane_a",
+  "x": -831,
+  "y": 441
+ },
+ "vigour_3_b0": {
+  "definition": "vigour_lane_b",
+  "x": -709,
+  "y": 448
+ },
+ "vigour_3_b1": {
+  "definition": "vigour_lane_b",
+  "x": -738,
+  "y": 465
+ },
+ "vigour_3_b2": {
+  "definition": "vigour_lane_b",
+  "x": -768,
+  "y": 482
+ },
+ "vigour_3_b3": {
+  "definition": "vigour_lane_b",
+  "x": -797,
+  "y": 499
+ },
+ "vigour_3_side0": {
+  "definition": "vigour_side",
+  "x": -721,
+  "y": 495
+ },
+ "vigour_3_side1": {
+  "definition": "vigour_side",
+  "x": -751,
+  "y": 512
+ },
+ "vigour_3_side2": {
+  "definition": "vigour_gem",
+  "x": -780,
+  "y": 529
+ },
+ "vigour_3_choice0": {
+  "definition": "vigour_choice0",
+  "x": -854,
+  "y": 469
+ },
+ "vigour_3_choice1": {
+  "definition": "vigour_choice1",
+  "x": -833,
+  "y": 505
+ },
+ "vigour_capstone": {
+  "definition": "vigour_capstone",
+  "x": -873,
+  "y": 504
+ }
+}

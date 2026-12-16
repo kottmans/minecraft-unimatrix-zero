@@ -1,0 +1,12 @@
+{
+ "title": "Alchemy",
+ "description": "Resist magic, wield it, and recover from it.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:brewing_stand"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/nether.png",
+ "unlocked_by_default": true
+}

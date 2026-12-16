@@ -1,0 +1,92 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(6000 + 55.732 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:criterion",
+   "data": {
+    "criterion": {
+     "trigger": "minecraft:bred_animals"
+    },
+    "experience": "800"
+   }
+  },
+  {
+   "type": "puffish_skills:criterion",
+   "data": {
+    "criterion": {
+     "trigger": "minecraft:tame_animal"
+    },
+    "experience": "4000"
+   }
+  },
+  {
+   "type": "puffish_skills:increase_stat",
+   "data": {
+    "variables": {
+     "amount": {
+      "operations": [
+       {
+        "type": "get_increase_amount"
+       }
+      ]
+     },
+     "ride": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.horse_one_cm"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "ride",
+      "expression": "min(amount / 20, 1)"
+     }
+    ]
+   }
+  },
+  {
+   "type": "puffish_skills:kill_entity",
+   "data": {
+    "variables": {
+     "orbs": {
+      "operations": [
+       {
+        "type": "get_dropped_experience"
+       }
+      ]
+     },
+     "health": {
+      "operations": [
+       {
+        "type": "get_killed_living_entity"
+       },
+       {
+        "type": "get_max_health"
+       }
+      ]
+     }
+    },
+    "experience": "(orbs + health / 20) * 60",
+    "tamed": "only",
+    "anti_farming": {
+     "limit_per_chunk": 15,
+     "reset_after_seconds": 300
+    }
+   }
+  }
+ ]
+}

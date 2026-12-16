@@ -1,0 +1,701 @@
+{
+ "root": {
+  "title": "Digger",
+  "description": "+2% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stone_shovel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "speed_trunk": {
+  "title": "Scoop",
+  "description": "+0.8% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_shovel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "speed_lane_a": {
+  "title": "Shift",
+  "description": "+0.8% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:dirt"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "speed_lane_b": {
+  "title": "Leverage",
+  "description": "+0.15% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stick"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.0015,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "speed_side": {
+  "title": "Clean Cut",
+  "description": "+0.8% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:flint"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "speed_gem": {
+  "title": "Earthmover",
+  "description": "+3% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_shovel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "speed_choice0": {
+  "title": "Spadework",
+  "description": "+4% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:diamond_shovel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "speed_choice1": {
+  "title": "Trencher",
+  "description": "+0.6% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:coarse_dirt"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "speed_capstone": {
+  "title": "Excavator",
+  "description": "You work faster with a shovel in hand.\n+5% shovel speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:netherite_shovel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:shovel_speed",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.excavator"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "treasure_trunk": {
+  "title": "Hunch",
+  "description": "+0.02 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:rabbit_foot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.02,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "treasure_lane_a": {
+  "title": "Sift",
+  "description": "+0.006 Fortune",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:gravel"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fortune",
+     "value": 0.006,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "treasure_lane_b": {
+  "title": "Old Coin",
+  "description": "+0.02 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:gold_nugget"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.02,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "treasure_side": {
+  "title": "Study",
+  "description": "+0.2% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:book"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "treasure_gem": {
+  "title": "Archaeologist",
+  "description": "+0.06 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:brush"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.06,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "treasure_choice0": {
+  "title": "Fine Sieve",
+  "description": "+0.03 Fortune",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:suspicious_sand"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fortune",
+     "value": 0.03,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "treasure_choice1": {
+  "title": "Charm",
+  "description": "+0.08 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:gold_ingot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.08,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "treasure_capstone": {
+  "title": "Treasure Hunter",
+  "description": "Fortune favours you: much better luck with loot and catches.\n+1 luck\n+0.1 Fortune",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:decorated_pot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 1,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fortune",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "footwork_trunk": {
+  "title": "Stride",
+  "description": "+0.2% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:leather_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "footwork_lane_a": {
+  "title": "Dash",
+  "description": "+0.2% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:sugar"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "footwork_lane_b": {
+  "title": "Wind",
+  "description": "+0.5% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bread"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "footwork_side": {
+  "title": "Mud Boots",
+  "description": "+2% speed on slow ground",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:mud"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_efficiency",
+     "value": 0.02,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "footwork_gem": {
+  "title": "Runner",
+  "description": "+0.6% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "footwork_choice0": {
+  "title": "Sprinter",
+  "description": "+0.8% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_boots"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "footwork_choice1": {
+  "title": "Plodder",
+  "description": "+2% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_porkchop"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "footwork_capstone": {
+  "title": "Trailbreaker",
+  "description": "Soul sand and honey no longer slow you down.\n+2% sprint speed\n+100% speed on slow ground",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:soul_sand"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:movement_efficiency",
+     "value": 1.0,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ }
+}

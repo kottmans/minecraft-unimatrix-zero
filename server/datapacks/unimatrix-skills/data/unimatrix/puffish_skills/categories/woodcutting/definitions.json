@@ -1,0 +1,697 @@
+{
+ "root": {
+  "title": "Woodsman",
+  "description": "+2% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stone_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "lumberjack_trunk": {
+  "title": "Chop",
+  "description": "+0.8% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "lumberjack_lane_a": {
+  "title": "Notch",
+  "description": "+0.8% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:oak_log"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "lumberjack_lane_b": {
+  "title": "Pace",
+  "description": "+0.5% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bread"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "lumberjack_side": {
+  "title": "Sharp Edge",
+  "description": "+0.8% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:flint"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.008,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "lumberjack_gem": {
+  "title": "Timber",
+  "description": "+3% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stripped_oak_log"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "lumberjack_choice0": {
+  "title": "Forester",
+  "description": "+4% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:diamond_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "lumberjack_choice1": {
+  "title": "Packed Lunch",
+  "description": "+2% stamina",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cooked_beef"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:stamina",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "lumberjack_capstone": {
+  "title": "Feller",
+  "description": "You work faster with an axe in hand.\n+5% axe speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:netherite_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_speed",
+     "value": 0.05,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.feller"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "axe_fighting_trunk": {
+  "title": "Swing",
+  "description": "+0.3% axe damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_damage",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "axe_fighting_lane_a": {
+  "title": "Follow Through",
+  "description": "+0.3% axe damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stick"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_damage",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "axe_fighting_lane_b": {
+  "title": "Splinter",
+  "description": "+0.4% of the target's armour ignored",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:oak_planks"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:armor_shred",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "axe_fighting_side": {
+  "title": "Wedge",
+  "description": "+0.3% of the target's toughness ignored",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_nugget"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:toughness_shred",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "axe_fighting_gem": {
+  "title": "Woodsplitter",
+  "description": "+0.75% axe damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:diamond_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_damage",
+     "value": 0.0075,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "axe_fighting_choice0": {
+  "title": "Hatchetman",
+  "description": "+1% axe damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:golden_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_damage",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "axe_fighting_choice1": {
+  "title": "Pry",
+  "description": "+1.5% of the target's armour ignored",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_bars"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:armor_shred",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "axe_fighting_capstone": {
+  "title": "Lumber Lord",
+  "description": "Kills with an axe give two extra hearts for ten seconds.\n+2% axe damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:netherite_axe"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:axe_damage",
+     "value": 0.02,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.lumber_lord"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "canopy_trunk": {
+  "title": "Spring",
+  "description": "+0.4% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:oak_sapling"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "canopy_lane_a": {
+  "title": "Branch Hop",
+  "description": "+0.4% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:oak_leaves"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "canopy_lane_b": {
+  "title": "Leaf Fall",
+  "description": "+0.3% shorter falls",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:dried_kelp"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:fall_reduction",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "canopy_side": {
+  "title": "Bark Grip",
+  "description": "+0.08 blocks of safe fall",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:vine"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:safe_fall_distance",
+     "value": 0.08,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "canopy_gem": {
+  "title": "Treetop",
+  "description": "+0.2 blocks of safe fall",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bee_nest"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:safe_fall_distance",
+     "value": 0.2,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "canopy_choice0": {
+  "title": "Squirrel",
+  "description": "+1.5% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:pale_oak_sapling"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "canopy_choice1": {
+  "title": "Dasher",
+  "description": "+0.5% sprint speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:sugar"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:sprinting_speed",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "canopy_capstone": {
+  "title": "Canopy Runner",
+  "description": "Sneak in mid-air to float down.\n+3% jump height",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:feather"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:jump",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.canopy_runner"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ }
+}

@@ -1,0 +1,691 @@
+{
+ "root": {
+  "title": "Apprentice",
+  "description": "-1% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:crafting_table"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "smithing_trunk": {
+  "title": "Temper",
+  "description": "-0.4% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_ingot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "smithing_lane_a": {
+  "title": "Quench",
+  "description": "-0.4% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:water_bucket"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "smithing_lane_b": {
+  "title": "Rivets",
+  "description": "+0.04 armour",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_nugget"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:armor",
+     "value": 0.04,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "smithing_side": {
+  "title": "Polish",
+  "description": "-0.3% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:flint"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "smithing_gem": {
+  "title": "Blacksmith",
+  "description": "-1% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:smithing_table"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "smithing_choice0": {
+  "title": "Forge Fire",
+  "description": "-1.5% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:blast_furnace"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "smithing_choice1": {
+  "title": "Layered Steel",
+  "description": "+0.15 armour toughness",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_chestplate"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:armor_toughness",
+     "value": 0.15,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "smithing_capstone": {
+  "title": "Master Smith",
+  "description": "The tool or weapon in your hand slowly repairs itself.\n-5% anvil cost",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:netherite_ingot"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:repair_cost",
+     "value": -0.05,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.master_smith"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "enchanting_trunk": {
+  "title": "Study",
+  "description": "+0.4% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:book"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "enchanting_lane_a": {
+  "title": "Glyphs",
+  "description": "+0.4% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:lapis_lazuli"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.004,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "enchanting_lane_b": {
+  "title": "Spark",
+  "description": "+0.2% magic damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:blaze_powder"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:magic_damage",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "enchanting_side": {
+  "title": "Notes",
+  "description": "+0.3% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:writable_book"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "enchanting_gem": {
+  "title": "Scholar",
+  "description": "+1% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bookshelf"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "enchanting_choice0": {
+  "title": "Librarian",
+  "description": "+1.5% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:lectern"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "enchanting_choice1": {
+  "title": "Channelling",
+  "description": "+0.6% magic damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:amethyst_shard"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:magic_damage",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "enchanting_capstone": {
+  "title": "Archivist",
+  "description": "Each time you enchant something, you get one level back.\n+4% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:enchanting_table"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.04,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.archivist"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "tinkering_trunk": {
+  "title": "Handy",
+  "description": "+0.2% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:crafting_table"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "tinkering_lane_a": {
+  "title": "Knack",
+  "description": "+0.2% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:redstone"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "tinkering_lane_b": {
+  "title": "Tongs",
+  "description": "+0.01 blocks of reach",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:shears"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:block_interaction_range",
+     "value": 0.01,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "tinkering_side": {
+  "title": "Practice",
+  "description": "+0.2% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:clay_ball"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.002,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "tinkering_gem": {
+  "title": "Artisan",
+  "description": "+0.5% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:crafter"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.005,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "tinkering_choice0": {
+  "title": "Machinist",
+  "description": "+0.6% block breaking speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:piston"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:breaking_speed",
+     "value": 0.006,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "tinkering_choice1": {
+  "title": "Extension",
+  "description": "+0.04 blocks of reach",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:lightning_rod"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:block_interaction_range",
+     "value": 0.04,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "tinkering_capstone": {
+  "title": "Engineer",
+  "description": "You can build and reach from most of a block further away.\n+0.75 blocks of reach",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:observer"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:block_interaction_range",
+     "value": 0.75,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ }
+}

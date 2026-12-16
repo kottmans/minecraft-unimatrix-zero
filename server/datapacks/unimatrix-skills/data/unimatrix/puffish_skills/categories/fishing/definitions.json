@@ -1,0 +1,697 @@
+{
+ "root": {
+  "title": "Angler",
+  "description": "+0.1 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:fishing_rod"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "angling_trunk": {
+  "title": "Patience",
+  "description": "+0.03 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:clock"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.03,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "angling_lane_a": {
+  "title": "Bait",
+  "description": "+0.025 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:spider_eye"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.025,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "angling_lane_b": {
+  "title": "Tall Tale",
+  "description": "+0.3% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:writable_book"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "angling_side": {
+  "title": "Lure",
+  "description": "+0.025 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:feather"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.025,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "angling_gem": {
+  "title": "Lucky Line",
+  "description": "+0.08 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:string"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.08,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "angling_choice0": {
+  "title": "Big Fish",
+  "description": "+0.12 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:salmon"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.12,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "angling_choice1": {
+  "title": "Storyteller",
+  "description": "+1.5% experience from orbs",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:experience_bottle"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:experience",
+     "value": 0.015,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "angling_capstone": {
+  "title": "Master Angler",
+  "description": "One catch in ten brings up a treasure as well.\n+0.3 luck",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:tropical_fish"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:luck",
+     "value": 0.3,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.master_angler"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "diving_trunk": {
+  "title": "Lungs",
+  "description": "+0.04 breath",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:turtle_scute"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:oxygen_bonus",
+     "value": 0.04,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "diving_lane_a": {
+  "title": "Deep Breath",
+  "description": "+0.04 breath",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:pufferfish"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:oxygen_bonus",
+     "value": 0.04,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "diving_lane_b": {
+  "title": "Strokes",
+  "description": "+0.8% speed in water",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:kelp"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:water_movement_efficiency",
+     "value": 0.008,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "diving_side": {
+  "title": "Pressure",
+  "description": "+0.004 underwater mining speed",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:prismarine_shard"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:submerged_mining_speed",
+     "value": 0.004,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "diving_gem": {
+  "title": "Freediver",
+  "description": "+0.15 breath",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:turtle_helmet"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:oxygen_bonus",
+     "value": 0.15,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "diving_choice0": {
+  "title": "Bubble",
+  "description": "+0.2 breath",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:bubble_coral"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:oxygen_bonus",
+     "value": 0.2,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "diving_choice1": {
+  "title": "Flippers",
+  "description": "+3% speed in water",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:ink_sac"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:water_movement_efficiency",
+     "value": 0.03,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "diving_capstone": {
+  "title": "Merfolk",
+  "description": "You breathe underwater.\n+5% speed in water",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:nautilus_shell"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:water_movement_efficiency",
+     "value": 0.05,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.merfolk"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ },
+ "seafaring_trunk": {
+  "title": "Harpoon",
+  "description": "+0.3% trident damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:trident"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:trident_damage",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "seafaring_lane_a": {
+  "title": "Spear Arm",
+  "description": "+0.3% trident damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:stick"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:trident_damage",
+     "value": 0.003,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "seafaring_lane_b": {
+  "title": "Salt Skin",
+  "description": "+0.15% projectile resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:dried_kelp_block"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:ranged_resistance",
+     "value": 0.0015,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "seafaring_side": {
+  "title": "Sea Legs",
+  "description": "+0.3% knockback resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:oak_boat"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "task"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:knockback_resistance",
+     "value": 0.003,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "seafaring_gem": {
+  "title": "Whaler",
+  "description": "+0.75% trident damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:cod"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:trident_damage",
+     "value": 0.0075,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "seafaring_choice0": {
+  "title": "Barbed",
+  "description": "+1% trident damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_nugget"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:trident_damage",
+     "value": 0.01,
+     "operation": "multiply_base"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "seafaring_choice1": {
+  "title": "Anchor",
+  "description": "+0.8% knockback resistance",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:iron_chain"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "minecraft:knockback_resistance",
+     "value": 0.008,
+     "operation": "addition"
+    }
+   }
+  ],
+  "cost": 2,
+  "size": 1.15
+ },
+ "seafaring_capstone": {
+  "title": "Leviathan",
+  "description": "Water protects you: less damage while you are in it.\n+3% trident damage",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "minecraft:heart_of_the_sea"
+   }
+  },
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_attributes:trident_damage",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   },
+   {
+    "type": "puffish_skills:tag",
+    "data": {
+     "tag": "unimatrix.leviathan"
+    }
+   }
+  ],
+  "cost": 3,
+  "size": 1.3,
+  "required_spent_points": 48
+ }
+}

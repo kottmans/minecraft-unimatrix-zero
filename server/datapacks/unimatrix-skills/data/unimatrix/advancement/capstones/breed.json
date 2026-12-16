@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "event": {
+   "trigger": "minecraft:bred_animals"
+  }
+ },
+ "rewards": {
+  "function": "unimatrix:capstones/on_breed"
+ }
+}

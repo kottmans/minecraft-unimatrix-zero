@@ -1,0 +1,12 @@
+{
+ "title": "Woodcutting",
+ "description": "Fell trees faster, fight with the axe, and move like a squirrel.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:iron_axe"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png",
+ "unlocked_by_default": true
+}

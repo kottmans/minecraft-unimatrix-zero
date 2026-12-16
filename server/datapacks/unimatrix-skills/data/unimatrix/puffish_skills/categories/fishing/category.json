@@ -1,0 +1,12 @@
+{
+ "title": "Fishing",
+ "description": "Better catches and a life on the water.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:fishing_rod"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png",
+ "unlocked_by_default": true
+}

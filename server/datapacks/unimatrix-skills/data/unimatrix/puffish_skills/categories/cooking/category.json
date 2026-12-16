@@ -1,0 +1,12 @@
+{
+ "title": "Cooking",
+ "description": "Meals that heal more and keep you standing.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:cooked_beef"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png",
+ "unlocked_by_default": true
+}

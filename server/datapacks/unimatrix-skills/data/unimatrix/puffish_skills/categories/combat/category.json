@@ -1,0 +1,12 @@
+{
+ "title": "Combat",
+ "description": "General fighting: damage, critical hits, dodging and defence, with a branch for each kind of weapon.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "minecraft:diamond_sword"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/adventure.png",
+ "unlocked_by_default": true
+}

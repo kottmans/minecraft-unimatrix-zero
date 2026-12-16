@@ -85,6 +85,16 @@ Evidence (Java Flight Recorder, share of the game's main thread): ImmersiveVFX 1
 
 Blocks placed on slabs with Slabbed disappear where the world is kept. A game without Slabbed cannot join a server with it, so the server changes before the stable selector moves.
 
+## T-029 — Skill trees of our own
+
+Status: Approved to publish (maintainer, 2026-12-15) | Priority: Medium | Risk: Medium | Depends on: T-025
+
+Scope: replace Default Skill Trees with 12 generated trees ([SKILL_TREES](docs/SKILL_TREES.md)): 2,647 skills, 1,610 points, about 910 hours by estimate. Upgrades are small and frequent, noticeable but not game-breaking; trees have forks, crossroads and one special ability per capstone. Critical hits, rolls and evasion are included; spell power is left to the class trees.
+
+Evidence: offline tests pass (reachability, exclusions, pacing, stat limits, no free points, every capstone tag has a function). On a local test server the data pack loaded without errors, and capstone functions and predicates ran on test mobs and blocks.
+
+Not tested: any of it with a real player, including earning points, pacing, how the trees look, and the sneaking, gliding and hoe capstones. Tune from play.
+
 ## T-021 — Client display issues
 
 Status: Proposed (logged 2026-12-14) | Priority: Low | Risk: Low | Depends on: T-017, T-019

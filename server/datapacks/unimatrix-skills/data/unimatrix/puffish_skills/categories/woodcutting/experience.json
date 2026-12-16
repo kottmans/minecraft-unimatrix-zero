@@ -1,0 +1,37 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(300 + 2.7866 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:mine_block",
+   "data": {
+    "variables": {
+     "log": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#minecraft:logs"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "log",
+      "expression": "2"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(130 + 1.20753 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:fish_item",
+   "data": {
+    "variables": {
+     "fish": {
+      "operations": [
+       {
+        "type": "get_fished_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "item": "#minecraft:fishes"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "fish",
+      "expression": "10"
+     },
+     {
+      "condition": "!fish",
+      "expression": "8"
+     }
+    ]
+   }
+  }
+ ]
+}

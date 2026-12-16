@@ -1,0 +1,20 @@
+{
+ "values": [
+  {
+   "id": "minecraft:fermented_spider_eye",
+   "required": false
+  },
+  {
+   "id": "minecraft:glistering_melon_slice",
+   "required": false
+  },
+  {
+   "id": "minecraft:magma_cream",
+   "required": false
+  },
+  {
+   "id": "minecraft:golden_carrot",
+   "required": false
+  }
+ ]
+}

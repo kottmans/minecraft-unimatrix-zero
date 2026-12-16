@@ -1,0 +1,20 @@
+{
+ "criteria": {
+  "event": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "killing_blow": {
+     "tags": [
+      {
+       "id": "#c:is_magic",
+       "expected": true
+      }
+     ]
+    }
+   }
+  }
+ },
+ "rewards": {
+  "function": "unimatrix:capstones/on_kill_with_magic"
+ }
+}

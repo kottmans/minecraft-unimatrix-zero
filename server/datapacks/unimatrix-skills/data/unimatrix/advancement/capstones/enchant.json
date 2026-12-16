@@ -1,0 +1,10 @@
+{
+ "criteria": {
+  "event": {
+   "trigger": "minecraft:enchanted_item"
+  }
+ },
+ "rewards": {
+  "function": "unimatrix:capstones/on_enchant"
+ }
+}

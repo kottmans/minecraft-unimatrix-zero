@@ -1,0 +1,106 @@
+{
+ "level_limit": 120,
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "round(85 + 0.653409 * level ^ 1.5)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:criterion",
+   "data": {
+    "criterion": {
+     "trigger": "minecraft:consume_item",
+     "conditions": {
+      "item": {
+       "items": "minecraft:potion",
+       "predicates": {
+        "minecraft:potion_contents": {
+         "potions": "#minecraft:tradeable"
+        }
+       }
+      }
+     }
+    },
+    "experience": "12"
+   }
+  },
+  {
+   "type": "puffish_skills:increase_stat",
+   "data": {
+    "variables": {
+     "amount": {
+      "operations": [
+       {
+        "type": "get_increase_amount"
+       }
+      ]
+     },
+     "splash": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.used:minecraft.splash_potion"
+        }
+       }
+      ]
+     },
+     "lingering": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.used:minecraft.lingering_potion"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "splash",
+      "expression": "amount * 6"
+     },
+     {
+      "condition": "lingering",
+      "expression": "amount * 10"
+     }
+    ]
+   }
+  },
+  {
+   "type": "puffish_skills:craft_item",
+   "data": {
+    "variables": {
+     "reagent": {
+      "operations": [
+       {
+        "type": "get_crafted_item_stack"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "item": "#unimatrix:alchemy/ingredients"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "reagent",
+      "expression": "6"
+     }
+    ]
+   }
+  }
+ ]
+}
