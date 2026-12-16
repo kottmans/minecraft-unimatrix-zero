@@ -11,3 +11,8 @@ hash = "5d604b01abfdfd3fbdce1f5843600ff1fe798e51487cdcd93fdcb81a3202511b5495e989
 [update.modrinth]
 mod-id = "bV68OKwf"
 version = "DNhkL2PL"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the alligator gar."

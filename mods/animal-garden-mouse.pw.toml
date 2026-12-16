@@ -11,3 +11,8 @@ hash = "40cda3c6d4f4782aa0cbca5f155a1f747e2529d7c94f0dd2a1b5627a0067dcfd06320b41
 [update.modrinth]
 mod-id = "Mm8Kzdc6"
 version = "js5z0QH2"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the mouse."

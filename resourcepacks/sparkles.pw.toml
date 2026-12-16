@@ -11,3 +11,8 @@ hash = "aff10fd922c25a2317d1186359ee9ad9ccaf8082a3e2ee9cd0aded7b0663e7801faf02ff
 [update.modrinth]
 mod-id = "HfNmMQ9E"
 version = "NdrflooY"
+
+[option]
+optional = true
+default = true
+description = "Resource pack: textures and translations for Incendium and similar mods, and biome names on minimaps."

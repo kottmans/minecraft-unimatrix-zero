@@ -11,3 +11,8 @@ mode = "metadata:curseforge"
 [update.curseforge]
 file-id = 10325261
 project-id = 1743716
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. A wind system that moves particles, mobs, foliage, signs and chimes, and adds kites, flags, pinwheels, wind vanes, an anemometer and balloons."

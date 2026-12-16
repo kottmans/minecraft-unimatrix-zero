@@ -11,3 +11,8 @@ hash = "440573d65ac6068aa6adeb4a6851a2a49d40ac86cbb15578e96eeef736fe2967cf12fc0a
 [update.modrinth]
 mod-id = "51shyZVL"
 version = "ucyxnpWe"
+
+[option]
+optional = true
+default = true
+description = "Skips drawing more hidden faces, such as inside leaves."

@@ -11,3 +11,8 @@ hash = "6908e26136de93527135ac8985e2db6908a44f4d6177caae384a435a9cc1ca5f8f9bea8c
 [update.modrinth]
 mod-id = "AANobbMI"
 version = "npJ9iftz"
+
+[option]
+optional = true
+default = true
+description = "Faster rendering engine: higher frame rates, less stutter."

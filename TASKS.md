@@ -22,13 +22,42 @@ Status: In progress (maintainer, 2026-12-15) | Priority: High | Risk: High | Dep
 
 Scope: [DEC-015](PROJECT.md#dec-015--minecraft-1211-on-neoforge): rebuild the pack for Minecraft 1.21.1 and NeoForge 21.1.268 as version 4.0.0 on a new world. The 26.3 release `a553e7e` is pushed but not deployed; the live server and the stable selector stay on 26.3 (`9cde509`) until 4.0.0 is ready. The 26.3 test files, containers and Prism instances on Spock were deleted at the maintainer's request.
 
-Mods: of the 182 entries in `a553e7e`, 157 have a 1.21.1 NeoForge build. BetterEnd (New Dawn), Farmer's Delight, My Nether's Delight, Beautify, ModernFix and the accessory slots (Curios) change to their NeoForge counterparts. Dropped: Wilder Wild, Village Quest, RpgDifficulty, Nameplate, DragonLoot, Biome Strongholds, World Alive, 3D Maps, Wet Sand and Ripple. Added at the maintainer's request: Vanilla Backport (with Platform), MCA: Quests, When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and Jacaranda 1.2.0 (beta, used without its companion Punchy). Eight players-only extras are optional (DEC-014).
+Mods: of the 182 entries in `a553e7e`, 157 have a 1.21.1 NeoForge build. BetterEnd (New Dawn), Farmer's Delight, My Nether's Delight, Beautify, ModernFix and the accessory slots (Curios) change to their NeoForge counterparts. Dropped: Wilder Wild, Village Quest, RpgDifficulty, Nameplate, DragonLoot, Biome Strongholds, World Alive, 3D Maps, Wet Sand and Ripple. Added at the maintainer's request: Vanilla Backport (with Platform), MCA: Quests, When Dungeons Arise, its Seven Seas add-on, Sky Whale Ship, Sunken Spires and Jacaranda 1.2.0 (beta, used without its companion Punchy). Players can switch off any mod (DEC-014). Added on 2026-12-16 at the maintainer's request: Shippy Ships, Moog's Mineshafts Reimagined, Moog's Bountiful Structures, Ember's Castles And Keeps, Streams Reflowing, Scorched, Iron's Spells 'n Spellbooks, L_Ender's Cataclysm, Cataclysm: Spellbooks, Archaion, Gliders, ATi Structures and Towers of the Wild Modded, with their libraries.
 
 Converted: launcher template, player package, staging tool (NeoForge metadata, `/neoforge mods`), world generation and skill tree data packs, server settings. New: `unimatrix-fixes` repairs 11 Beautify loot tables written in a pre-1.21 format. WorldWeaver ignores other world types unless `force_default_world_preset` is `false`.
 
 Evidence, 2026-12-15 on Spock: 51 offline tests pass. `stage` verified 160 server JARs (138 both, 22 server only). The boot test (image tag `java21`, 4 GB heap, `unimatrix:spaced`, all three data packs) started, restarted and restarted offline with every check passing: 210 mod files loaded, the skill trees loaded without errors, the End's biome sizes are 448, and Beautify's loot errors are gone. Structures from the four added structure mods generate. Remaining log errors are minor: BCLib's level check on a new world and four advancements whose parents are missing. The player package builds identically twice from one commit; it has not been imported into Prism, and the game has not been started.
 
 Remaining: start the game, measure frame rates and try the skill trees with a real player; build and test the player package; production steps ([OPERATIONS](docs/OPERATIONS.md#96-moving-production-to-400)); create `launcher/stable-1.21.1.txt`; release. Later: capture other server settings worth changing, and consider geographic difficulty (REQ-004) now that RpgDifficulty is gone.
+
+## T-031 — Magic skill tree and balanced boosts
+
+Status: Idea (maintainer, 2026-12-16: keep it as an idea, the skill trees need special attention) | Priority: Medium | Risk: Medium | Depends on: T-030
+
+Goal: casters progress as fighters do, with Iron's Spells 'n Spellbooks and the RPG Series treated alike. Maintainer's wishes so far: maxed-out trees give every fighting style a similar boost, about 45% overall; our own trees rather than premade ones are under discussion; players could specialize in one magic system or the other. Nothing is decided or built, and building needs a new approval.
+
+Proposed design:
+
+- A 13th tree, Magic, earning points by casting spells from either system. An early fork locks one of two paths: Spellbooks (Iron's: fire, ice, holy, ender; mana, mana regeneration, cooldowns) or Runes (RPG Series: fire, frost, healing, arcane; casting speed, critical spells).
+- About 45% in the chosen path and 29% in the other. The 29% is today's magic damage from Crafting and Alchemy, which works for both systems.
+- The same slow pace as the other trees: about 70 to 90 hours.
+
+Today's totals for a player with every point: melee 28% plus sword 36%, axe 46%, trident 47% or mace 33%; ranged 27% plus 15% arrow speed; magic 29%. Critical hits add 7% chance and 28% damage. To reach 45%, swords, axes, tridents and maces go down and ranged goes up. First find out how the mods combine these boosts: whether general and weapon damage add or multiply, and whether Iron's and Spell Power's own stats multiply with Pufferfish's.
+
+Building blocks:
+
+- Iron's casts: [Pufferfish's Unofficial Additions](https://modrinth.com/mod/pufferfishs-unofficial-additions) (MIT, server only, 2.2.8 for 1.21.1) adds the experience source `pufferfish_unofficial_additions:spell_casting` with mana cost, rarity, level and school. It fires on every tick of a continuous spell.
+- RPG Series casts: `puffish_skills:criterion` with the trigger `spell_engine:spell_cast`.
+- Stats: `irons_spellbooks:` `max_mana`, `mana_regen`, `cooldown_reduction`, `cast_time_reduction` and `<school>_spell_power`; `spell_power:` `fire`, `frost`, `arcane`, `healing` and its haste and critical stats.
+- The RPG Series already has its own class tree (Skill Tree, at most 13 points), which mostly changes spells and adds about 1% per stat skill. Iron's has nothing similar.
+
+Looked at and not chosen:
+
+- [Iron's Magic Trees Bridge](https://www.curseforge.com/minecraft/mc-mods/irons-magic-trees-bridge): made for its author's modpack. It has no trees, gives experience only to that pack's two trees, and blocks some fire spells until they are unlocked there.
+- [Iron's Spells 'n Spellbooks Dynamic Skill Trees](https://modrinth.com/mod/irons-spells-n-spellbooks-dynamic-skill-trees) (MIT): four finished trees for Iron's only, with up to 44% spell power plus 20% for a main school, on top of our own boosts.
+- [Pufferfish's Skills: Iron's Spellbooks Compat](https://www.curseforge.com/minecraft/mc-mods/irons-spellbooks-x-pufferfishs-skills): can lock spells behind skills or grant a spell as a skill. It could serve capstones later.
+
+Related ideas: recipes that swap spare runes and Iron's materials; Iron's wizards dropping runes and Iron's scrolls in other mods' dungeons; Spell Power's enchantments also strengthening Iron's spells, which works against specializing; RPG Series robes giving Iron's power, which may be too strong. One shared mana bar would need a custom mod.
 
 ## T-021 — Client display issues
 

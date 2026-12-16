@@ -11,3 +11,8 @@ hash = "dc4a76eacc44b17c444368fdf012c5b06cd9f88463f562cc1d275e2b4e8e15b5f141373f
 [update.modrinth]
 mod-id = "6FtRfnLg"
 version = "Zj604q5O"
+
+[option]
+optional = true
+default = true
+description = "Elytra flight like a flight simulator: roll, pitch and yaw."

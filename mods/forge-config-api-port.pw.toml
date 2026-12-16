@@ -11,3 +11,8 @@ hash = "902825abb4e46c070d12a1197af640894eb45ac29bfe5547162d6d3fc1a24fad9bb59dd4
 [update.modrinth]
 mod-id = "ohNO6lps"
 version = "tWlsPKJI"
+
+[option]
+optional = true
+default = true
+description = "Library: No mod here requires it; shared settings files."

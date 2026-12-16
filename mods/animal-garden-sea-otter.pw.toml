@@ -11,3 +11,8 @@ hash = "aa0c490c7d456bb45be2b484f6f4c8d1def7a41c9f258de04a1bdeab1c0dd80db3d9ed01
 [update.modrinth]
 mod-id = "PFr3jBbA"
 version = "Oo6zhzrW"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the sea otter."

@@ -11,3 +11,8 @@ hash = "4b01b1f3151ebd3e4b64b03de366574265e66c6e962c48c9c3906ce84c71b2e9da468673
 [update.modrinth]
 mod-id = "S12m8Wjc"
 version = "GcBWPSAD"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds butterflies."

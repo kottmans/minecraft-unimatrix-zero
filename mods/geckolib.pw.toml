@@ -11,3 +11,8 @@ hash = "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdc
 [update.modrinth]
 mod-id = "8BmcQJ2H"
 version = "k7D9pAsm"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Icy's Better Horses, Iron's Lib, Iron's Spells 'n Spellbooks, Mielon's The Sift 2.0."

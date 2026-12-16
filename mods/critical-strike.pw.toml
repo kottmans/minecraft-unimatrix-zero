@@ -11,3 +11,8 @@ hash = "80b98158f2ad35c26890282907f0ad720fb2378539ae383ecf69e3c267a3c4cb492703e0
 [update.modrinth]
 mod-id = "ilvNBzFn"
 version = "2LZ76MSH"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Chance-based critical hits for melee and ranged attacks."

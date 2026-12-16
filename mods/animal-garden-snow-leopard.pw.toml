@@ -11,3 +11,8 @@ hash = "3955f962c3ad915cd4bdc0ee358beb182f55da73a3077abf690348bc555706eaeb02d980
 [update.modrinth]
 mod-id = "dC08F5P8"
 version = "WPVd2uIj"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the snow leopard."

@@ -11,3 +11,8 @@ hash = "c44703f57fbcee6e7ec437a6977fd9cb0326acda308660d1a4de39f7aefad02d017d8b72
 [update.modrinth]
 mod-id = "NvaiT3Fr"
 version = "xpZ6BIIW"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the harp seal."

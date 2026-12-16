@@ -11,3 +11,8 @@ hash = "052b714c54a5f34f9c187e6c58c97347affdc87c5fdcd3211ea27dab04a57cb31fec444d
 [update.modrinth]
 mod-id = "ejtycSKM"
 version = "ai0JjPsb"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the northern cardinal."

@@ -11,3 +11,8 @@ hash = "70721b55802192d678b6fb66619c6e210a49d5e829fc1951c70c27d8ed940c446979e36d
 [update.modrinth]
 mod-id = "n2fvCDlM"
 version = "StnP0RNi"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Trapdoors in every wood, plus new designs."

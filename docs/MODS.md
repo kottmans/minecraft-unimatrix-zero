@@ -7,11 +7,18 @@ before each start.
 Most mods run on both your game and the server. A few run only on one side:
 
 - *Players only* mods improve your own game (graphics, speed, menus) and are
-  not on the server. Those marked *optional* can be switched off: untick them in
-  the launcher's **Optional mods...** window, and it remembers your choice. All
-  other mods are put back at each start.
+  not on the server.
 - *Server only* mods run on the server; you see their effects without
   installing them.
+
+You can switch off any mod on your own game: untick it in the launcher's
+**Optional mods...** window, which remembers your choice. The text beside each mod
+says whether you need it to join Unimatrix Zero and which other mods need it. If
+a needed mod is off, the launcher tells you before the game starts. You can join
+without any *players only* mod, and without these: Better Nether Portals,
+Cinematic Interactions, DarkPaintings, Distant Horizons, Do a Barrel Roll,
+Dungeons and Taverns, Elytra Trims, FerriteCore, Macaw's Paintings, ModernFix,
+Rustling Leaves and Stormie's Spiders.
 
 Exact versions and download hashes are in the `mods/*.pw.toml` files. This list
 is updated with each release. Most mods come from Modrinth. Four are published
@@ -51,6 +58,8 @@ you play.
 | Runes | Craftable runes that spells use as ammunition |
 | Spell Engine | The magic system the RPG Series classes are built on |
 | Spell Power Attributes | Spell power stats, with matching effects and enchantments |
+| Iron's Spells 'n Spellbooks | A second, separate magic system: over 100 spells cast with mana from spellbooks and scrolls, with wizard enemies, two bosses and its own structures |
+| Cataclysm: Spellbooks | More spells, spellbooks and gear for Iron's Spells, themed on L_Ender's Cataclysm. In beta |
 | Better Combat | Melee combat in the style of Minecraft Dungeons: combos and weapon-specific swings |
 | Combat Roll | A dodge roll, with stats and enchantments that improve it |
 | Critical Strike | Chance-based critical hits for melee and ranged attacks |
@@ -84,6 +93,8 @@ you play.
 | Vanilla Backport | Newer Minecraft features: Pale Garden, Sulfur Caves and Dappled Forest biomes, the Happy Ghast, Copper Golem and Nautilus, spears, copper gear, shelves, cushions and more |
 | Wilder Flowers | Wildflowers, clover patches and flower garlands |
 | Countered's Terrain Slabs | Smoother terrain, with natural slabs on slopes |
+| Streams Reflowing | Streams and lakes that follow the land down to rivers and the sea, with currents that carry boats and items |
+| Scorched | Deserts and badlands with oases, new trees, sandcrawlers, and larger pyramids to explore in place of the normal desert pyramid *(server only)* |
 
 ### Nether
 
@@ -116,12 +127,18 @@ you play.
 | Epic Structures Igloo | Cozy igloos of various sizes; large ones hide an underground room *(server only)* |
 | Moog's Voyager Structures | Over a hundred vanilla-style Overworld structures to discover *(server only)* |
 | Moog's Soaring Structures | Vanilla-style floating islands full of loot, mobs and dungeons *(server only)* |
+| Moog's Mineshafts Reimagined | Replaces abandoned mineshafts with larger ones that differ by biome, plus a rare one in the Nether *(server only)* |
+| Moog's Bountiful Structures | About 150 vanilla-style structures made for the biomes of Biomes O' Plenty *(server only)* |
 | Dungeons and Taverns | Dungeons, taverns and many other structures to find while exploring, including jungle and swamp villages |
 | When Dungeons Arise | Large, dangerous dungeons and towers with matching loot *(server only)* |
 | When Dungeons Arise: Seven Seas | Ships and sea dungeons to explore *(server only)* |
 | Sky Whale Ship | Giant whale airships to board *(server only)* |
 | Sunken Spires | Underwater ruins and spires *(server only)* |
 | Grim Kingdoms: Lost Structures & Ruins | Forts, citadels and castles, with unique vanilla mobs and hidden items *(server only)* |
+| Ember's Castles And Keeps | Castles, keeps and towers held by undead, pillagers or villagers *(server only)* |
+| Archaion | The Ancient Keep: a hard fortress deep underground with its own enemies, vaults and the Last of Deepslate boss. Ancient City chests can hold a map to it |
+| ATi Structures | 56 fantasy and medieval buildings above and below ground, with custom items and stronger mobs *(server only)* |
+| Towers of the Wild Modded | Tall towers to climb, with a wooden glider and other loot in the chest at the top *(server only)* |
 
 ## Villages and villagers
 
@@ -165,6 +182,7 @@ blocks for archaeology. Bull sharks and crocodiles are dangerous.
 | Mod | What it does |
 |---|---|
 | Stormie's Spiders | Spiders really climb walls and ceilings and hunt more cleverly |
+| L_Ender's Cataclysm | Hard dungeons with boss fights in all dimensions, and powerful gear for beating them |
 
 ## Building and decoration
 
@@ -198,13 +216,13 @@ Rain and Subtle Effects); each one can be tuned or switched off from the **Mods*
 | Mod | What it does |
 |---|---|
 | Living Wind | A wind system that moves particles, mobs, foliage, signs and chimes, and adds kites, flags, pinwheels, wind vanes, an anemometer and balloons |
-| Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only, optional)* |
+| Interactive Foliage | Grass, flowers and leaves bend as players, mobs and items move through them *(players only)* |
 | Rustling Leaves | Physically simulated falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds |
-| Weather Glass | Rain drops, snow, frost and condensation on windows *(players only, optional)* |
+| Weather Glass | Rain drops, snow, frost and condensation on windows *(players only)* |
 | Subtle Effects | Many small particle details and a few sounds |
-| Particle Rain | Rain and snow drawn as particles *(players only, optional)* |
-| Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only, optional)* |
-| Jacaranda | Outlines, glows and effects on enchanted and rare items and armour. In beta *(players only, optional)* |
+| Particle Rain | Rain and snow drawn as particles *(players only)* |
+| Swinging Hanging Signs | Hanging signs swing when you walk into them *(players only)* |
+| Jacaranda | Outlines, glows and effects on enchanted and rare items and armour. In beta *(players only)* |
 | Cinematic Interactions | Crafting tables, furnaces, anvils and other workstations become hands-on, animated first-person scenes |
 
 ## Travel and gear
@@ -213,9 +231,11 @@ Rain and Subtle Effects); each one can be tuned or switched off from the **Mods*
 |---|---|
 | Icy's Better Horses | Horses become long-term companions, with better travel, progression and utility; an in-game guide book explains it |
 | Do a Barrel Roll | Elytra flight like a flight simulator: roll, pitch and yaw |
+| Gliders | Gliders from wood to netherite, for crossing land and breaking falls before you have an elytra. Heat lifts you; rain brings lightning |
 | Better Nether Portals | Build Nether portals in any shape or orientation |
+| Shippy Ships | Build and sail your own ships, from a small sailboat to a galleon, with cargo space, dyed sails and storms; bigger ships need a crew. By Caesius_Leo |
 | Elytra Trims | Armour trims, banner patterns and dyes on elytras |
-| Pulse Trims | Armour trims glow and pulse *(players only, optional)* |
+| Pulse Trims | Armour trims glow and pulse *(players only)* |
 
 ## Performance and graphics
 
@@ -242,8 +262,8 @@ Rain and Subtle Effects); each one can be tuned or switched off from the **Mods*
 
 | Mod | What it does |
 |---|---|
-| Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only, optional)* |
-| Xaero's World Map | A full-screen map of everywhere you have explored *(players only, optional)* |
+| Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only)* |
+| Xaero's World Map | A full-screen map of everywhere you have explored *(players only)* |
 | LuckPerms | Permission groups that decide who can use which commands *(server only)* |
 
 The maps can mark waypoints, but teleporting to one uses the `/tp` command,
@@ -272,34 +292,41 @@ Libraries add little or nothing on their own; other mods need them to work.
 
 | Library | Needed by |
 |---|---|
+| AAA Particles | Archaion; it also changes how lightning looks |
+| Ace's Spell Utils | Cataclysm: Spellbooks |
 | AddonsLib | Macaw's Biomes O' Plenty |
 | Anvian's Lib | Go Fish Rehooked |
 | Aquarius Libs | Most Animal Garden species |
 | Architectury API | Countered's Terrain Slabs |
 | Armor Model API | RPG Series armour (Archers, Armory, Paladins & Priests, Rogues & Warriors, Wizards) |
 | Asphodel API | Wilder Flowers |
+| AzureLib | Cataclysm: Spellbooks |
 | Balm | Cooking for Blockheads |
 | BCLib: New Dawn | BetterEnd |
 | Better Library | No mod here requires it; a small library for settings and join messages |
 | Bookshelf | DarkPaintings |
 | Bundle API | Archers |
 | Cloth Config | Better Combat, Spell Engine |
+| Common Network | Gliders |
 | Delight Lib | More Delight |
 | Forge Config API Port | No mod here requires it; shared settings files |
 | Forgified Fabric API | Do a Barrel Roll |
 | Fusion (Connected Textures) | Rechiseled |
 | Fzzy Config | Subtle Effects |
-| GeckoLib | Icy's Better Horses, Mielon's The Sift |
+| GeckoLib | Icy's Better Horses, Iron's Spells 'n Spellbooks, Mielon's The Sift |
 | GlitchCore | Biomes O' Plenty |
+| Ingenium API | Shippy Ships |
+| Iron's Lib | Iron's Spells 'n Spellbooks, Ace's Spell Utils |
 | Kotlin for Forge | Elytra Trims, Fzzy Config |
+| Lionfish API | L_Ender's Cataclysm |
 | Lithostitched | Terralith *(server only)* |
 | MidnightLib | Countered's Terrain Slabs |
 | Modefite | Wilder Flowers |
 | Modonomicon | The guide book of Icy's Better Horses |
-| Moog's Structure Lib | Moog's Voyager, Soaring, Nether and End Structures *(server only)* |
+| Moog's Structure Lib | Moog's Voyager, Soaring, Nether, End and Bountiful Structures, and Moog's Mineshafts Reimagined *(server only)* |
 | Platform | Vanilla Backport |
 | Player Animation Library | RPG Series animations |
-| playerAnimator | Better Combat, Combat Roll, Spell Engine |
+| playerAnimator | Better Combat, Combat Roll, Iron's Spells 'n Spellbooks, Spell Engine |
 | Prickle | DarkPaintings |
 | Puzzles Lib | Enchanting Infuser |
 | Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics) |
@@ -333,10 +360,28 @@ new world.
 | TerraBlender | `overworld_region_size` | `4` (`3`) | Biomes O' Plenty areas grow along with the rest; whole steps only | [`server/config/terrablender.toml`](../server/config/terrablender.toml) |
 | Nullscape | End city spacing / separation | `15` / `8` (Nullscape `26` / `18`; vanilla `20` / `11`) | About three times as many End cities | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | Moog's End Structures | Frequency, `per_mod` `mes` | `3.0` (`1.0`) | Three times as many Moog's End structures | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
+| Moog's Voyager, Bountiful and Nether Structures | Frequency, `per_mod` `mvs`, `mbs`, `mns` | `0.4`, `0.35`, `0.5` (`1.0`) | Less crowding: their many small scenes made up half of the buildings on the surface | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
+| Moog's Mineshafts Reimagined | Frequency, `per_mod` `mmr`; `per_structure` for desert, jungle and mushroom, and for dark oak, snowy and deep dark | `0.5`; `0.3` and `0.4` (`1.0`) | In those biomes the mineshafts ran into each other | [`server/config/moogs_structures.json`](../server/config/moogs_structures.json) |
 | Pufferfish's Skills | Skill trees | 12 trees of our own (none without a data pack) | Long-term progress for fighting, gathering, exploring and crafting; see [skill trees](SKILL_TREES.md) | [`server/datapacks/unimatrix-skills/`](../server/datapacks/unimatrix-skills/) |
 | Beautify! | Drops of trellises, hanging pots and lamp jars | Fixed (they drop nothing in 2.0.2) | Its files use an older format that Minecraft 1.21 rejects | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| Ember's Castles And Keeps | Biomes of its buildings | Deserts and plains added (forests only) | Its NeoForge version looks for deserts and plains under names that only Forge uses, so the Desert Tower and Villager Keep never appeared | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` (`true`) | No usage data sent | [`server/config/gofish/telemetry-config.json`](../server/config/gofish/telemetry-config.json) |
+
+### Links between mods
+
+Our own small files that make mods work together. They change neither mod.
+
+| Mods | What the link does | Without it | File |
+|---|---|---|---|
+| Terralith + Scorched | Scorched's oases, trees, cacti, wells and fewer dead bushes appear in Terralith's desert and badlands | Both mods replace the desert, badlands, wooded badlands and eroded badlands, and the game uses Terralith's version: Scorched's features are missing there | [`unimatrix-fixes`](../server/datapacks/unimatrix-fixes/data/unimatrix/neoforge/biome_modifier/scorched/) |
+| Skill trees + RPG Series + Iron's Spells + Cataclysm: Spellbooks | The Philosopher skill (Alchemy) heals you for kills with magic from any of them, and with harming potions, poison and thorns | Each mod labels its magic differently, so only RPG Series spells counted | [`magic.json`](../server/datapacks/unimatrix-skills/data/unimatrix/tags/damage_type/magic.json), from [`capstones.py`](../scripts/skills/capstones.py) |
+| Skill trees + Farmer's Delight, More Delight, My Nether's Delight | Their meals earn points in the Cooking tree | Only vanilla food would count | [`trees.py`](../scripts/skills/trees.py) |
+| Skill trees + Critical Strike, Combat Roll, Spell Engine | The Combat tree improves critical hits, dodge rolls and evasion | Those mods' stats could only come from gear | [`trees.py`](../scripts/skills/trees.py) |
+
+The magic damage and magic resistance skills already work for both RPG Series and
+Iron's Spells without a link. Ideas not built yet are in
+[T-031](../TASKS.md#t-031--magic-skill-tree-and-balanced-boosts).
 
 ### Players' defaults
 

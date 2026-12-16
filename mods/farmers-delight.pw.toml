@@ -11,3 +11,8 @@ hash = "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f
 [update.modrinth]
 mod-id = "R2OftAxM"
 version = "XTVZDOol"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. New crops, cooking stations and meals. Keep it on while any of these are on: Chef's Delight - Farmer's Delight Villagers, Delight Lib, More Delight (for Farmer's Delight), My Nether's Delight."

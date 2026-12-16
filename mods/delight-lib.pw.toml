@@ -11,3 +11,8 @@ hash = "9a383ecf80a0b221d33ce4eb13cec2f8527c9d2e8680cb2147a8d9255a6384c4cb0a8b29
 [update.modrinth]
 mod-id = "rmDY6fYt"
 version = "wCR4QGbG"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: More Delight (for Farmer's Delight)."

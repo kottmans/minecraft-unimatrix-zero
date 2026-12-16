@@ -11,3 +11,8 @@ hash = "fe83bf32a8ca5dad89c4409a0e096719c3bdbc805870fc91ea4ec969eb1869105249c72e
 [update.modrinth]
 mod-id = "LTMmsfd4"
 version = "jeBNz7gn"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the white rhinoceros."

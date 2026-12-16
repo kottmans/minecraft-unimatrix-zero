@@ -11,3 +11,8 @@ hash = "42c3f6ccb2b29f32e6c11d148dc5c2dae1e88df5571968807d089187ba765eee01b20d20
 [update.modrinth]
 mod-id = "uCdwusMi"
 version = "BoqqUsRP"
+
+[option]
+optional = true
+default = true
+description = "See much farther, using simplified distant terrain."

@@ -11,3 +11,8 @@ hash = "4521e42504e1ecc73aab95895655425eb0914ddb964b242edea77f9bf38c406d63232187
 [update.modrinth]
 mod-id = "KkHnyaL6"
 version = "sPrpmle3"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Most Animal Garden animals need it."

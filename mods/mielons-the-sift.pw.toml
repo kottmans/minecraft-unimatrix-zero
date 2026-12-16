@@ -11,3 +11,8 @@ hash = "d5f3af3a36df6ffe8b24564bf445ee61159483da474b801790a88d7b503b3b32bfe0dbfe
 [update.modrinth]
 mod-id = "j0IfTxBq"
 version = "9otZXvh5"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. A strange new dimension of ichor, sculk, ancient life and resonant souls. Blow a goat horn in the centre of an Ancient City to open the way in."

@@ -11,3 +11,8 @@ hash = "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb
 [update.modrinth]
 mod-id = "9s6osm5g"
 version = "hKRoaPL6"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Better Combat, Spell Engine."

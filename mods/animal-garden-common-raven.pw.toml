@@ -11,3 +11,8 @@ hash = "dffb56fa3a8c50c04da7b16d8e7a1ca04a5919ac6d336fdcecd2fc0dd015436e8685edde
 [update.modrinth]
 mod-id = "EzyL5Shd"
 version = "SmYhjCBN"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the common raven."

@@ -11,3 +11,8 @@ hash = "bd5456102f22224dbf15b4148963b312fcc114d8e5f646da52edba67acceba105f09aea4
 [update.modrinth]
 mod-id = "dA4X7lKe"
 version = "l37WfrVy"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the lion."

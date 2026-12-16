@@ -11,3 +11,8 @@ hash = "24f9640cc830ffc9b921f89187aaa2ee41aeb9949b36a9ab11b94313c9f4eebb94e5aa7e
 [update.modrinth]
 mod-id = "i6fiqm5y"
 version = "rh4p4ixM"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Vanilla Backport."

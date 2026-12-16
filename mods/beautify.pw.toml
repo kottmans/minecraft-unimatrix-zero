@@ -11,3 +11,8 @@ hash = "e48161fc0c3a7ef916154a9885fcae7f6666a4aa14e75b874e3f0d1b3afef6a298413a51
 [update.modrinth]
 mod-id = "9BPuv4vL"
 version = "xVfv1ket"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Vanilla-style decorations to spice up your builds."

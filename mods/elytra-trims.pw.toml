@@ -11,3 +11,8 @@ hash = "3c226988db9cf0af879c6dcc5d0fd32bdd1fedd613a005ebf1a1f13633c3f4e2afd47876
 [update.modrinth]
 mod-id = "XpzGz7KD"
 version = "mJHFiDwZ"
+
+[option]
+optional = true
+default = true
+description = "Armour trims, banner patterns and dyes on elytras."

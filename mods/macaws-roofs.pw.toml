@@ -11,3 +11,8 @@ hash = "c0e82a3d0a3ab2f2fac5fb0bdd7c7c228f084feaa816540d3d9524f341c8b108c3bb1afe
 [update.modrinth]
 mod-id = "B8jaH3P1"
 version = "jiXRXiSt"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Real roof blocks instead of stairs."

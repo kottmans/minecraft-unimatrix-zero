@@ -11,3 +11,8 @@ hash = "7473870803e6b79c9e7e9618b357a1a6c65995b970720de5c48b9a10180666d4169f1f96
 [update.modrinth]
 mod-id = "Tanquv9C"
 version = "QZd7wABw"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Macaw's blocks in Biomes O' Plenty wood types."

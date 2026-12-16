@@ -11,3 +11,8 @@ hash = "2a2eb952c4aa74d67fccaca43b01f4769d92c0695d0af1d37580ff4c777d719717c6359d
 [update.modrinth]
 mod-id = "3MKqoGuP"
 version = "WxwS7HDW"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Martial skills: silent blades and mighty blows."

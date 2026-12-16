@@ -11,3 +11,8 @@ hash = "e6a1c0de80b07f65874e2d9999ef7e98f7b5cce3c871a1bec7cbb74c693b34080563c25b
 [update.modrinth]
 mod-id = "AqaIIO6D"
 version = "WxNYN3Zh"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Archers, Armory, Arsenal, Relics."

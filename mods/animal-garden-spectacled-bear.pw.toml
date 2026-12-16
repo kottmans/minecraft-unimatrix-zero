@@ -11,3 +11,8 @@ hash = "8406e56851a0ebf9b88cbf69eac5a4059c1e82b48d673d3b93f93cbfd055c63b547455e7
 [update.modrinth]
 mod-id = "EwO3qNLH"
 version = "Z7b5VZZY"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the spectacled bear."

@@ -11,3 +11,8 @@ hash = "3477dafd47009ebee1e8be583182570088e2653680bd6a8050df0e215e896dd6c7fe874a
 [update.modrinth]
 mod-id = "PJvJUdGw"
 version = "51cccxUm"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Armour sets with distinctive designs and set bonuses."

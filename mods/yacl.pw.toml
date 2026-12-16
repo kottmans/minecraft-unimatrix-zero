@@ -11,3 +11,8 @@ hash = "583de19b927ce8050c2b7d5e60b75accc69e325e5aac85c27994c82a9dec2e4e078343fa
 [update.modrinth]
 mod-id = "1eAoo2KR"
 version = "7TVdVtxF"
+
+[option]
+optional = true
+default = true
+description = "Library: No mod here requires it; some mods use it for their settings screens."

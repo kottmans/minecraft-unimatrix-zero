@@ -11,3 +11,8 @@ hash = "0ee0f46c29f764c13c80e13ab9fb294836fbf309a967c012b5b85d6f15a9580fb56f1133
 [update.modrinth]
 mod-id = "WpQiC9rN"
 version = "TvCutWXv"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the vicuna."

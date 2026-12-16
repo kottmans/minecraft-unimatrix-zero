@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:wooded_badlands",
+  "features": [
+    "scorched:terracotta_patch",
+    "scorched:tree/badlands_dark_oak",
+    "scorched:tree/oaks_decaying_wooded",
+    "scorched:tree/tree_feature_stack_red_wooded",
+    "scorched:tree/fallen_log",
+    "scorched:tree/bush",
+    "scorched:less_dead_bushes",
+    "scorched:cactus_patch_spread"
+  ],
+  "step": "vegetal_decoration"
+}

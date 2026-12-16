@@ -11,17 +11,27 @@ new Prism instance; the 26.3 one cannot be updated.
 - Vanilla Backport: most of what Minecraft added after 1.21.1, such as the Pale
   Garden, Happy Ghast, Copper Golem and spears
 - Structures (server only): When Dungeons Arise and its Seven Seas add-on, Sky
-  Whale Ship and Sunken Spires
+  Whale Ship, Sunken Spires, Moog's Bountiful Structures, Ember's Castles And
+  Keeps, ATi Structures, Towers of the Wild Modded, and Moog's Mineshafts
+  Reimagined, which replaces the normal mineshafts
+- Iron's Spells 'n Spellbooks: a second magic system with over 100 spells, plus
+  Cataclysm: Spellbooks, which adds more
+- L_Ender's Cataclysm: hard dungeons, bosses and powerful gear
+- Archaion: the Ancient Keep, a hard fortress deep underground with a boss
+- Gliders: gliders from wood to netherite, long before an elytra
+- Streams Reflowing: streams and lakes that flow down to the sea, with currents
+- Scorched (server only): oases, new creatures and larger pyramids in deserts and
+  badlands
 - MCA: Quests: villagers give you jobs for rewards and hearts
+- Shippy Ships: build and sail ships, from a sailboat to a galleon
 - Jacaranda: outlines and glows on enchanted and rare items (players only)
 - [Twelve skill trees](docs/SKILL_TREES.md) of our own: Combat, Mining,
   Woodcutting, Excavation, Farming, Fishing, Exploration, Husbandry, Cooking,
   Crafting, Alchemy and Nether & End. They are large and slow to fill, with
   forks, crossroads and a special ability at the end of each branch
-- Eight players-only mods can be switched off in the launcher, which remembers
-  the choice: Interactive Foliage, Particle Rain, Weather Glass, Swinging
-  Hanging Signs, Pulse Trims, Jacaranda, Xaero's Minimap and Xaero's World Map.
-  The launcher waits up to 10 seconds at each start for a change
+- Any mod can be switched off in the launcher, which remembers the choice. If the
+  server needs that mod, a message says so before the game starts. The launcher
+  waits up to 10 seconds at each start for a change
 - Performance mods for players: Sodium Extra, Reese's Sodium Options, More
   Culling, Better Block Entities, BadOptimizations, Ixeris, Async Logger and
   spark; ModernFix on both sides
@@ -31,6 +41,8 @@ new Prism instance; the 26.3 one cannot be updated.
 ### Changed
 - BetterEnd is now BetterEnd: New Dawn; Farmer's Delight, My Nether's Delight and
   Beautify are the NeoForge originals; accessory slots come from Curios
+- Fewer of Moog's small scenes and mineshafts, so structures do not crowd each
+  other
 - Carried over from 3.0.0: biomes 1.75 times as wide, three times as many End
   cities and Moog's End structures
 
@@ -43,6 +55,8 @@ new Prism instance; the 26.3 one cannot be updated.
 
 ### Fixed
 - Beautify's trellises, hanging pots and lamp jars drop items
+- Ember's Castles And Keeps also builds in deserts and plains
+- Scorched's oases, trees and cacti also appear in Terralith's deserts and badlands
 
 ## [3.0.0] - Never released
 

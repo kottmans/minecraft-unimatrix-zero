@@ -11,3 +11,8 @@ hash = "21f6fa0d15c603a44468da04d5490910d706dea2553782a2f72ab516c834d37c8774d807
 [update.modrinth]
 mod-id = "2x0ULgTj"
 version = "Tj8g4uLA"
+
+[option]
+optional = true
+default = true
+description = "Library: No mod here requires it; a small library for settings and join messages."

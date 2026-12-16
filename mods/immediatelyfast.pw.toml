@@ -11,3 +11,8 @@ hash = "c115cad7b060373fc597aae08c685e2d56f173b88b792a4a2c229e222f8da293b99865e9
 [update.modrinth]
 mod-id = "5ZwdcRci"
 version = "EJzmEPZV"
+
+[option]
+optional = true
+default = true
+description = "Speeds up parts of rendering such as the HUD and text."

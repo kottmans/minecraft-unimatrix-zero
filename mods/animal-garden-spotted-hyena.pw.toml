@@ -11,3 +11,8 @@ hash = "3c991bb302b89e0cb836ec2c75f4bd0788f6a192c4b8b17a7efb577afb2b2c6b2dd08912
 [update.modrinth]
 mod-id = "xFPZRPlU"
 version = "Wqe6lH2X"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the spotted hyena."

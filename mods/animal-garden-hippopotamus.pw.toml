@@ -11,3 +11,8 @@ hash = "fae234c37bb772bd6a67c81f80a22b3254c89cb6217372a737bb6d3c587333a28709f2f8
 [update.modrinth]
 mod-id = "PbzaJXgX"
 version = "pol9Crkj"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the hippopotamus."

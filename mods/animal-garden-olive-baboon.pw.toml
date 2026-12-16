@@ -11,3 +11,8 @@ hash = "882154bcecdf6f551c8f5dd72b995074525c67230d3d71aba40e464e7d6bffcbc39319e6
 [update.modrinth]
 mod-id = "MP3x3vuY"
 version = "mZ9EurhA"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the olive baboon."

@@ -11,3 +11,8 @@ hash = "025308d0c11bd546c005a05a62f4f2eb973cc3c849423828b3c18a630e7f63d83909d524
 [update.modrinth]
 mod-id = "BDQucwF0"
 version = "O6zfkTwx"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Powerful trinkets that grant special abilities."

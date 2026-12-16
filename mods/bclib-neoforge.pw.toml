@@ -11,3 +11,8 @@ hash = "fa0e7d0699ab6c7462dcc59553604e6af3176dca00999e643954c8b8a8a186811349b2ce
 [update.modrinth]
 mod-id = "7bdKEtKC"
 version = "wuRioe9d"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: BetterEnd: New Dawn."

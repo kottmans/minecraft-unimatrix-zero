@@ -11,3 +11,8 @@ hash = "1d5e2c6e45641f6f9fb8277bc1454a3d119433dc203939cafe9a2fc30560847d2fc7e548
 [update.modrinth]
 mod-id = "B0g2vT6l"
 version = "khGc65S0"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Chisel blocks into decorative variants with connected textures."

@@ -11,3 +11,8 @@ hash = "cb181d32a45959d67329c26a8a8cb30b0a06d94f08d855555cbf9287a6acff5c5469b6ae
 [update.modrinth]
 mod-id = "7ZDSByou"
 version = "VJbMG9tO"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the platypus."

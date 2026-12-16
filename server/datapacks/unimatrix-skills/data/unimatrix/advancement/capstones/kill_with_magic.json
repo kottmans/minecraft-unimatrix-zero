@@ -6,7 +6,7 @@
     "killing_blow": {
      "tags": [
       {
-       "id": "#c:is_magic",
+       "id": "#unimatrix:magic",
        "expected": true
       }
      ]

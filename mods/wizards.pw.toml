@@ -11,3 +11,8 @@ hash = "6e093d08930e7e6582bddfb54c5d3a662d1fd2701dd7ff2d84e77b17c3258b654847778a
 [update.modrinth]
 mod-id = "NkGaQMDA"
 version = "lxbf57N2"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Arcane, fire and frost magic."

@@ -11,3 +11,8 @@ hash = "fb7ee54b0f4f9f6dca43d41cf7cfeed97d4eb475e4febc056913dab6e63423c97f99cde8
 [update.modrinth]
 mod-id = "VtctvI8d"
 version = "8JS5YNGJ"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the culpeo fox."

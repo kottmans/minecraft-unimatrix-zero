@@ -11,3 +11,8 @@ hash = "2b4ec063f5e3a99c2034c86c7a37957e88c8d63be3ae914e499ac277eaa0778ce37f1cb5
 [update.modrinth]
 mod-id = "1W98a849"
 version = "yYdZNpJS"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Villagers you can talk to, befriend, marry and start a family with. Keep it on while this is on: MCA: Quests."

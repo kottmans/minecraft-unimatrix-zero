@@ -11,3 +11,8 @@ hash = "50385b0f48082c2d6739bea46129f312a5f3467290f43e38160e5d7bcd32b0f13018a1db
 [update.modrinth]
 mod-id = "692GClaE"
 version = "xX1jwjiI"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Icy's Better Horses."

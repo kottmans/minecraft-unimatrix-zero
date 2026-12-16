@@ -11,3 +11,8 @@ hash = "5b8006be48584abe2354f94ebea066d8f128da052039adcf8bd51247c984462b7755d45d
 [update.modrinth]
 mod-id = "XvoWJaA2"
 version = "IYoY9AHA"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. The magic system the RPG Series classes are built on. Keep it on while any of these are on: Archers, Armory, Arsenal, Paladins & Priests, Relics, Rogues & Warriors, Skill Tree, Wizards."

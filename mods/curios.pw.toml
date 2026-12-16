@@ -11,3 +11,8 @@ hash = "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5
 [update.modrinth]
 mod-id = "vvuO3ImH"
 version = "8lywiRts"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Extra equipment slots for accessories such as relics. Keep it on while any of these are on: Iron's Spells 'n Spellbooks, L_Ender's Cataclysm."

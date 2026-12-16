@@ -11,3 +11,8 @@ hash = "cbf9c8445238f2cb60b5949708ff30e903f2192e54944f0401bbf62518ee451d9707909f
 [update.modrinth]
 mod-id = "FCFcFw09"
 version = "lUoRvJpE"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Extra character stats that skills can raise."

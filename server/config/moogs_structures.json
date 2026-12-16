@@ -8,9 +8,20 @@
   "frequency": {
     "universal_multiplier": 1.0,
     "per_mod": {
-      "mes": 3.0
+      "mes": 3.0,
+      "mvs": 0.4,
+      "mbs": 0.35,
+      "mns": 0.5,
+      "mmr": 0.5
     },
-    "per_structure": {}
+    "per_structure": {
+      "mmr:desert_mineshaft": 0.3,
+      "mmr:jungle_mineshaft": 0.3,
+      "mmr:mushroom_mineshaft": 0.3,
+      "mmr:dark_oak_mineshaft": 0.4,
+      "mmr:snowy_mineshaft": 0.4,
+      "mmr:deep_dark_mineshaft": 0.4
+    }
   },
   "disabled_structures": [],
   "hidden_buttons": []

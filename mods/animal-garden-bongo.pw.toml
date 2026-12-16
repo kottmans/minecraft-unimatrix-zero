@@ -11,3 +11,8 @@ hash = "0d57226a080d1a9e24ae4da77c0f62f41079121e6d4a1d8c0fcf17293824015f28c85bec
 [update.modrinth]
 mod-id = "jLcflzN8"
 version = "KMH5rMLT"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the bongo."

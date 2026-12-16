@@ -11,3 +11,8 @@ hash = "29c05b2049f2baffe371ea8e039106fb8f68854b6ff2877ff06ee78fb2e8e179eef0fc68
 [update.modrinth]
 mod-id = "PjDhruSC"
 version = "Vr94BeiF"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Class-themed skill trees that shape how you fight."

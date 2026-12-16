@@ -11,3 +11,8 @@ hash = "865467289429fb858ee7263b7947e121039272f4ba0de644d6249cd20e94d61e28ef094a
 [update.modrinth]
 mod-id = "Gj6Yce3v"
 version = "aDDjgGP6"
+
+[option]
+optional = true
+default = true
+description = "Library: shared code for other mods."

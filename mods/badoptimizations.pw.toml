@@ -11,3 +11,8 @@ hash = "f11583b69e1749893d234f48a3ef29791f87f106b484241f8ef512dc2d93e85234950f93
 [update.modrinth]
 mod-id = "g96Z4WVZ"
 version = "vMfAKInY"
+
+[option]
+optional = true
+default = true
+description = "Avoids repeated work on light, sky and fog."

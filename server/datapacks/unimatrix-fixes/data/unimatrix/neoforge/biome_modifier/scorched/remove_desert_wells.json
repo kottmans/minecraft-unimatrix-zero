@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": "minecraft:desert",
+  "features": "minecraft:desert_well",
+  "steps": "surface_structures"
+}

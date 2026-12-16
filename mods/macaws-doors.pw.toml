@@ -11,3 +11,8 @@ hash = "43ddf00be46af91c009a95392a094f05017155214c46c7980042cbcf871864dc79241649
 [update.modrinth]
 mod-id = "kNxa8z3e"
 version = "u7BRX44F"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Doors in every wood, plus western, garage, shoji and other styles."

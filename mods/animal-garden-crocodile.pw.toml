@@ -11,3 +11,8 @@ hash = "d6f0bb86677a5b8ee6f22453febc101cef4f1aec64e1cdb875126e7900e42b6b5ef2dcc8
 [update.modrinth]
 mod-id = "Gg7RMAJ0"
 version = "zZqCjgUb"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the crocodile."

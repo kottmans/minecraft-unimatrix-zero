@@ -11,3 +11,8 @@ hash = "78d4577a8e8fbb241216968475dd73f5b9e5efeb7da802b18a4e6c290e49af6cb4a5676e
 [update.modrinth]
 mod-id = "uy4Cnpcm"
 version = "1sdJl7J1"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Dark Paintings."

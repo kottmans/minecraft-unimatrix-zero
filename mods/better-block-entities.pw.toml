@@ -11,3 +11,8 @@ hash = "90ba1d14b7040342dce0d56f57ecfde92777837c31ac30124a05f80d8cba7442be823540
 [update.modrinth]
 mod-id = "ONZm0H7Y"
 version = "JgYqDEaQ"
+
+[option]
+optional = true
+default = true
+description = "Draws chests, signs, beds and similar blocks faster."

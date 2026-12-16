@@ -11,3 +11,8 @@ hash = "2f99f87e8ebfbbb19aeb3e92844e24cb0d6f88c5aadc146779963a1a3276f1212debfd74
 [update.modrinth]
 mod-id = "ePv85y52"
 version = "AoOYPAOZ"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. A new enchanting table: choose your enchantments at fair prices, without the randomness."

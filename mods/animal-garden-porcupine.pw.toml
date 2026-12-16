@@ -11,3 +11,8 @@ hash = "6e8bcc52d0412c280d5e231bd3b696aed45b806866e0594d92363777bdaa8ecb8dcab78c
 [update.modrinth]
 mod-id = "m0TRBPCH"
 version = "b2xPel7m"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the porcupine."

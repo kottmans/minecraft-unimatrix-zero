@@ -11,3 +11,8 @@ hash = "0dd07a6ca391ce00975f5b6c147cd993ce83d4ab3dde634885bc124f2d7fdfdcb6314255
 [update.modrinth]
 mod-id = "hqQqvaa4"
 version = "8tfcI2wU"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Skill trees: earn points by playing and spend them on bonuses. This pack has 12 trees of its own. Keep it on while this is on: Skill Tree."

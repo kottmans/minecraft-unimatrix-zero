@@ -64,20 +64,31 @@ Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013
 3. Check which mods on players' games depend on it; NeoForge refuses to start a game with a missing dependency.
 4. Choose: `client` for players-only effects and tools; `both` when players' games need it or work noticeably better with it; otherwise `server`. World generation, structures and data-only mods (enchantments, skill trees, loot tables) are `server`. Biome and item names for server-only mods must still reach players, for example through the Sparkles resource pack.
 5. When a mod leaves players' games, test a join from a game without it (a boot test with `--join-port`, the test server's whitelist set over its console) before publishing.
-6. Make a `client` mod that only adds visuals or a map optional ([DEC-014](../PROJECT.md#dec-014--players-choose-the-players-only-extras)), unless a required mod depends on it. Add this to its `.pw.toml`, then run `packwiz refresh`:
+6. Let players switch off every `client` and `both` mod ([DEC-014](../PROJECT.md#dec-014--players-choose-the-players-only-extras)). Add this to its `.pw.toml`, then run `packwiz refresh`:
 
    ```toml
    [option]
    optional = true
    default = true
-   description = "One sentence the player reads in the launcher."
+   description = "Needed to join Unimatrix Zero. What it does. Keep it on while this is on: Other Mod."
    ```
+
+   Start with `Needed to join Unimatrix Zero.` exactly when the server refuses players without the mod; the release selector looks for those words to warn a player who switched it off. That is the case when the mod adds entries to a registry the server syncs (blocks, items, entities, sounds, particles, attributes and so on; `/neoforge dump registry` lists them), when it has a network channel that is not optional, or when another needed mod requires it. If unsure, call it needed. `scripts/client/test_optional_mods.py` checks that every mod has the option.
 
    The installer asks once when a mod becomes optional, then shows **Optional mods...** for 10 seconds at each start. It stores the choice in the instance's `packwiz.json`. With `-g` (no window) it keeps the stored choice, or the default.
 
 ### Skill trees
 
 The trees are designed in `scripts/skills/trees.py` and their capstone abilities in `scripts/skills/capstones.py`. After a change, run `python3 scripts/skills/build_skill_trees.py` to regenerate `server/datapacks/unimatrix-skills/` and [SKILL_TREES.md](SKILL_TREES.md), then `python3 -m unittest discover -s scripts/skills`. Do not edit the generated files. `--report` prints the pacing; `LIMITS` in `trees.py` caps what one player can reach in each stat. The data pack goes into the world's `datapacks/` folder.
+
+### Linking mods
+
+Document every change that makes two or more mods work together, in the same commit: a row under [links between mods](MODS.md#links-between-mods) with what it does, what happens without it, and the file. Prefer our own data pack files that refer to the mods' content by ID; do not copy a mod's files, whose licence may forbid it.
+
+- **Which mod wins.** When two mods ship the same file, the game uses one of them whole. Do not infer which from the world: look the result up in the running server.
+- **Biome features.** Add them with `neoforge:add_features` under `data/unimatrix/neoforge/biome_modifier/`. A feature listed twice in a biome, or in a different order than in another biome, stops the server with "Feature order cycle found". Where another biome already uses a feature, place it again under an ID of our own.
+- **Damage types.** RPG Series tags its magic `c:is_magic`, Iron's Spells `neoforge:is_magic`, and Ace's Spell Utils (Cataclysm: Spellbooks) only `aces_spell_utils:*_magic`. Use `#unimatrix:magic` for all of them; `/neoforge tags minecraft:damage_type get unimatrix:magic` lists its contents.
+- **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.
 
 ### CurseForge-only mods
 

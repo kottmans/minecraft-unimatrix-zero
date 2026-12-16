@@ -11,3 +11,8 @@ hash = "cd9ca1246543ba3ac95a0db4b7d173bb092f4c0e4b8f045cba929dddbca6cb45c0ed34c7
 [update.modrinth]
 mod-id = "FxXkHaLe"
 version = "7oCw7txX"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Holy magic for protecting and healing your friends."

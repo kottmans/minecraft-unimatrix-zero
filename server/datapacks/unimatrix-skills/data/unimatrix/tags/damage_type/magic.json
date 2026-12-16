@@ -1,0 +1,24 @@
+{
+ "values": [
+  {
+   "id": "#c:is_magic",
+   "required": false
+  },
+  {
+   "id": "#neoforge:is_magic",
+   "required": false
+  },
+  {
+   "id": "#aces_spell_utils:hydro_magic",
+   "required": false
+  },
+  {
+   "id": "#aces_spell_utils:ritual_magic",
+   "required": false
+  },
+  {
+   "id": "#aces_spell_utils:technomancy_magic",
+   "required": false
+  }
+ ]
+}

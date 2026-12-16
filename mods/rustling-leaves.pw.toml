@@ -11,3 +11,8 @@ hash = "62ccf81f293d360d8e3e10eff819d001c07ffd86be86815b1e456865b7af79fb22bb9305
 [update.modrinth]
 mod-id = "Iawrz1d2"
 version = "na1uZwnr"
+
+[option]
+optional = true
+default = true
+description = "Physically simulated falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds."

@@ -11,3 +11,8 @@ hash = "bfc9e064b39443679ba9c2353ec7edabe23fb9245f62d2dc87c747c772dfc553da7c4dbb
 [update.modrinth]
 mod-id = "d83mmflQ"
 version = "Of71g6MR"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the bull shark."

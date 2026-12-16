@@ -11,3 +11,8 @@ hash = "77c78d81c14817ef51ee130c835aaf90214d92fe42f7443d7096e106d90b6ebf4800bed5
 [update.modrinth]
 mod-id = "zOJ4MhgQ"
 version = "IeADhAt4"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the meerkat."

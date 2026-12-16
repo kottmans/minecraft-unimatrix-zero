@@ -11,3 +11,8 @@ hash = "6c5b08e0cfaa4f7e6902f6f937a955850db14fc6e09bf99881ea8ff19149644972878375
 [update.modrinth]
 mod-id = "cl5ec0Qm"
 version = "7SEGJEQj"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Macaw's Biomes O' Plenty."

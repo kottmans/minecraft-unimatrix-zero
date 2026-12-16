@@ -11,3 +11,8 @@ hash = "4e6a8f9581780fd1cf7081dfaa118f7a0bb822e0cc2006ff21eaa81ad2ed78319c9f5165
 [update.modrinth]
 mod-id = "LnGMw7NO"
 version = "pBcmnQep"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the red river hog."

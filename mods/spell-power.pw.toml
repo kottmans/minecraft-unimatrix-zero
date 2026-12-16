@@ -11,3 +11,8 @@ hash = "b4f9ae2524783a2f1d4f16da73543f1073e17e7cb66a36235c4b54e74495d3b73892a342
 [update.modrinth]
 mod-id = "8ooWzSQP"
 version = "RFCD8Aio"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Spell power stats, with matching effects and enchantments. Keep it on while any of these are on: Skill Tree, Spell Engine."

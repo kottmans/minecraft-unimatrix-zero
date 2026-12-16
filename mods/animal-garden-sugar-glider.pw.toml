@@ -11,3 +11,8 @@ hash = "e218e905fc931377819e8122a329320a10d5a4d13b38aea3867c4a6b3693cdc7bc2791a0
 [update.modrinth]
 mod-id = "WktWffF9"
 version = "uHLwVY2K"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the sugar glider."

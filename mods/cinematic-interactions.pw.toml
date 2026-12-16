@@ -11,3 +11,8 @@ mode = "metadata:curseforge"
 [update.curseforge]
 file-id = 9345403
 project-id = 1743441
+
+[option]
+optional = true
+default = true
+description = "Crafting tables, furnaces, anvils and other workstations become hands-on, animated first-person scenes."

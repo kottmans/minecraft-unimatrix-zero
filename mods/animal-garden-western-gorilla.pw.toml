@@ -11,3 +11,8 @@ hash = "e3fe6bea6aa30f0a1b0ea611a6ff2d743ff790428f3193269398e28aa6a0512b8f8e0f4c
 [update.modrinth]
 mod-id = "OezYkPKQ"
 version = "DoNJZpnl"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the western gorilla."

@@ -11,3 +11,8 @@ hash = "ae8382b38bee167e1e710a96eae8e7347fb9a4b70d5e5250662478eb6d26567c7d4070c7
 [update.modrinth]
 mod-id = "lFGQ4Hnk"
 version = "G4l3EuRR"
+
+[option]
+optional = true
+default = true
+description = "More paintings."

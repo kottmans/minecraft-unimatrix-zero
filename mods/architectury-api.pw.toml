@@ -11,3 +11,8 @@ hash = "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e
 [update.modrinth]
 mod-id = "lhGA9TYQ"
 version = "xGfBrBzj"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Countered's Terrain Slabs."

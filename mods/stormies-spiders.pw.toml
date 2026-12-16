@@ -11,3 +11,8 @@ hash = "9208ed33dc620bcc3f55d16781466001e7bcad0d243566f6ca14d3dc575d5b7039e49339
 [update.modrinth]
 mod-id = "3dsI6Hle"
 version = "IIHKr914"
+
+[option]
+optional = true
+default = true
+description = "Spiders really climb walls and ceilings and hunt more cleverly."

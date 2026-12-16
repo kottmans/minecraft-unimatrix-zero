@@ -11,3 +11,8 @@ hash = "439c93fe0a8ca363898b3d3d85e0413d7988927ae0a2716e2c4deed9a4097607087abc09
 [update.modrinth]
 mod-id = "rH20L2Lp"
 version = "2mO9Xhpt"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Christmas and Halloween decorations: trees, lights, garlands, candy canes."

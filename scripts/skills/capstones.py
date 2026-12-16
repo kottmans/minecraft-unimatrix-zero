@@ -93,7 +93,7 @@ EVENTS: dict[str, tuple[str, dict, list[str]]] = {
                              {"killing_blow": {"tags": [{"id": "#minecraft:is_projectile", "expected": True}]}},
                              if_tag("deadeye", effect("speed", 4, 2))),
     "kill_with_magic": ("minecraft:player_killed_entity",
-                        {"killing_blow": {"tags": [{"id": "#c:is_magic", "expected": True}]}},
+                        {"killing_blow": {"tags": [{"id": "#unimatrix:magic", "expected": True}]}},
                         if_tag("philosopher", effect("regeneration", 3, 2))),
     "consume": ("minecraft:consume_item", {},
                 if_tag("head_chef", effect("absorption", 30))
@@ -149,10 +149,17 @@ PETS = [f"minecraft:{n}" for n in ("wolf", "cat", "parrot", "horse", "donkey", "
                                    "skeleton_horse", "zombie_horse", "nautilus")]
 
 
+# Mods label magic damage differently: Spell Power (RPG Series) uses the first tag, Iron's Spells and potions the
+# second, and Ace's Spell Utils (Cataclysm: Spellbooks) only tags of its own.
+MAGIC = ["#c:is_magic", "#neoforge:is_magic",
+         *(f"#aces_spell_utils:{n}_magic" for n in ("hydro", "ritual", "technomancy"))]
+
+
 def files() -> dict[str, object]:
     """Paths under `data/` mapped to JSON data or lists of commands."""
     out: dict[str, object] = {"minecraft/tags/function/load.json": {"values": [f"{HERE}load"]},
                               "unimatrix/tags/entity_type/pets.json": {"values": [{"id": p, "required": False} for p in PETS]},
+                              "unimatrix/tags/damage_type/magic.json": {"values": [{"id": m, "required": False} for m in MAGIC]},
                               "unimatrix/item_modifier/capstones/mend.json": MEND}
     for name, lines in {"fast": FAST, "slow": SLOW, "minute": MINUTE, **OTHER}.items():
         out[f"unimatrix/function/capstones/{name}.mcfunction"] = lines

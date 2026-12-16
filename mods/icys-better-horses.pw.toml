@@ -11,3 +11,8 @@ hash = "a020fe74ea3c6ae4bb0e137d0fe1effcb3717128f5b67d33ca771f4921e958809cf04ddb
 [update.modrinth]
 mod-id = "XlUm5I57"
 version = "hIDmOrOO"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Horses become long-term companions, with better travel, progression and utility; an in-game guide book explains it."

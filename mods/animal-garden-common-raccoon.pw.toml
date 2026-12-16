@@ -11,3 +11,8 @@ hash = "2fa8ea1d40e803e272229333c2c8db6d5b1795e5ff619ddecb1393d4fb30357086ced223
 [update.modrinth]
 mod-id = "U8RR1qbb"
 version = "jmIGIbQ3"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the common raccoon."

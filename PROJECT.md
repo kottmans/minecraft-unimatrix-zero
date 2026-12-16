@@ -243,15 +243,15 @@ Accepted, 2026-12-15 (maintainer).
 
 ### DEC-014 — Players choose the players-only extras
 
-Accepted for now, 2026-12-15 (maintainer).
+Accepted, 2026-12-16 (maintainer). It replaces the version of 2026-12-15, in
+which only eight visual and map mods were optional.
 
-- A `client` mod that only adds visuals or a map is optional and on by default;
-  each player can switch it off in the launcher, which remembers the choice.
-- Everything else stays required: every `both` mod, and `client` mods for
-  performance, shaders, menus and libraries.
-- A mod is optional only if no required mod depends on it. Procedure:
-  [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
-- First applied in T-027.
+- Players can switch off every mod on their own game, libraries included. All
+  are on by default, and the launcher remembers the choice.
+- Each mod's description says whether the server needs it and which mods depend
+  on it. When a needed mod is off, the launcher says so before the game starts;
+  the game still starts.
+- Procedure: [choosing a side](docs/DEVELOPMENT.md#choosing-a-side).
 
 ### DEC-015 — Minecraft 1.21.1 on NeoForge
 

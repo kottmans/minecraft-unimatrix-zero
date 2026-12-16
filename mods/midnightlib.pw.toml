@@ -11,3 +11,8 @@ hash = "8f41256e67c5dbe444bd03a6ee5ab0870105cefab3b4d0492e5418d68cffe6607770075a
 [update.modrinth]
 mod-id = "codAaoxh"
 version = "BnYxyl21"
+
+[option]
+optional = true
+default = true
+description = "Library: shared code for other mods."

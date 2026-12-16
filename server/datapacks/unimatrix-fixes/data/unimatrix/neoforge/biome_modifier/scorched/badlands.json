@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:badlands",
+  "features": [
+    "scorched:tree/tree_feature_stack_red",
+    "scorched:less_dead_bushes",
+    "scorched:cactus_patch_spread"
+  ],
+  "step": "vegetal_decoration"
+}

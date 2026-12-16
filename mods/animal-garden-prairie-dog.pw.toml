@@ -11,3 +11,8 @@ hash = "21bc65411a7d6ceca34c09ae856265dc9079a6a5e09ae2ab98b7ef2fd4e1da5c55519884
 [update.modrinth]
 mod-id = "vdm5Eivp"
 version = "ZvqNk5GI"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the prairie dog."

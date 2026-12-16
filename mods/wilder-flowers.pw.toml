@@ -11,3 +11,8 @@ hash = "972d0a0315b8b44f12f9f6d05fd3b71354ec7e62f0e330b4d2543d6b2ef9b098ecf90fdb
 [update.modrinth]
 mod-id = "8lUQapTY"
 version = "8EMeiHBC"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Wildflowers, clover patches and flower garlands."

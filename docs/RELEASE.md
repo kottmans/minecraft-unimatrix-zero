@@ -84,4 +84,4 @@ deterministic: the same commit gives the same bytes. It writes the zip, its
 - **Prism check:** import the zip into Prism, launch, join the server, then
   delete the test instance.
 
-Offline tests: `cd scripts/client && python3 -m unittest test_package_instance`.
+Offline tests: `python3 -m unittest discover -s scripts/client`.

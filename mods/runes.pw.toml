@@ -11,3 +11,8 @@ hash = "df0a53a540e886223004a42e9b3f40e331d0d004bd60ecd433ea058515092ad7dc81c31a
 [update.modrinth]
 mod-id = "lP9Yrr1E"
 version = "Br4oP4M6"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Craftable runes that spells use as ammunition. Keep it on while any of these are on: Paladins & Priests, Wizards."

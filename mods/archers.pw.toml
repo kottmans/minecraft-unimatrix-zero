@@ -11,3 +11,8 @@ hash = "97f0f02d8f4dd8ab655ef6eb08b04e9345b6dc1ad72ad6a385617fa78cc0be9e8ec3209c
 [update.modrinth]
 mod-id = "QgooUXAJ"
 version = "7oSRQwU0"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Archery skills and gear."

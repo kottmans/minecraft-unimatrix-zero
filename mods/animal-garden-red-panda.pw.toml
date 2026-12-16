@@ -11,3 +11,8 @@ hash = "6627a56a3d2e7e652bbc03b748fd79108902f59dc3a20623ed6936398801ca2fe9dfdcad
 [update.modrinth]
 mod-id = "7mT3pD13"
 version = "FH1K51kM"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the red panda."

@@ -1,0 +1,18 @@
+name = "Archaion"
+filename = "archaion-1.21.1-1.4.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/W9McR7cY/versions/ZaCOggz3/archaion-1.21.1-1.4.5.jar"
+hash-format = "sha512"
+hash = "0873812bedeb64aee0906d33c15f5d39738df2758426c1b33159cf72b2b31edbeece0870fdfa3935f88b214d608014ec3bbf70a392bedf6d31035d8b6c9a0186"
+
+[update]
+[update.modrinth]
+mod-id = "W9McR7cY"
+version = "ZaCOggz3"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. The Ancient Keep: a hard underground fortress with its own enemies, vaults and the Last of Deepslate boss."

@@ -11,3 +11,8 @@ hash = "ac260469b01976ce438d34f68647392a62cbe9db9463cbae3518625354cea3768b64c9a5
 [update.modrinth]
 mod-id = "hWMgnELW"
 version = "vvmAsKSM"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the pink fairy armadillo."

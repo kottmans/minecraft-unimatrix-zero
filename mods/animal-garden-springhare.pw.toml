@@ -11,3 +11,8 @@ hash = "17c00ee47fa4840649bb3b7f83802a1487402ddcf8719d35005a6e383fc5b465882b8af0
 [update.modrinth]
 mod-id = "EF3qDSk4"
 version = "THZaDD9x"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the springhare."

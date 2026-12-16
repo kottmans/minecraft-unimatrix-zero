@@ -11,3 +11,8 @@ hash = "0c0a8eb68b071b6705e042fb87d5007d33b60899e2721032c6d31eb76f5a27b348287296
 [update.modrinth]
 mod-id = "znHQQtuU"
 version = "DpW4EgJo"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Extra meals, knives and ingredients."

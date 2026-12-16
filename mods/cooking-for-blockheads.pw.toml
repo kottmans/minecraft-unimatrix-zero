@@ -11,3 +11,8 @@ hash = "3ed1c9dc3da0a00b2cbed671f8935f18fe8ecee53fa0d7f1e47665ca65d991d4f6dda1a6
 [update.modrinth]
 mod-id = "vJnhuDde"
 version = "kwme0Brg"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. A kitchen you build from blocks, which shows what you can cook with what you have."

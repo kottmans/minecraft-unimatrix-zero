@@ -11,3 +11,8 @@ hash = "a6e1c4419b70a3f9225ad03daafca22c8a7da432ec4939b8029455927e3b44683a20e89a
 [update.modrinth]
 mod-id = "w4an97C2"
 version = "5U2kQZIL"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Lamps, torches, street lamps, paper lamps and wall lamps."

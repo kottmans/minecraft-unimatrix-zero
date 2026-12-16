@@ -11,3 +11,8 @@ hash = "2f75b0865c6f342bc7f0fe8abb6e161befae64dd23ad73bc2ed5b6aa892055ee886d63d0
 [update.modrinth]
 mod-id = "wGKYL7st"
 version = "FT7t1n1a"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. A dodge roll, with stats and enchantments that improve it."

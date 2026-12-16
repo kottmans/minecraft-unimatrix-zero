@@ -11,3 +11,8 @@ hash = "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef
 [update.modrinth]
 mod-id = "l6YH9Als"
 version = "v5qtqRQi"
+
+[option]
+optional = true
+default = true
+description = "Measures what slows the game down."

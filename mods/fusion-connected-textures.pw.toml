@@ -11,3 +11,8 @@ hash = "1d7d353816c092b6eab640dc63c7a52615a71572cfecde593d3790b0b47160008b938f50
 [update.modrinth]
 mod-id = "p19vrgc2"
 version = "bMsje0Q7"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Rechiseled."

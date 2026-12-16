@@ -11,3 +11,8 @@ hash = "01c6d40824aaacbfcf3b57a8e368959f7a16e067dbf397b55e5dd7803bd9e65595b8967c
 [update.modrinth]
 mod-id = "onz2NN2n"
 version = "QRkmKYGJ"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Archers, Armory, Paladins & Priests, Rogues & Warriors, Wizards."

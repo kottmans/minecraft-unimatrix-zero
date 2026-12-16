@@ -11,3 +11,8 @@ hash = "64a26f73e3299ad09b350d3421e3f97a5ccd158d1936fb50fc57f3c88bf6fd33814568bf
 [update.modrinth]
 mod-id = "ordsPcFz"
 version = "9ZlVvei8"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Elytra Trims, Fzzy Config."

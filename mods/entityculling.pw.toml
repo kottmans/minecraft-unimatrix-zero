@@ -11,3 +11,8 @@ hash = "4cf3d3ff4ff604d40ad8695dbcda02c1bf1663a0674747f34182c2d7a06f3bcafd47719a
 [update.modrinth]
 mod-id = "NNAgCjsB"
 version = "pp9lpd91"
+
+[option]
+optional = true
+default = true
+description = "Skips drawing mobs and block entities you cannot see."

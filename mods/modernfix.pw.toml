@@ -11,3 +11,8 @@ hash = "360e6f10ca3c88c65d3a579a17990bb9a385221376948e69b07856f71400b283815b746b
 [update.modrinth]
 mod-id = "nmDcB62a"
 version = "bxqTIGhS"
+
+[option]
+optional = true
+default = true
+description = "Faster starts and lower memory use."

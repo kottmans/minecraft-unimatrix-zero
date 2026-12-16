@@ -11,3 +11,8 @@ hash = "8ca53cc28d8b778022c288b943bdbdc230dac537cd2a36e0d1faf1787bcd10b1e76b4278
 [update.modrinth]
 mod-id = "qDwwnqvr"
 version = "7r8V84OP"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the bison."

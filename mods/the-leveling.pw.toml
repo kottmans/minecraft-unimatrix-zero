@@ -11,3 +11,8 @@ hash = "f61cbcd6b42c564c1d20094e5984ce8d8a59b84bd08e471ddecc792c2df30da793340a54
 [update.modrinth]
 mod-id = "lUM7qbQQ"
 version = "fSdJQ3l2"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Weapons and armour gain levels as you fight with them."

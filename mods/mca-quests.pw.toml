@@ -11,3 +11,8 @@ hash = "6a580c78fc300d0d0a53aba387a5550930d5d6f8d25fec4b684bae8fea0007e47621a97f
 [update.modrinth]
 mod-id = "7Cq2Y0Rq"
 version = "yJF5rCzP"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Villagers give you jobs; finishing them earns rewards and hearts."

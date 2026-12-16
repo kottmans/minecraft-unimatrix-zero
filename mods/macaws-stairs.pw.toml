@@ -11,3 +11,8 @@ hash = "51533899b5e64610a642ee9e9d89eb9f193d0877a8cba16d3bfa262789334c864128b017
 [update.modrinth]
 mod-id = "iP3wH1ha"
 version = "4t8L0dGP"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Stairs, handrails and balconies."

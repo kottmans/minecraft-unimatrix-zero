@@ -11,3 +11,8 @@ hash = "7b35d137d320323c78ae5706a04c0766bd66f4ff41a8b897487fb17e67002d1e9861f8d0
 [update.modrinth]
 mod-id = "L6u2gHW6"
 version = "DwyLYZD4"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the narwhal."

@@ -1,0 +1,13 @@
+name = "MBS - Moog's Bountiful Structures"
+filename = "MoogsBountifulStructures-universal-1.21-1.1.0.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/Qnb1HbfK/versions/vUTCGu1o/MoogsBountifulStructures-universal-1.21-1.1.0.jar"
+hash-format = "sha512"
+hash = "18edc5ecc9d577e24776ef8fb26d962268ca3df2dc62f8f1b77e7848cc3f6dac484867164d6666b98ee83bf299b6bbd457197a8c825d22c58fb0992f8cc8a578"
+
+[update]
+[update.modrinth]
+mod-id = "Qnb1HbfK"
+version = "vUTCGu1o"

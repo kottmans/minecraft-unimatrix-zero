@@ -11,3 +11,8 @@ hash = "eac746c67ca3e74094ddf6535dee90c0e710d2398cf2cfe743206f5f60b4a5aee51a87f5
 [update.modrinth]
 mod-id = "nGvPJWKu"
 version = "W6jINS4n"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Fishing becomes a progression system that spans every dimension."

@@ -11,3 +11,8 @@ hash = "d265016586d39d7e0ac63b064fcad6fd64df79ce885ae81aa1d7a51ba32b4c6849c4b302
 [update.modrinth]
 mod-id = "QAGBst4M"
 version = "kmN5PWk9"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Enchanting Infuser."

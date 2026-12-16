@@ -11,3 +11,8 @@ hash = "84e134c84bf61ac8ad47a0ac43940a22ee91118eafe16b360e23df3542e14aee79d28705
 [update.modrinth]
 mod-id = "bi0HAGC0"
 version = "kiCucry9"
+
+[option]
+optional = true
+default = true
+description = "Build Nether portals in any shape or orientation."

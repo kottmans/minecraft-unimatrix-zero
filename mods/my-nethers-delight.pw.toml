@@ -11,3 +11,8 @@ hash = "36df146974d70fe5f7c92c4aeef613d1e0192efbb550faa88efaa8170212c07f9fc59389
 [update.modrinth]
 mod-id = "O53VhQoZ"
 version = "SGFJBL5q"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Nether ingredients and dishes."

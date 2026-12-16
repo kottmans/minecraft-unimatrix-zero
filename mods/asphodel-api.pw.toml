@@ -11,3 +11,8 @@ hash = "3ba71c34a03c08c3fa6352e96b5693b7a6dc0f603e47f198faa3a02395028c0c69010e82
 [update.modrinth]
 mod-id = "ZLBHdIxU"
 version = "bdJTCpig"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Wilder Flowers."

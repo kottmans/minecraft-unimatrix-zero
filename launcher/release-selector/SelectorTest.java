@@ -1,5 +1,7 @@
 import java.io.IOException;
 import java.net.URI;
+import java.util.Collections;
+import java.util.List;
 public class SelectorTest {
     public static void main(String[] args) throws Exception {
         String sha = "dd902abd820234497891930027257bc8da29fbf5";
@@ -19,6 +21,17 @@ public class SelectorTest {
         var raw = ReleaseSelector.selectorRequest(URI.create("https://raw.githubusercontent.com/kottmans/minecraft-unimatrix-zero/main/launcher/stable-commit.txt"));
         if (!raw.headers().firstValue("Accept").orElseThrow().equals("text/plain")) throw new AssertionError("wrong raw media type");
         if (raw.headers().firstValue("X-GitHub-Api-Version").isPresent()) throw new AssertionError("API version leaked to raw request");
-        System.out.println("Selector validation and request header tests passed");
+        String manifest = "{\"cachedFiles\":{\"mods/a.pw.toml\":{\"hash\":{\"type\":\"sha256\",\"value\":\"1\"},\"isOptional\":true,\"optionValue\":false},"
+                + "\"mods/b.pw.toml\":{\"hash\":{\"type\":\"sha256\",\"value\":\"2\"},\"cachedLocation\":\"mods/b.jar\",\"isOptional\":true,\"optionValue\":true},"
+                + "\"config/c.properties\":{\"hash\":{\"type\":\"sha256\",\"value\":\"3\"},\"optionValue\":true}}}";
+        if (!ReleaseSelector.switchedOff(manifest).equals(List.of("mods/a.pw.toml"))) throw new AssertionError("wrong switched-off mods");
+        String needed = "name = \"Iron's \\\"Spells\\\"\"\nside = \"both\"\n\n[option]\noptional = true\ndescription = \"Needed to join Unimatrix Zero. Spells.\"\n";
+        if (!"Iron's \"Spells\"".equals(ReleaseSelector.neededMod(needed))) throw new AssertionError("needed mod not recognised");
+        if (ReleaseSelector.neededMod(needed.replace("Needed to join Unimatrix Zero. ", "")) != null) throw new AssertionError("visual mod reported as needed");
+        String one = ReleaseSelector.cannotJoinMessage(List.of("Wizards"));
+        if (!one.contains("this mod is switched off") || !one.contains("Wizards") || !one.contains("switch it back on")) throw new AssertionError(one);
+        String many = ReleaseSelector.cannotJoinMessage(Collections.nCopies(15, "Wizards"));
+        if (!many.contains("these mods are switched off") || !many.contains("and 3 more")) throw new AssertionError(many);
+        System.out.println("Selector validation, request header and switched-off mod tests passed");
     }
 }

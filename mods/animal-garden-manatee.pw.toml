@@ -11,3 +11,8 @@ hash = "7f7d32fe3c140f32c7166e90d13ba9a813b59d19844ec3a870e019fb269646b5ff1fdb04
 [update.modrinth]
 mod-id = "XzTcXQrj"
 version = "VTSrsT3b"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Animal Garden: adds the manatee."
