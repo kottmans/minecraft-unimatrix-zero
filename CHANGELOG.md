@@ -4,8 +4,7 @@ Releases follow the [release procedure](docs/RELEASE.md#versions).
 
 ## [4.0.0] - 2026-12-16
 
-A new start on Minecraft 1.21.1 with NeoForge, on a new world. Everyone needs a
-new Prism instance; the 26.3 one cannot be updated.
+Minecraft 1.21.1 with NeoForge.
 
 ### Added
 - Vanilla Backport: most of what Minecraft added after 1.21.1, such as the Pale
