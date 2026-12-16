@@ -16,7 +16,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 
 | # | What you notice | Cause | What to do |
 |---|---|---|---|
-| 1 | One key does several things, see [key clashes](#key-clashes) | Mods choose the same default keys | Change them under **Options → Controls → Key Binds** |
+| 1 | One key does several things | Mods choose the same default keys. The worst clashes are solved for new instances; the rest are listed under [keys that are still shared](KEYBINDINGS.md#keys-that-are-still-shared) | Change them under **Options → Controls → Key Binds**. An instance made before 2026-12-16 still has all clashes |
 | 2 | Low frame rate with shaders on a laptop: about 35 on average, with dips to 15 | Shaders. Measured on 2026-12-15, before the mods added on 2026-12-16 | Shader preset **Low**, or shaders off. In the launcher, switch off visual mods you don't need |
 | 3 | The game does not start after you switch off a mod | Another mod needs it | Read the error screen, or the text beside the mod under **Optional mods...**, and switch it back on |
 | 4 | In the End, stars and the sky are drawn over the terrain | BetterEnd's custom End sky; a clash with Distant Horizons is suspected (T-021) | Off by default. To check: **Mods → BetterEnd → Config**, **Custom Sky** off |
@@ -25,25 +25,6 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 7 | Macaw's framed windows show no rain, snow or frost | Weather Glass only supports full glass blocks and panes | None; mosaic and one-way glass do work |
 | 8 | Distant Horizons warns about a "G1 garbage collector" at the start | Advice only: it cost about 1% of the time when measured | Ignore it, or set `showGarbageCollectorWarning = false` in `config/DistantHorizons.toml` |
 | 9 | A villager in a mineshaft dies in a wall | Seen once on a test server: Moog's mineshafts spawn villagers in tight spots | None |
-
-### Key clashes
-
-Read from a player's settings with every mod on its default keys:
-
-| Key | Used by |
-|---|---|
-| **V** | Iron's Spells (cast), two Cataclysm gear abilities, Icy's Better Horses (gear), Shippy Ships |
-| **R** | Combat Roll (dodge), Iron's Spells (spell wheel), Icy's Better Horses (menu) |
-| **Left Alt** | Spell Engine, Iron's Spells (scroll spells), Icy's Better Horses (cart), Cinematic Interactions (look) |
-| **Y, Z, U, B** | Xaero's maps, with Cataclysm (Y), MCA (U) and Icy's Better Horses (Z, B) |
-| **G, H, J, C, P, E** | Curios and horses (G), Cinematic Interactions and horses (H), MCA: Quests and Jacaranda (J), Cataclysm and the creative toolbar (C), horses with the social screen (P) and the inventory (E) |
-
-New players start with the shader keys moved: **F7** turns shaders on and off, **F8**
-reloads them, and **K** only opens the skill trees. Whatever a player changes later
-is kept. In an instance made before 2026-12-16, change them by hand: shaders still
-share K and R there.
-
-Do a Barrel Roll sharing W, A and D is normal: it only uses them while flying.
 
 ## Missing features
 

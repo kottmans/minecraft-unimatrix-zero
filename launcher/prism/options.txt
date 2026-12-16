@@ -1,3 +1,12 @@
 version:3955
 key_iris.keybind.toggleShaders:key.keyboard.f7
 key_iris.keybind.reload:key.keyboard.f8
+key_key.irons_spellbooks.spell_wheel:key.keyboard.grave.accent
+key_key.cataclysm.ability:key.keyboard.z
+key_key.cataclysm.boots_ability:key.keyboard.x
+key_gui.xaero_minimap_settings:key.keyboard.f9
+key_gui.xaero_new_waypoint:key.keyboard.minus
+key_gui.xaero_enlarge_map:key.keyboard.equal
+key_key.socialInteractions:key.keyboard.unknown
+key_key.mca.skin_library:key.keyboard.f10
+key_key.jacaranda.open:key.keyboard.f6

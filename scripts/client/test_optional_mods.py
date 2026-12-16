@@ -38,6 +38,17 @@ class OptionalModsTest(unittest.TestCase):
         self.assertEqual(len(keys), len(set(keys)))
         self.assertNotIn("key.keyboard.k", keys)  # the skill trees' key
 
+    def test_key_list_matches_the_package(self):
+        names = {"`": "grave.accent", "-": "minus", "=": "equal", "none": "unknown"}
+        text = (REPO / "docs/KEYBINDINGS.md").read_text().split("## Keys we change")[1].split("\n## ")[0]
+        listed = set()
+        for line in text.splitlines():
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) == 6 and cells[5].startswith("`"):
+                key = cells[2].split(" (")[0]
+                listed.add(f"key_{cells[5].strip('`')}:key.keyboard.{names.get(key, key.lower())}")
+        self.assertEqual(listed, set((REPO / "launcher/prism/options.txt").read_text().splitlines()[1:]))
+
     def test_selector_uses_the_same_words(self):
         source = (REPO / "launcher/release-selector/ReleaseSelector.java").read_text()
         self.assertIn(f'"{NEEDED}"', source)

@@ -81,6 +81,10 @@ Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013
 
 The trees are designed in `scripts/skills/trees.py` and their capstone abilities in `scripts/skills/capstones.py`. After a change, run `python3 scripts/skills/build_skill_trees.py` to regenerate `server/datapacks/unimatrix-skills/` and [SKILL_TREES.md](SKILL_TREES.md), then `python3 -m unittest discover -s scripts/skills`. Do not edit the generated files. `--report` prints the pacing; `LIMITS` in `trees.py` caps what one player can reach in each stat. The data pack goes into the world's `datapacks/` folder.
 
+### Key bindings
+
+Follow [keeping the key list right](KEYBINDINGS.md#keeping-this-page-right) when a mod with keys is added or removed.
+
 ### Known issues
 
 Record every problem found in testing or play in [known issues](KNOWN_ISSUES.md), and move it to Fixed in the change that solves it.
