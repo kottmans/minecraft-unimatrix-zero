@@ -7,7 +7,10 @@ Development tooling. The package is a deterministic zip holding:
                     command: run the release selector on the stable channel.
   mmc-pack.json     Minecraft and NeoForge, from launcher/prism/.
   minecraft/        The pinned Packwiz bootstrap and installer, and the
-                    release selector built from the tracked source.
+                    release selector built from the tracked source, and the
+                    starting key bindings. Only the zip holds those: Packwiz
+                    must never manage options.txt, or an update could replace
+                    or delete a player's own settings.
 
 It holds no mods: Packwiz installs them before every launch. Inputs are read
 from one Git commit, so the same commit and pins give the same bytes.
@@ -177,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             "mmc-pack.json": mmc_pack,
             "THIRD-PARTY-NOTICES.txt": show("launcher/prism/THIRD-PARTY-NOTICES.txt"),
             "minecraft/release-selector.jar": selector,
+            "minecraft/options.txt": show("launcher/prism/options.txt"),
         }
         for name in PINNED:
             entries[f"minecraft/{name}"] = fetch_pinned(name, args.cache)

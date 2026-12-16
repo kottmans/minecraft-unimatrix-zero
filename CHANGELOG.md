@@ -60,6 +60,9 @@ new Prism instance; the 26.3 one cannot be updated.
 - Players can join: LuckPerms 5.4.140 refused them, so the server uses 5.4.150
 - Quest villagers in taverns sell maps to structures, also as MCA villagers
 - Two When Dungeons Arise advancements can be earned
+- Bastion chests hold My Nether's Delight's food and trophies
+- Shader keys no longer share K with the skill trees: new instances start with F7
+  for shaders on and off and F8 to reload them
 
 ## [3.0.0] - Never released
 

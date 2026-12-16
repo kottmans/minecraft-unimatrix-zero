@@ -26,6 +26,18 @@ class OptionalModsTest(unittest.TestCase):
                 if mod["side"] == "client":
                     self.assertFalse(description.startswith(NEEDED), "the server does not have this mod")
 
+    def test_updates_never_manage_player_options(self):
+        index = tomllib.loads((REPO / "index.toml").read_text())
+        self.assertNotIn("options.txt", [entry["file"] for entry in index["files"]])
+
+    def test_starting_keys_are_set_once_each(self):
+        lines = (REPO / "launcher/prism/options.txt").read_text().splitlines()
+        self.assertEqual(lines[0], "version:3955")  # Minecraft 1.21.1; without it the game converts old keys
+        keys = [line.partition(":")[2] for line in lines[1:]]
+        self.assertTrue(all(line.startswith("key_") for line in lines[1:]))
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertNotIn("key.keyboard.k", keys)  # the skill trees' key
+
     def test_selector_uses_the_same_words(self):
         source = (REPO / "launcher/release-selector/ReleaseSelector.java").read_text()
         self.assertIn(f'"{NEEDED}"', source)

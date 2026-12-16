@@ -116,6 +116,7 @@ original sources, not stored here.
 | Document | Purpose |
 | --- | --- |
 | [Mod list](docs/MODS.md) | Every mod in the pack and what it does |
+| [Known issues](docs/KNOWN_ISSUES.md) | Problems we know about and what to do |
 | [Project](PROJECT.md) | Requirements, architecture, decisions, roadmap and testing policy |
 | [Active tasks](TASKS.md) | Unfinished work and acceptance criteria |
 | [Completed tasks](COMPLETED_TASKS.md) | Historical implementation evidence |

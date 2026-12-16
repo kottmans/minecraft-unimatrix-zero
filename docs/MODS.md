@@ -366,6 +366,7 @@ new world.
 | Beautify! | Drops of trellises, hanging pots and lamp jars | Fixed (they drop nothing in 2.0.2) | Its files use an older format that Minecraft 1.21 rejects | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Ember's Castles And Keeps | Biomes of its buildings | Deserts and plains added (forests only) | Its NeoForge version looks for deserts and plains under names that only Forge uses, so the Desert Tower and Villager Keep never appeared | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | When Dungeons Arise | Advancements for the Thornborn Towers and the Fishing Hut | Placed under the mod's first advancement (a missing one) | They could not be earned | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| My Nether's Delight | Loot added to bastion treasure and hoglin stable chests | Repaired (missing) | Its files use a name that our Farmer's Delight no longer reads | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Gliders | Accessory slots | Back (back and cape) | Nothing in the pack provides a cape slot, which logged an error | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Cataclysm: Spellbooks, Dungeons and Taverns, Scorched | 11 recipes, one advancement and one function | Off | Their items or functions are missing in these versions, so they only logged errors | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
@@ -394,16 +395,10 @@ Iron's Spells without a link. Ideas not built yet are in
 | Distant Horizons | `enableAutoUpdater` | `false` | The pack picks mod versions to match the server | [`config/DistantHorizons.toml`](../config/DistantHorizons.toml) |
 | WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
-| BetterEnd: New Dawn | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](#known-issues)) | [`config/betterend/client.json`](../config/betterend/client.json) |
+| BetterEnd: New Dawn | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](KNOWN_ISSUES.md#problems-in-the-game)) | [`config/betterend/client.json`](../config/betterend/client.json) |
 | Cinematic Interactions | `multiplayer.serverHintSeen` | `true` (`false`) | Skips its first-start question about a client-only mode: our server has the mod, so the full mode applies (`clientOnlyMode` stays `false`) | [`config/cinematic-client.json`](../config/cinematic-client.json) |
 | Weather Glass | `glass_mods_auto` | `mcwwindows,the_sift` (none) | Rain, snow and frost also show on Macaw's mosaic and one-way glass and The Sift's Ichor Glass. Macaw's framed windows are not covered: the mod only picks blocks with "glass" in their name | [`config/weatherglass.properties`](../config/weatherglass.properties) |
 
 ## Known issues
 
-Display problems on players' screens, with workarounds you can apply yourself.
-They do not affect the world or the server.
-
-| What you see | Cause | Workaround |
-|---|---|---|
-| In the End, stars and the sky drawn over the terrain | BetterEnd's custom End sky; a clash with Distant Horizons is suspected | Off by default. To check: **Mods → BetterEnd → Config**, **Custom Sky** off (you get the plain End sky) |
-| In the End, distant floating islands look like walls or flat sheets | Distant Horizons treats the sunless End as underground | **Mods → Distant Horizons → Config → Advanced options → Graphics**: under **Culling** turn **Cave Culling** off; under **Quality** set **Vertical Quality** to **High** |
+Problems we know about, with workarounds, are in [known issues](KNOWN_ISSUES.md).

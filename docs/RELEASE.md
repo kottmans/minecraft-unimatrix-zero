@@ -66,7 +66,10 @@ The zip holds `instance.cfg` (Prism defaults except the pre-launch command),
 `mmc-pack.json` from `launcher/prism/`, the Packwiz bootstrap v0.0.3 and
 installer v0.5.14 (MIT, pinned by SHA-256, with their licenses in
 `THIRD-PARTY-NOTICES.txt`) and the release selector compiled from
-`launcher/release-selector/`. It holds no mods, options, accounts or server list.
+`launcher/release-selector/`, and the starting key bindings from
+`launcher/prism/options.txt`. It holds no mods, accounts or server list, and no
+other options. Never add `options.txt` to the Packwiz index: an update could then
+replace or delete a player's own settings.
 
 ```bash
 python3 scripts/client/package_instance.py --commit "$COMMIT" \

@@ -81,6 +81,10 @@ Players get a mod only when their game needs it ([DEC-013](../PROJECT.md#dec-013
 
 The trees are designed in `scripts/skills/trees.py` and their capstone abilities in `scripts/skills/capstones.py`. After a change, run `python3 scripts/skills/build_skill_trees.py` to regenerate `server/datapacks/unimatrix-skills/` and [SKILL_TREES.md](SKILL_TREES.md), then `python3 -m unittest discover -s scripts/skills`. Do not edit the generated files. `--report` prints the pacing; `LIMITS` in `trees.py` caps what one player can reach in each stat. The data pack goes into the world's `datapacks/` folder.
 
+### Known issues
+
+Record every problem found in testing or play in [known issues](KNOWN_ISSUES.md), and move it to Fixed in the change that solves it.
+
 ### LuckPerms on 1.21.1
 
 Use the build labelled for 1.21.4 (5.4.150). The last one labelled for 1.21.1 (5.4.140) kicks players with "Invalid player data" while they join, when another mod, such as Balm, checks a permission first. Newer builds were reported not to start. A server boot test does not show this; only a join does.

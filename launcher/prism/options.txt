@@ -1,0 +1,3 @@
+version:3955
+key_iris.keybind.toggleShaders:key.keyboard.f7
+key_iris.keybind.reload:key.keyboard.f8

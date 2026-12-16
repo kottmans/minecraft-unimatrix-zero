@@ -63,7 +63,7 @@ Related ideas: recipes that swap spare runes and Iron's materials; Iron's wizard
 
 Status: Proposed (logged 2026-12-14) | Priority: Low | Risk: Low | Depends on: T-017, T-019
 
-Scope: find and fix the causes behind the workarounds in the [mod list's known issues](docs/MODS.md#known-issues); until then the workarounds stand, and nothing is changed in the pack.
+Scope: find and fix the causes behind the workarounds in the [known issues](docs/KNOWN_ISSUES.md#problems-in-the-game); until then the workarounds stand, and nothing is changed in the pack.
 
 - Nameplate 1.2.0's health bar draws as a missing texture (magenta and black) above mobs, including through blocks because of its "Show Nameplate If Obstructed" option. It draws `nameplate:textures/icons.png`, which is in its JAR; the client log names no missing texture. Suspect ImmediatelyFast 1.17.2 (added in v2.1.0), which batches in-world text and icon rendering: test with its batching off, then with Nameplate's health bar off as a pack default for new installs.
 - BetterEnd's custom End sky draws stars over terrain; turning the sky off removes it (maintainer, 2026-12-14). From 3.0.0 the pack ships `config/betterend/client.json` with `custom_sky` false, preserved (installed only if missing; a headless test showed it installed when absent and a player's later change kept). To get the sky back for everyone, test Distant Horizons rendering off in the End; if that fixes it, `minecraft:the_end` in DH's ignored dimensions could become the default instead. Solas Shader, which a player uses (T-013), may replace the sky.
