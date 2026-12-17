@@ -16,6 +16,10 @@ Development tooling. The package is a deterministic zip holding:
 It holds no mods: Packwiz installs them before every launch. Inputs are read
 from one Git commit, so the same commit and pins give the same bytes.
 
+With --light the package suits a computer with 8 GB of memory and a weak
+graphics chip: less memory, lighter video settings, and the heaviest mods
+already switched off in Packwiz's own list, where the player can switch them on.
+
 Requires Python 3.11+ (standard library only), Git, and a JDK 21 or newer
 (javac and jar). See docs/RELEASE.md.
 """
@@ -48,6 +52,10 @@ PINNED = {
 }
 INSTANCE_NAME = "Unimatrix Zero"
 SERVER_ADDRESS = "mc.unimatrixzero.world"
+LIGHT_MEMORY_MB = 4096
+# None of these is needed to join; SWAY only serves Interactive Foliage.
+LIGHT_OFF = ("distanthorizons", "elytra-trims", "iris", "jacaranda", "mc2-interactive-foliage", "particle-rain",
+             "pulse-trims", "rustling-leaves", "sway", "weather-glass")
 ZIP_DATE = (2020, 1, 1, 0, 0, 0)
 JAR_DATE = "2020-01-01T00:00:02Z"
 USER_AGENT = "Unimatrix-Zero-Packaging/1.0"
@@ -64,8 +72,8 @@ def git(repo: Path, *args: str) -> bytes:
     return result.stdout
 
 
-def instance_cfg(selector: str = STABLE_SELECTOR, name: str = INSTANCE_NAME) -> str:
-    """Prism settings: defaults everywhere except the pre-launch command."""
+def instance_cfg(selector: str = STABLE_SELECTOR, name: str = INSTANCE_NAME, memory_mb: int | None = None) -> str:
+    """Prism settings: defaults everywhere except the pre-launch command and, if given, the memory."""
     if re.search(r'["\\\s]', selector):
         raise PackagingError("selector URL must not contain quotes, backslashes or spaces")
     command = f'"$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "{selector}"'
@@ -77,6 +85,7 @@ def instance_cfg(selector: str = STABLE_SELECTOR, name: str = INSTANCE_NAME) -> 
         f"name={name}",
         "iconKey=default",
         "AutomaticJava=true",
+        *([] if memory_mb is None else ["OverrideMemory=true", "MinMemAlloc=512", f"MaxMemAlloc={memory_mb}"]),
         "OverrideCommands=true",
         f"PreLaunchCommand={quoted}",
         "PostExitCommand=",
@@ -93,6 +102,23 @@ def server_list(name: str = INSTANCE_NAME, address: str = SERVER_ADDRESS) -> byt
     server = b"".join(b"\x08" + text(key) + text(value) for key, value in (("ip", address), ("name", name))) + b"\x00"
     servers = b"\x09" + text("servers") + b"\x0a" + (1).to_bytes(4, "big") + server
     return b"\x0a" + text("") + servers + b"\x00"
+
+
+def switched_off(metadata: dict[str, bytes], off: tuple[str, ...]) -> bytes:
+    """A packwiz.json that knows every optional mod, with `off` unticked. Packwiz fills in the rest."""
+    files = {}
+    for path, data in sorted(metadata.items()):
+        mod = tomllib.loads(data.decode())
+        if not mod.get("option", {}).get("optional"):
+            continue
+        name = path.rsplit("/", 1)[-1].removesuffix(".pw.toml")
+        if name in off and mod["option"]["description"].startswith("Needed to join"):
+            raise PackagingError(f"{name} is needed to join the server")
+        files[path] = {"isOptional": True, "optionValue": name not in off}
+    missing = set(off) - {p.rsplit("/", 1)[-1].removesuffix(".pw.toml") for p in files}
+    if missing:
+        raise PackagingError(f"not an optional mod: {', '.join(sorted(missing))}")
+    return json.dumps({"cachedFiles": files, "cachedSide": "client"}, separators=(",", ":")).encode()
 
 
 def check_runtime(pack_toml: bytes, mmc_pack: bytes) -> dict[str, str]:
@@ -168,6 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--output", type=Path, required=True, help="new directory for the package")
     parser.add_argument("--commit", default="HEAD", help="Git commit to read inputs from (default HEAD)")
+    parser.add_argument("--light", action="store_true", help="build the package for computers with 8 GB of memory")
     parser.add_argument("--cache", type=Path, help="directory caching the pinned downloads")
     args = parser.parse_args(argv)
     try:
@@ -195,11 +222,17 @@ def main(argv: list[str] | None = None) -> int:
             "minecraft/options.txt": show("launcher/prism/options.txt"),
             "minecraft/servers.dat": server_list(),
         }
+        if args.light:
+            entries["instance.cfg"] = instance_cfg(name=f"{INSTANCE_NAME} Light", memory_mb=LIGHT_MEMORY_MB).encode()
+            entries["minecraft/options.txt"] += show("launcher/prism/options-light.txt")
+            listed = git(repo, "ls-tree", "-r", "--name-only", commit, "mods/", "resourcepacks/").decode().splitlines()
+            entries["minecraft/packwiz.json"] = switched_off(
+                {path: show(path) for path in listed if path.endswith(".pw.toml")}, LIGHT_OFF)
         for name in PINNED:
             entries[f"minecraft/{name}"] = fetch_pinned(name, args.cache)
 
         output.mkdir(parents=True)
-        package = output / f"unimatrix-zero-{version}-prism.zip"
+        package = output / f"unimatrix-zero-{version}{'-light' if args.light else ''}-prism.zip"
         write_zip(package, entries)
         digest = hashlib.sha256(package.read_bytes()).hexdigest()
         (output / f"{package.name}.sha256").write_text(f"{digest}  {package.name}\n")

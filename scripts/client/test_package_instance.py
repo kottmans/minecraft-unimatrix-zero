@@ -34,6 +34,21 @@ class InstanceConfigTest(unittest.TestCase):
         self.assertIn(pkg.STABLE_SELECTOR, command)
         self.assertIn("stable-1.21.1.txt?ref=main", command)
 
+    def test_light_package_switches_mods_off(self):
+        def mod(text, optional="true"):
+            return f'name = "x"\n[option]\noptional = {optional}\ndescription = "{text}"\n'.encode()
+        mods = {"mods/a.pw.toml": mod("Pretty."), "mods/b.pw.toml": mod("Needed to join Unimatrix Zero. B."),
+                "mods/c.pw.toml": b'name = "server only"\n'}
+        files = json.loads(pkg.switched_off(mods, ("a",)))["cachedFiles"]
+        self.assertEqual(files, {"mods/a.pw.toml": {"isOptional": True, "optionValue": False},
+                                 "mods/b.pw.toml": {"isOptional": True, "optionValue": True}})
+        for wrong in ("b", "c", "gone"):
+            with self.assertRaises(PackagingError):
+                pkg.switched_off(mods, (wrong,))
+        text = pkg.instance_cfg(memory_mb=4096)
+        self.assertIn("\nOverrideMemory=true\nMinMemAlloc=512\nMaxMemAlloc=4096\n", text)
+        self.assertNotIn("Mem", pkg.instance_cfg())
+
     def test_server_list_is_what_minecraft_writes(self):
         # The same bytes Minecraft 1.21.1 saves for one server added by hand, apart from its "hidden" flag.
         self.assertEqual(pkg.server_list("A", "b.c"),

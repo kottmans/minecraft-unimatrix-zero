@@ -71,6 +71,13 @@ installer v0.5.14 (MIT, pinned by SHA-256, with their licenses in
 no mods, accounts or other options. Never add `options.txt` or `servers.dat` to the
 Packwiz index: an update could then replace or delete a player's own settings.
 
+With `--light`, the same script builds `unimatrix-zero-VERSION-light-prism.zip` for
+computers with 8 GB of memory and a weak graphics chip. It sets the memory to 4 GB,
+adds the video settings from `launcher/prism/options-light.txt`, and carries a
+`packwiz.json` in which the heaviest mods (`LIGHT_OFF` in the script) are switched
+off. All mods are listed there, so the launcher does not open the list at the first
+start. Same server, same updates; the player can switch everything on later.
+
 ```bash
 python3 scripts/client/package_instance.py --commit "$COMMIT" \
     --output /tmp/uz-package --cache /tmp/uz-package-cache

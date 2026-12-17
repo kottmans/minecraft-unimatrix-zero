@@ -1,0 +1,8 @@
+renderDistance:6
+graphicsMode:0
+particles:1
+entityShadows:false
+entityDistanceScaling:0.75
+biomeBlendRadius:0
+mipmapLevels:2
+maxFps:60
