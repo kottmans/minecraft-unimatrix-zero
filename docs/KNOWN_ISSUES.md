@@ -1,7 +1,7 @@
 # Unimatrix Zero — Known issues
 
 Every problem we know about in pack version 4.3.0 (Minecraft 1.21.1 on NeoForge).
-Last checked: 2026-12-16.
+Last checked: 2026-12-17.
 
 **Keeping this list:** add a problem when it is found, with a number that is never
 reused, and say what is proven and what is only suspected. When it is solved, move
@@ -34,6 +34,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 30 | Many bee nests on trees near flowers | Dynamic Trees gives a tree a small chance of a nest each time it grows ([report](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1202)) | None yet; we can switch nests on dynamic trees off |
 | 31 | Dead trees have a few withered leaves | Our own fix for a crash, see [settings](MODS.md#settings-we-change) | None |
 | 32 | Pines of Biomes O' Plenty grow oddly, and birch branches can show holes where they meet | Faults in Dynamic Trees and its add-on ([pines](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/142), [birches](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1206)) | Wait for an update |
+| 36 | The game starts although the mod update before it failed | The updater's error window offers to go on without the failed files or without the update. Found in a review of its code, not tried (T-036) | Don't choose **Continue** or **Ignore update**. Cancel the launch and start again |
 | 34 | Woodcutting skills that raise axe speed do nothing on dynamic trees | Dynamic Felling sets its own pace and only counts the axe, Efficiency, sharpness and Haste | None yet; Feller works, because it gives Haste. Regular logs are not affected |
 
 ## Missing features

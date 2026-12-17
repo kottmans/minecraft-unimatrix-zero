@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The supported production baseline is Minecraft 26.3 / Fabric 0.20.1 / Java 25 (pack commit `9cde509`) until production moves to version 4.0.0: Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21, with the exact approved Packwiz metadata. Development/test revisions are not supported production releases. Update this section when production support changes.
+Supported is the release that the stable selector `launcher/stable-1.21.1.txt` names, on Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21, with its exact Packwiz metadata. The 26.3 / Fabric versions (up to 3.0.0) are no longer supported. Development/test revisions are not supported production releases. Update this section when production support changes.
 
 ## Reporting
 
@@ -13,7 +13,7 @@ Report vulnerabilities privately to the server maintainer using an existing trus
 - Online authentication and whitelist are mandatory. Least privilege: owner administration, explicit trusted group, ordinary survival without command teleportation. Verify saved LuckPerms grants and non-OP behavior; granular restrictions not yet confirmed.
 - Keep RCON, SSH, Unraid administration and other management interfaces private. Verify actual exposure; only intended game traffic should be tunneled. CI must not have administrative access to production.
 - Keep RCON passwords, Playit credentials, account keys, private player names/UUIDs, whitelist/ops lists, permission databases, seeds, world files, raw config exports and complete environment dumps outside public Git. Restrict access to backups and logs; redact private identifiers and tokens before sharing. Do not treat gitignore as a substitute for reviewing staged changes.
-- Preserve world/player data; use private backups and approved recovery operations. Nightly backups keep seven days and older archives are deleted by the backup plugin ([DEC-009](PROJECT.md#dec-009--production-backups-and-graceful-stop)); delete archive copies and restored data used in a restore drill afterwards. Recovery was last tested by a restore drill on 2026-12-14 (T-008).
+- Preserve world/player data; use private backups and approved recovery operations. Nightly backups keep seven days and older archives are deleted by the backup plugin ([DEC-009](PROJECT.md#dec-009--production-backups-and-graceful-stop)); delete archive copies and restored data used in a restore drill afterwards. Recovery was last tested by a restore drill on 2026-12-17 (T-035), with a backup of the 4.3.0 server.
 - Verify provider provenance, SHA hashes, dependencies, side, licenses and compatibility before accepting changes. No unapproved binary redistribution or untrusted update URLs. HTTPS verification is required for the permanent distribution endpoint; no insecure bypass.
 
 ## Threats and incident handling

@@ -24,9 +24,9 @@ Initial infrastructure milestone: a reproducible baseline release with working c
 ## Architecture
 
 - Git stores Packwiz manifests and exact provider metadata, selected sanitized server configuration, documentation and development tooling. Third-party JARs and live data are not tracked. `develop` integrates proposed work; `main` publishes approved stable content through GitHub Pages. A branch push is not proof of server deployment.
-- Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Stable and development selectors are separate, on `main` and `develop` respectively. The helper and permanent endpoints are verified on Linux. The development instance uses its permanent hook; the existing stable client stays pinned pending authorized cutover. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
-- Production is an Unraid Docker-hosted Fabric service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
-- Server releases are staged on Spock, never on Picard. `scripts/server/staging.py` resolves the server-side JARs of one commit, verifies them against pinned SHA-512 and boot-tests them in a disposable rootless Podman container using the production image family. Artifacts and test data stay outside Git. See [DEC-007](#dec-007--server-staging-artifacts).
+- Prism invokes Packwiz before game launch. Release Selector v2 discovers one approved SHA via the public GitHub Contents REST API, then invokes Packwiz against the immutable raw commit URL. Players of 4.0.0 and later use the stable selector `launcher/stable-1.21.1.txt` on `main`; the one for 26.3 is frozen and the development selector is retired (DEC-015). The helper is verified on Linux. GitHub Pages is a separate legacy distribution surface, not required for API discovery or immutable downloads.
+- Production is an Unraid Docker-hosted NeoForge service with persistent `/data`. Playit provides public game access via `mc.unimatrixzero.world`; Squarespace is registrar, Cloudflare authoritative DNS, Playit delegated subdomain DNS. Exact operational settings and diagnostic commands live in [OPERATIONS](docs/OPERATIONS.md). Access and secret policy live in [SECURITY](SECURITY.md).
+- Server releases are staged on Spock, never on Picard. `scripts/server/staging.py` resolves the server-side JARs of one commit, verifies them against pinned hashes, adds its `trees/` and data packs, and boot-tests them in a disposable rootless Podman container using the production image family. `scripts/server/deploy.sh` goes into the package and installs it on Picard, started by the maintainer. Artifacts and test data stay outside Git. See [DEC-007](#dec-007--server-staging-artifacts).
 - Production world and per-player data, permission database, secrets and private config are operator-owned, outside Git. Unraid's Appdata Backup plugin backs them up nightly on Picard; restores are drilled on Spock (DEC-009). Client personal files are client-owned. Packwiz metadata defines only the approved managed files. Never assume a repository copy is deployed.
 
 ## Decisions
@@ -108,7 +108,10 @@ no tool or CI job writes to production. See
 DEC-012: packwiz's CurseForge entries are also accepted, fetched from
 `mediafilez.forgecdn.net` by their pinned file ID and checked against their
 SHA-1; URL entries still must come from `cdn.modrinth.com` with SHA-256 or
-SHA-512.
+SHA-512. Amended 2026-12-17 (T-035): an artifact also holds the commit's `trees/`
+and data packs. A package for production (`--previous`) adds the changed files of
+`server/config/` and `deploy.sh`, which replaces the update scripts written by hand
+for each release. The maintainer starts it on Picard; it never deletes a world.
 
 ### DEC-008 — Release gating and Fabric launcher pin
 

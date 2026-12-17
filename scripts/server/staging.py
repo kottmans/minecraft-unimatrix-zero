@@ -4,7 +4,8 @@
 Development tooling. It never connects to or modifies the production server.
 
   stage      Resolve the server-side JARs of one Git commit into a new artifact
-             directory, verifying every hash, and write a manifest.
+             directory, with its trees/ and data packs, verifying every hash, and
+             write a manifest. With --previous, make it a package for production.
   verify     Compare a mods directory, or a sha512sum listing, with a manifest.
   boot-test  Start an artifact in a disposable rootless Podman container.
 
@@ -49,11 +50,18 @@ LOADER_BUILTINS = frozenset({"neoforge", "minecraft"})
 MOD_METADATA = "META-INF/neoforge.mods.toml"
 MANIFEST_NAME = "server-manifest.json"
 SUMS_NAME = "SHA512SUMS"
+PREVIOUS_SUMS_NAME = "PREVIOUS_SHA512SUMS"
+VERSIONS_NAME = "VERSIONS"
+DEPLOY_SCRIPT = "deploy.sh"
 USER_AGENT = "Unimatrix-Zero-ServerStaging/1.0"
 MAX_DOWNLOAD_BYTES = 512 * 1024 * 1024
 HEALTH_ATTEMPTS = 7
 HEALTH_RETRY_SECONDS = 5
 DEFAULT_IMAGE = "docker.io/itzg/minecraft-server:java21"
+DATAPACK_ROOT = "server/datapacks/"
+# LuckPerms keeps its data here on NeoForge (DEC-015); on Fabric it was mods/luckperms/.
+LUCKPERMS_DATABASE = "config/luckperms/luckperms-h2-v2.mv.db"
+EXTRA_FOLDERS = ("trees", "datapacks", "config")
 HEX = re.compile(r"[0-9a-f]+")
 
 
@@ -195,6 +203,7 @@ def plan_release(read, tree_paths: list[str]) -> dict:
     default_fmt = index.get("hash-format")
     server: list[dict] = []
     excluded: list[dict] = []
+    trees: list[str] = []
     indexed: set[str] = set()
     for entry in index.get("files", []):
         path = safe_relative(entry.get("file"))
@@ -202,12 +211,14 @@ def plan_release(read, tree_paths: list[str]) -> dict:
             raise StagingError(f"{path} is indexed twice")
         indexed.add(str(path))
         if not entry.get("metafile"):
-            # Client defaults (config/) and Dynamic Trees overrides (trees/): checked, never part of the server artifact.
+            # Client defaults (config/) are checked only; Dynamic Trees overrides (trees/) also go to the server.
             if path.parts[0] not in ("config", "trees") or path.name.endswith(".pw.toml"):
                 raise StagingError(f"{path}: only config/ files and trees/ may be indexed without metadata")
             fmt = entry.get("hash-format", default_fmt)
             if digest(fmt, read(str(path))) != expect_hash(entry.get("hash"), fmt, str(path)):
                 raise StagingError(f"{path} does not match {index_path}")
+            if path.parts[0] == "trees":
+                trees.append(str(path))
             continue
         is_mod = path.parent == PurePosixPath("mods")
         if not path.name.endswith(".pw.toml") or not (is_mod or str(path.parent) in CLIENT_PACK_DIRS):
@@ -224,6 +235,9 @@ def plan_release(read, tree_paths: list[str]) -> dict:
     unindexed = sorted(p for p in tree_paths if p.endswith(".pw.toml") and p not in indexed)
     if unindexed:
         raise StagingError("metadata missing from the index (run packwiz refresh): " + ", ".join(unindexed))
+    unindexed = sorted(p for p in tree_paths if p.startswith("trees/") and p not in indexed)
+    if unindexed:
+        raise StagingError("trees/ files missing from the index (run packwiz refresh): " + ", ".join(unindexed))
     reject_duplicates(server, "filename", "server filename")
     reject_duplicates(server + excluded, "modrinth_project", "Modrinth project")
     reject_duplicates(server + excluded, "curseforge_project", "CurseForge project")
@@ -236,6 +250,7 @@ def plan_release(read, tree_paths: list[str]) -> dict:
         "runtime": {"minecraft": versions["minecraft"], "neoforge": versions["neoforge"]},
         "server": sorted(server, key=lambda r: r["filename"]),
         "excluded": sorted(excluded, key=lambda r: r["metadata"]),
+        "trees": sorted(trees),
     }
 
 
@@ -381,6 +396,24 @@ def expected_mods(manifest: dict) -> dict[str, str]:
     return result
 
 
+def expected_extras(manifest: dict, folder: str) -> dict[str, str]:
+    """SHA-512 of the artifact's files below trees/, datapacks/ or config/."""
+    result = {}
+    for entry in manifest.get("extras", []):
+        path = safe_relative(entry["path"])
+        if path.parts[0] not in EXTRA_FOLDERS:
+            raise StagingError(f"unexpected file in manifest: {path}")
+        if path.parts[0] == folder:
+            result[str(path)] = entry["sha512"]
+    return result
+
+
+def hash_tree(root: Path, folder: str) -> dict[str, str]:
+    """SHA-512 of every file below root/folder, named from root."""
+    return {p.relative_to(root).as_posix(): digest("sha512", p.read_bytes())
+            for p in sorted((root / folder).rglob("*")) if p.is_file()}
+
+
 def hash_mods_dir(directory: Path) -> dict[str, str]:
     if not directory.is_dir():
         raise StagingError(f"{directory} is not a directory")
@@ -463,15 +496,52 @@ def new_directory(repo: Path, path: Path, label: str) -> Path:
 # --- stage -------------------------------------------------------------------
 
 
+def plan_commit(repo: Path, commit: str) -> dict:
+    tree = git(repo, "ls-tree", "-r", "--name-only", commit).decode().splitlines()
+    plan = plan_release(lambda path: git(repo, "show", f"{commit}:{path}"), tree)
+    plan["tree"] = tree
+    return plan
+
+
+def server_extras(repo: Path, commit: str, plan: dict) -> dict[str, bytes]:
+    """The commit's trees/ and data packs, under their names in an artifact."""
+    extras = {path: git(repo, "show", f"{commit}:{path}") for path in plan["trees"]}
+    for path in plan["tree"]:
+        if path.startswith(DATAPACK_ROOT):
+            extras[str(safe_relative(path).relative_to("server"))] = git(repo, "show", f"{commit}:{path}")
+    return extras
+
+
+def changed_config(repo: Path, previous: str, commit: str) -> dict[str, bytes]:
+    """Captured server settings that differ from the previous release.
+
+    The others stay as the server has them: mods rewrite their own files.
+    """
+    changed = {}
+    for line in git(repo, "diff", "--no-renames", "--name-status", previous, commit, "--", "server/config").decode().splitlines():
+        status, path = line.split("\t", 1)
+        if status == "D":
+            print(f"note: {path} was removed; remove it from production by hand if needed")
+        else:
+            changed[str(safe_relative(path).relative_to("server"))] = git(repo, "show", f"{commit}:{path}")
+    return changed
+
+
+def sums(hashes: dict[str, str]) -> str:
+    return "".join(f"{value}  {path}\n" for path, value in sorted(hashes.items()))
+
+
 def command_stage(args: argparse.Namespace) -> int:
     repo = repository_root()
     commit = resolve_commit(repo, args.commit)
+    previous = resolve_commit(repo, args.previous) if args.previous else None
+    if previous == commit:
+        raise StagingError("--previous is the same commit")
     output = new_directory(repo, args.output, "output")
     cache = args.cache.expanduser().resolve()
     if cache == repo or repo in cache.parents:
         raise StagingError(f"cache must be outside the repository: {cache}")
-    tree = git(repo, "ls-tree", "-r", "--name-only", commit).decode().splitlines()
-    plan = plan_release(lambda path: git(repo, "show", f"{commit}:{path}"), tree)
+    plan = plan_commit(repo, commit)
     print(f"Commit {commit}: {len(plan['server'])} server JARs, {len(plan['excluded'])} client-only excluded")
 
     work = Path(tempfile.mkdtemp(prefix=f".{output.name}.", dir=output.parent))
@@ -501,19 +571,45 @@ def command_stage(args: argparse.Namespace) -> int:
         errors = check_mod_set(entries)
         if errors:
             raise StagingError("server mod set failed checks:\n  " + "\n  ".join(errors))
+        extras = server_extras(repo, commit, plan)
+        if previous:
+            extras.update(changed_config(repo, previous, commit))
+        for path, data in extras.items():
+            target = work / safe_relative(path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
         manifest = {
             "format": 1,
             "commit": commit,
             "pack": plan["pack"],
             "runtime": plan["runtime"],
             "files": files,
+            "extras": [{"path": path, "sha512": digest("sha512", data), "size": len(data)}
+                       for path, data in sorted(extras.items())],
             "excluded": [{"metadata": r["metadata"], "filename": r["filename"], "side": r["side"]}
                          for r in plan["excluded"]],
         }
+        listed = {entry["path"]: entry["sha512"] for entry in files + manifest["extras"]}
+        if previous:
+            before = plan_commit(repo, previous)
+            if before["runtime"] != plan["runtime"]:
+                raise StagingError("the previous release runs another Minecraft or NeoForge version; "
+                                   "deploy.sh cannot change that")
+            manifest["previous"] = {"commit": previous, "version": before["pack"]["version"]}
+            old = {f"mods/{r['filename']}": digest("sha512", fetch(r, cache)) for r in before["server"]}
+            old |= {path: digest("sha512", data) for path, data in server_extras(repo, previous, before).items()}
+            for name, data in {
+                PREVIOUS_SUMS_NAME: sums(old).encode(),
+                VERSIONS_NAME: f"{before['pack']['version']} {plan['pack']['version']}\n".encode(),
+                DEPLOY_SCRIPT: Path(__file__).with_name(DEPLOY_SCRIPT).read_bytes(),
+            }.items():
+                (work / name).write_bytes(data)
+                listed[name] = digest("sha512", data)
         (work / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-        (work / SUMS_NAME).write_text("".join(f"{f['sha512']}  {f['path']}\n" for f in files))
+        (work / SUMS_NAME).write_text(sums(listed))
         if not report_comparison(expected_mods(manifest), hash_mods_dir(mods), "Staged files"):
             raise StagingError("staged files do not match the manifest")
+        check_extras(manifest, work)
         os.rename(work, output)
     except BaseException:
         shutil.rmtree(work, ignore_errors=True)
@@ -521,8 +617,17 @@ def command_stage(args: argparse.Namespace) -> int:
     sides = {s: sum(1 for f in files if f["side"] == s) for s in ("both", "server")}
     print(f"Staged {len(files)} JARs ({sides['both']} both, {sides['server']} server-only) "
           f"for Minecraft {plan['runtime']['minecraft']} / NeoForge {plan['runtime']['neoforge']}")
+    print("Also: " + ", ".join(f"{len(expected_extras(manifest, folder))} {folder} files" for folder in EXTRA_FOLDERS))
+    if previous:
+        print(f"Package: updates {before['pack']['version']} to {plan['pack']['version']} with {DEPLOY_SCRIPT}")
     print(f"Artifact: {output}")
     return 0
+
+
+def check_extras(manifest: dict, artifact: Path) -> None:
+    for folder in EXTRA_FOLDERS:
+        if expected_extras(manifest, folder) != hash_tree(artifact, folder):
+            raise StagingError(f"{folder}/ does not match the manifest")
 
 
 # --- verify ------------------------------------------------------------------
@@ -689,7 +794,6 @@ def apply_server_config(repo: Path, commit: str, data: Path) -> int:
 
 
 LEVEL_TYPE = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
-DATAPACK_ROOT = "server/datapacks/"
 
 
 def apply_datapacks(repo: Path, commit: str, data: Path, paths: list[str], level: str = "world") -> list[str]:
@@ -722,6 +826,9 @@ def command_boot_test(args: argparse.Namespace) -> int:
     expected = expected_mods(manifest)
     if not report_comparison(expected, hash_mods_dir(artifact / "mods"), "Artifact"):
         raise StagingError("artifact does not match its manifest")
+    check_extras(manifest, artifact)
+    if "extras" not in manifest and git(repo, "ls-tree", "--name-only", manifest["commit"], "--", "trees").strip():
+        raise StagingError("this artifact was staged without trees/; stage it again")
     workdir = new_directory(repo, args.workdir, "workdir")
     heap = memory_bytes(args.heap)
     limit_mib = (heap + (2 << 30)) >> 20
@@ -774,19 +881,26 @@ def command_boot_test(args: argparse.Namespace) -> int:
             ("Restored mods match manifest", matches, f"{len(baseline)} JARs", False),
         ]
         if "luckperms" in expected_ids:
-            database = data / "mods" / "luckperms" / "luckperms-h2-v2.mv.db"
-            pre_checks.append(("LuckPerms database restored", database.is_file(),
-                               str(database.relative_to(data)), True))
+            database = data / LUCKPERMS_DATABASE
+            pre_checks.append(("LuckPerms database restored", database.is_file(), LUCKPERMS_DATABASE, True))
+        for folder, root in (("trees", data), ("datapacks", data / level)):
+            wanted = expected_extras(manifest, folder)
+            found = {path: value for path, value in hash_tree(root, folder).items()
+                     if folder == "trees" or path.split("/")[1] in {name.split("/")[1] for name in wanted}}
+            pre_checks.append((f"Restored {folder}/ matches manifest", found == wanted, f"{len(found)} files", False))
         restore_report = {"restore_archive": restore.name, "archive_sha256": archive_hash,
                           "archive_root": archive_root, "level": level,
                           "region_files": regions, "restored_mods_match_manifest": matches}
     else:
         data.mkdir()
         shutil.copytree(artifact / "mods", data / "mods")
+        if (artifact / "trees").is_dir():
+            shutil.copytree(artifact / "trees", data / "trees")
         config_count = apply_server_config(repo, commit, data)
         datapacks = apply_datapacks(repo, commit, data, args.datapack or [])
         baseline = expected
         expected_ids = {mod_id for f in manifest["files"] for mod_id in f["mod_ids"][:1]}
+    trees = hash_tree(data, "trees")
 
     env = {
         "EULA": "TRUE",
@@ -843,6 +957,7 @@ def command_boot_test(args: argparse.Namespace) -> int:
         record(f"{label}: console (rcon-cli list)", players.returncode == 0, players.stdout.strip(), required)
         matched = not any(compare(baseline, hash_mods_dir(data / "mods")))
         record(f"{label}: mods unchanged after boot", matched, "", required)
+        record(f"{label}: trees/ unchanged after boot", hash_tree(data, "trees") == trees, f"{len(trees)} files", required)
         return True
 
     def stop(name: str, label: str, required: bool = True) -> None:
@@ -928,6 +1043,8 @@ def main(argv: list[str] | None = None) -> int:
     stage.add_argument("--commit", required=True, help="Git revision; recorded as the full commit ID")
     stage.add_argument("--output", required=True, type=Path, help="new artifact directory (must not exist)")
     stage.add_argument("--cache", required=True, type=Path, help="download cache keyed by file hash")
+    stage.add_argument("--previous", metavar="REVISION",
+                       help="the release production runs now; adds deploy.sh and what it needs to update from it")
 
     verify = commands.add_parser("verify", help="compare JARs with an artifact manifest")
     verify.add_argument("--manifest", required=True, type=Path)

@@ -1,6 +1,6 @@
 # Unimatrix Zero — Operations Runbook
 
-**Last documented:** 2026-12-16 (section 9.6); the rest 2026-12-14\
+**Last documented:** 2026-12-17 (sections 1 to 3, 5.2 and 9); the rest 2026-12-14\
 **Scope:** Existing production Minecraft server, networking, modpack distribution, administration, troubleshooting and recovery.\
 **Status:** Production baseline operational when last tested and released as `v1.0.0`; the release procedure is in [RELEASE](RELEASE.md).
 
@@ -23,7 +23,7 @@
 
 ## 1. Architecture
 
-Unimatrix Zero is a persistent, whitelisted Java Edition Fabric survival server. The live world must be preserved when introducing new mods, changing configuration or upgrading the runtime.
+Unimatrix Zero is a persistent, whitelisted Java Edition survival server on NeoForge. The live world must be preserved when introducing new mods, changing configuration or upgrading the runtime.
 
 ```mermaid
 flowchart LR
@@ -37,7 +37,7 @@ flowchart LR
     R --> B[Release selectors and immutable pack commits]
     B --> C[Prism + release selector + Packwiz clients]
     B --> G[Spock: staged server artifact and isolated boot test]
-    G -. controlled deployment planned .-> S
+    G -->|deploy.sh, started by the maintainer| S
 ```
 
 The Minecraft connection and the HTTP(S) modpack distribution are separate services. An outage of GitHub Pages should not require restarting Minecraft. Likewise, a Playit connection failure does not necessarily indicate a modpack hosting problem.
@@ -63,11 +63,10 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Host OS | Unraid 7.2.8 (flash backup name, 2026-12-14) |
 | CPU / system RAM | Intel Core i7-13700K / approximately 64 GB |
 | Container name | `itzg-minecraft-server` |
-| Image | `itzg/minecraft-server@sha256:024db339…` (pinned 2026-12-14; full digest below) |
-| Minecraft | `26.3` |
-| Loader | Fabric `0.20.1` |
-| Fabric API | `0.167.0+26.3` (last recorded) |
-| Java | 25 |
+| Image | `itzg/minecraft-server@sha256:34d9cc2d392774859412d7a73ce6c6e9849d01f1c5b6e11cdd05a1a55f57e6d8` (a `java21` build, pinned 2026-12-16) |
+| Minecraft | `1.21.1` |
+| Loader | NeoForge `21.1.268` |
+| Java | 21 |
 | Java heap | `8G` |
 | Host data path | `/mnt/applications/appdata/minecraft/` (pool path, since 2026-12-14; same files as `/mnt/user/appdata/minecraft/`) |
 | Container data path | `/data` |
@@ -80,20 +79,19 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Empty server pause | 60 seconds (last recorded) |
 | Authentication | Online mode and whitelist enabled |
 | Timezone | `America/Chicago` |
-| Server mods | 136 JARs (v2.1.0, `9bcd146`, unchanged in v2.2.0; v2.0.0 had 131, v1.0.0 78) |
+| Server mods | 193 JARs (4.3.0, `c2645c7`), with `trees/` and three data packs |
 
-The `java25` image tag is mutable. Pinning the Minecraft and Fabric versions is not the same as pinning the container image. Capture the actual image ID/digest before an upgrade or recovery. On 2026-12-14 production reported `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5` (built 2026-12-13). T-007 staging tested that digest and the newer `java25` build `sha256:e02611ec1fb3d5e7b96fb3ff80f4ee741d5f145e7e6fd868d0edd4de2e322669`. Since T-014 (2026-12-14) the template's Repository is pinned to the production digest, so Apply does not change the image; update it deliberately after a staging boot test. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
+The `java21` image tag is mutable, so the template pins the digest: **Apply** does not change the image. Update it deliberately after a staging boot test with the new digest. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
 
 ### 2.2 Docker template
 
-In Unraid, open **Docker → itzg-minecraft-server → Edit**. Repository: `itzg/minecraft-server@sha256:024db339c6352f0949bc176fe918bf422bdfbf7e408b93014ca5432071574ff5`. These are the recorded runtime pins, not a complete replacement template:
+In Unraid, open **Docker → itzg-minecraft-server → Edit**. Repository: `itzg/minecraft-server@` with the digest from section 2.1. These are the recorded runtime pins, not a complete replacement template:
 
 ```dotenv
-TYPE=FABRIC
-VERSION=26.3
-FABRIC_LOADER_VERSION=0.20.1
-FABRIC_LAUNCHER_VERSION=1.1.2
-LEVEL_TYPE=wover:normal
+TYPE=NEOFORGE
+VERSION=1.21.1
+NEOFORGE_VERSION=21.1.268
+LEVEL_TYPE=unimatrix:spaced
 MEMORY=8G
 TZ=America/Chicago
 ```
@@ -110,7 +108,7 @@ Recorded Extra Parameters:
 
 **Important startup decision:** `MODS_FILE` was removed because provider HTTP 500 errors caused startup failures even when all necessary mods were already on disk. `REMOVE_OLD_MODS` was not configured. A leftover `mods.txt` is not the live source of truth. Resolve and download updates separately; do not restore automatic boot-time mod downloads as a troubleshooting shortcut.
 
-**Startup network dependency** (found in T-007 staging; not tested on production): with `FABRIC_LAUNCHER_VERSION` unset, the image asks `meta.fabricmc.net` for the latest Fabric launcher on every start. Without network, staging failed with `'install-fabric-loader' command failed` before Minecraft started. With `FABRIC_LAUNCHER_VERSION=1.1.2`, the launcher already in the data directory, it started offline from cached files. On 2026-12-14 production had `FABRIC_LAUNCHER_VERSION=` (empty), which the image treats as `LATEST` (1.1.2 at that date). Production has pinned `FABRIC_LAUNCHER_VERSION=1.1.2` since T-014 (DEC-008 in PROJECT.md); its first start logged `Fabric launcher for minecraft 26.3 loader 0.20.1 is already available`. If a Fabric metadata outage blocks a restart, pinning the launcher version already present in `/data` is the workaround tested in staging; record any template change.
+**Startup without internet:** in staging boot tests (4.0.0 and 4.3.0) the server also restarted with no network. Production itself was never tried that way. (The Fabric server needed a pinned launcher for this: [DEC-008](../PROJECT.md#dec-008--release-gating-and-fabric-launcher-pin).)
 
 **Stop timeout** (found and fixed 2026-12-14): the template set `STOP_SERVER_ANNOUNCE_DELAY=30`, so on a stop signal the image announces the shutdown in game and waits 30 seconds before stopping the server. Unraid's Docker manager, used by the web interface and the Appdata Backup plugin, passes Docker an explicit stop timeout (`DOCKER_TIMEOUT`, 10 seconds unless set), which overrides any `--stop-timeout` on the container. Those stops killed the server before it saved. The variable was removed with T-014 (DEC-009 in PROJECT.md); afterwards a 10-second stop took 2.6 seconds with `Saving worlds` logged. With the expanded pack a clean stop took about 7 seconds and a busy one more than 10, so `DOCKER_TIMEOUT` in `/boot/config/docker.cfg` was raised from 10 to 60 seconds on 2026-12-14 (backup `docker.cfg.bak-20261214`). Unraid reads it on each request; recheck it after saving the Docker settings page. Do not reintroduce a stop delay unless `DOCKER_TIMEOUT` exceeds it plus the save time. Manual restarts use `docker restart -t 120`.
 
@@ -127,7 +125,7 @@ docker inspect --format 'OpenStdin={{.Config.OpenStdin}} TTY={{.Config.Tty}}' "$
 docker inspect --format '{{json .Config.Healthcheck}}' "$MC"
 docker port "$MC"
 docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$MC" \
-  | grep -E '^(TYPE|VERSION|FABRIC_LOADER_VERSION|MEMORY|INIT_MEMORY|MAX_MEMORY|TZ|UID|GID|ENABLE_AUTOPAUSE|AUTOPAUSE_TIMEOUT_EST|AUTOPAUSE_TIMEOUT_INIT|MODS_FILE|REMOVE_OLD_MODS)='
+  | grep -E '^(TYPE|VERSION|NEOFORGE_VERSION|MEMORY|INIT_MEMORY|MAX_MEMORY|TZ|UID|GID|ENABLE_AUTOPAUSE|AUTOPAUSE_TIMEOUT_EST|AUTOPAUSE_TIMEOUT_INIT|MODS_FILE|REMOVE_OLD_MODS)='
 docker exec "$MC" java -version
 
 find "$DATA/mods" -maxdepth 1 -type f -name '*.jar' | wc -l
@@ -157,12 +155,13 @@ Container replacement should leave the host bind mount intact. Removing the bind
 
 ```text
 /mnt/applications/appdata/minecraft/   # host (pool path); mapped to /data
-├── world/                       # current world (v2, created 2026-12-14), dimensions, player data
-├── world-v1.0.0/                # retired v1.0.0 world, kept intact (DEC-010)
-│   └── datapacks/               # world-specific datapacks
+├── world/                       # current world (created 2026-12-16 with 4.2.0), dimensions, player data
+│   └── datapacks/               # our three data packs
+├── world-v1.0.0/                # retired v1.0.0 world, kept intact (DEC-010); 26.3, cannot be opened by 1.21.1
 ├── mods/                        # actual production mod JARs
-│   └── luckperms/               # LuckPerms H2 permission database and libraries (confirmed 2026-12-14)
+├── trees/                       # our changes to Dynamic Trees, from the repository
 ├── config/                      # runtime mod configuration
+│   └── luckperms/               # LuckPerms H2 permission database and libraries (confirmed 2026-12-17)
 ├── logs/                        # server log files
 ├── server.properties            # server configuration; may contain secrets
 ├── whitelist.json               # private
@@ -170,7 +169,7 @@ Container replacement should leave the host bind mount intact. Removing the bind
 └── ...                          # LuckPerms data, generated files, loader files
 ```
 
-The tree is illustrative, not an exhaustive inventory. Locate the actual LuckPerms storage and any external database before designing backups. Production LuckPerms uses `storage-method = "h2"`; its database `luckperms-h2-v2.mv.db`, `contexts.json` and downloaded `libs/` are in `mods/luckperms/` (confirmed 2026-12-14). Back up and preserve that directory with the world. Preserve all relevant world/dimension data, player inventories, statistics, advancements, datapacks and configuration. Do not change `level-name` or select a blank world to solve a startup problem.
+The tree is illustrative, not an exhaustive inventory. Locate the actual LuckPerms storage and any external database before designing backups. Production LuckPerms uses `storage-method = "h2"`; its database `luckperms-h2-v2.mv.db`, `contexts.json` and downloaded `libs/` are in `config/luckperms/` (confirmed 2026-12-17; on Fabric they were in `mods/luckperms/`). Back up and preserve that directory with the world. Preserve all relevant world/dimension data, player inventories, statistics, advancements, datapacks and configuration. Do not change `level-name` or select a blank world to solve a startup problem.
 
 The public Git repository contains pack metadata and deliberately selected configuration material, not private player/world data. The host's appdata share and Unraid template must be backed up independently of Git. Parity protection, if present, is not a backup.
 
@@ -258,7 +257,7 @@ Detach from the interactive Docker console with **Ctrl+P, then Ctrl+Q**. Do not 
 - The owner retains OP and LuckPerms administration access. Trusted players receive selected permissions rather than OP.
 - `default`: ordinary survival, no command-based teleportation (including future home, warp, spawn, back or teleport-request commands).
 - `trusted`: selected gameplay/admin conveniences; verify the saved permission nodes and inheritance instead of assuming the policy matches the database.
-- Installed permission mods: LuckPerms Fabric `5.5.85` and Vanilla Permissions `0.3.6+26.1.2`.
+- Installed permission mod: LuckPerms NeoForge `5.4.150`. Vanilla Permissions has no NeoForge build, so Minecraft's own commands follow operator levels only, and the nodes below have no effect on them ([known issue](KNOWN_ISSUES.md#not-checked-yet) 16).
 
 These are the eight historically discussed trusted nodes; audit actual permissions before making changes:
 
@@ -351,7 +350,7 @@ Do not run bulk update commands blindly, change the game version independently, 
 
 ### 6.3 GitHub Pages publishing
 
-The repository uses `.github/workflows/publish-pack.yml` with GitHub Actions as the Pages source. Initial workflow commit: `9bc7b8e`; a successful deployment was observed. The current workflow stages `pack.toml`, `index.toml`, `mods/` and a `.nojekyll` marker for static hosting. It does not yet automatically publish all future managed configuration/resource/datapack directories. Extend and validate it before indexing additional file types.
+The repository uses `.github/workflows/publish-pack.yml` with GitHub Actions as the Pages source. Initial workflow commit: `9bc7b8e`; a successful deployment was observed. The current workflow stages `pack.toml`, `index.toml`, `mods/` and a `.nojekyll` marker for static hosting. It leaves out `config/`, `resourcepacks/` and `trees/`, which the index lists, so this copy cannot be installed from. Our launcher does not use it.
 
 Review Actions runs and Pages settings:
 
@@ -385,7 +384,7 @@ These comparisons cover two manifests, not every indexed payload. Validate all m
 
 ### 7.1 Known-good Prism profile
 
-Version 4.0.0: Prism Launcher with Minecraft `1.21.1`, NeoForge `21.1.268` and Java 21. Instances for 26.3 (Fabric `0.20.1`, Java 25) connect to production until it moves (section 9.6) and cannot be updated to 4.0.0. Obtain Java and the launcher from their official sources. The baseline uses Packwiz installer bootstrap to synchronize before Minecraft starts.
+Version 4.0.0: Prism Launcher with Minecraft `1.21.1`, NeoForge `21.1.268` and Java 21. Instances for 26.3 (Fabric) can no longer join and cannot be updated to 4.0.0. Obtain Java and the launcher from their official sources. The baseline uses Packwiz installer bootstrap to synchronize before Minecraft starts.
 
 Spock's Flatpak Prism instances directory:
 
@@ -403,7 +402,7 @@ The 26.3 stable, test and development instances on Spock were deleted on 2026-12
 
 Players import the Prism instance package from the GitHub release, which sets up everything below ([player package](RELEASE.md#player-package)). It pins the Packwiz bootstrap v0.0.3 and installer v0.5.14 by SHA-256.
 
-To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `release-selector.jar` in its Minecraft directory, then in **Edit → Settings → Custom Commands** enable the per-instance override and set the pre-launch command. Stable channel for 4.0.0, once released:
+To set up an instance by hand, put `packwiz-installer-bootstrap.jar` and `release-selector.jar` in its Minecraft directory, then in **Edit → Settings → Custom Commands** enable the per-instance override and set the pre-launch command. Stable channel for 4.0.0 and later:
 
 ```bash
 "$INST_JAVA" -jar "$INST_MC_DIR/release-selector.jar" "$INST_MC_DIR" "https://api.github.com/repos/kottmans/minecraft-unimatrix-zero/contents/launcher/stable-1.21.1.txt?ref=main"
@@ -453,7 +452,7 @@ If a command fails, inspect the state/logs instead of continuing blindly. The co
 
 | Symptom | First checks | Avoid |
 | --- | --- | --- |
-| Server fails to start | Docker state/logs, free space, bind mount, Fabric/Java pins, Fabric metadata reachability (`install-fabric-loader` error, section 2.2), incompatible dependencies | Deleting world or updating every mod |
+| Server fails to start | Docker state/logs, free space, bind mount, NeoForge/Java pins, incompatible dependencies | Deleting world or updating every mod |
 | Local connection fails | Server running/healthy, wake from pause, LAN address, published port, matching game profile | Disabling authentication or whitelist |
 | LAN works, remote fails | Playit agent/tunnel, endpoint and SRV/NS delegation, actual Minecraft join | Changing modpack hosting DNS |
 | Remote TCP works but join fails | Client/server versions, disconnect message, whitelist, logs, shared mod hashes | Assuming tunnel connectivity proves compatibility |
@@ -473,11 +472,11 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ## 9. Backups, deployment and disaster recovery
 
-**Status:** server artifact staging and isolated boot tests are implemented ([server staging](DEVELOPMENT.md#server-staging)). Nightly backups run on Picard (section 9.2); one passed an isolated restore drill on 2026-12-14, and since that day their stop lets the server save. There is no off-host retention (DEC-009). The deployment steps below have not yet been exercised with a content change; recovery steps beyond the restore drill remain untested. Git is not a world backup.
+**Status:** releases are staged and boot-tested on Spock ([server staging](DEVELOPMENT.md#server-staging)) and installed with `deploy.sh` (section 9.5). Nightly backups run on Picard (section 9.2). The last restore test was on 2026-12-17, with a backup of 4.3.0 made that morning ([T-035](../COMPLETED_TASKS.md#t-035--safe-server-updates-and-backups)). There is no off-host copy (DEC-009). Git is not a world backup.
 
 ### 9.1 Before any production change
 
-1. Record the deployed pack commit, image digest, Minecraft/Fabric/Java versions, mod hashes and configuration state.
+1. Record the deployed pack commit, image digest, Minecraft/NeoForge/Java versions, mod hashes and configuration state.
 2. Export/save the current Unraid container template privately, including credentials and actual host/network settings.
 3. Announce maintenance; flush world saves and stop gracefully.
 4. Create a full backup of the bind-mounted data and any external permission database or other external state. Keep it on independent storage; verify archive integrity and available space.
@@ -486,9 +485,9 @@ Do not preemptively reduce generation, view distance or thread settings without 
 
 ### 9.2 Backups (Picard)
 
-Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one container at a time. It stops the container, archives the whole data directory as `itzg-minecraft-server.tar.zst` (world and dimensions, configuration, `mods/` including `mods/luckperms/`, whitelist, ops and server properties), verifies the archive against the data, and starts the container again. Each run's folder also holds the Unraid container templates, and a flash-drive backup is kept beside it. Players are disconnected for about a minute. The plugin's allowed source paths include `/mnt/applications/appdata/minecraft`, the container's direct pool mapping (section 2.2). The backups are on an array disk separate from the pool that holds appdata; destination, schedule and retention are recorded privately (section 11). Parity is not a backup, and there is no off-host copy (DEC-009 in PROJECT.md). Archives contain private data (player data, whitelist, ops, RCON settings); keep them on restricted storage.
+Unraid's Appdata Backup plugin backs up the Minecraft container nightly, one container at a time. It stops the container, archives the whole data directory as `itzg-minecraft-server.tar.zst` (world and dimensions, `config/` including `config/luckperms/`, `mods/`, `trees/`, whitelist, ops and server properties), verifies the archive against the data, and starts the container again. Each run's folder also holds the Unraid container templates, and a flash-drive backup is kept beside it. Players are disconnected for about a minute. Under **Appdata source(s)** the plugin must list the parent folder `/mnt/applications/appdata`, never `/mnt/applications/appdata/minecraft` itself: it skips a container folder that is exactly a source path, keeps only `downloads/`, and still reports "Backup created without issues". That happened on 2026-12-15, 16 and 17, after the move to the direct pool path; corrected on 2026-12-17. The list only tells the plugin which container folders belong to appdata: it copies the folders of the selected containers, not the whole source. The backups are on an array disk separate from the pool that holds appdata; destination, schedule and retention are recorded privately (section 11). Parity is not a backup, and there is no off-host copy (DEC-009 in PROJECT.md). Archives contain private data (player data, whitelist, ops, RCON settings); keep them on restricted storage.
 
-**Graceful stop:** the plugin stops the container with Unraid's `DOCKER_TIMEOUT`, 60 seconds since 2026-12-14 (section 2.2). Until 2026-12-14 a 30-second shutdown announcement made it kill the server before it saved, so earlier archives hold the world as of its last autosave. Check occasionally that the plugin's `backup.log` reports the Minecraft stop well inside the timeout and that the server log for that night shows `Saving worlds`.
+**Graceful stop:** the plugin stops the container with Unraid's `DOCKER_TIMEOUT`, 60 seconds since 2026-12-14 (section 2.2). Until 2026-12-14 a 30-second shutdown announcement made it kill the server before it saved, so earlier archives hold the world as of its last autosave. Look at the size of `itzg-minecraft-server.tar.zst` after every change to the container's paths or to the plugin: it was 2.85 GB on 2026-12-17, with the old world; the empty ones were 111 bytes. Check occasionally that the plugin's `backup.log` reports the Minecraft stop well inside the timeout and that the server log for that night shows `Saving worlds`.
 
 A backup is not proven until it restores. Compute the archive's SHA-256 on Picard, copy the archive to Spock with a `sha256sum`-format `ARCHIVE.sha256` beside it, and run the [restore drill](DEVELOPMENT.md#restore-drill), which boots it in isolation on production's image and compares its JARs with the release manifest.
 
@@ -499,7 +498,7 @@ The release steps are in [RELEASE](RELEASE.md); these are the checks behind them
 - Stage the exact release commit with `staging.py stage` (server-side JARs verified against their pinned hashes: SHA-512 for Modrinth, SHA-1 for CurseForge; static dependency and side checks) and pass `boot-test` with the image digest intended for production. Before changing production, compare its JARs with the previous release manifest using `verify --listing`. Do not download over the live `mods/` directory.
 - Test a clean world and a separate copy of production; protect the live world during world-generation changes, mod removals and registry migrations.
 - Verify startup, existing chunks, inventories, dimensions, permissions, gameplay, restart persistence and multiplayer from a matching client.
-- During a maintenance window, back up production, stop it, apply the approved files and config migrations, restart and verify health and actual multiplayer.
+- During a maintenance window, run the release's `deploy.sh` (section 9.5), then check the log and join.
 - Only advertise the corresponding approved client release after server verification, with a coordinated maintenance/update plan. Keep the previous manifest and backup.
 - Record deployment date, commit/tag, backup reference and test results. No GitHub Actions runner should receive direct administrative access to Picard.
 
@@ -519,22 +518,37 @@ The exact restore commands depend on actual backup layout, ownership and replace
 
 ### 9.5 Server artifact pins and rollback plan
 
-v1.0.0 needed no deployment, because production's live JARs already matched its manifest. v2.0.0 was deployed by this procedure on 2026-12-14 (T-011); its rollback copy of the v1.0.0 JARs is in `/mnt/user/appdata/unimatrix-releases/60ae15eeae72/mods/`, with the old world kept as `world-v1.0.0`. v2.1.0 (T-017) added five server JARs to v2.0.0's 131 without replacing the rest; the artifact is in `/mnt/user/appdata/unimatrix-releases/9bcd146b1844/`. Rolling it back means stopping the server, deleting those five JARs and verifying against the `da4d214` manifest; blocks placed from the removed Macaw's mods would disappear. v2.2.0 (T-019) changed no server JARs.
+**Updating.** On Spock, stage the release against the one production runs now, which is the commit in `launcher/stable-1.21.1.txt` ([server staging](DEVELOPMENT.md#server-staging)), and copy the package to its own folder in `unimatrix-releases/` on Picard. Then, in Picard's terminal:
 
-- **Pins.** An artifact's `server-manifest.json` records the pack commit, index hash, Minecraft and Fabric versions, and each server JAR's SHA-512 and provider IDs. The boot-test report records the image digest, Java version and Fabric launcher. Keep both for the current and previous production releases. Production's image digest is in section 2.1. Its 78 top-level JARs, restored from the 2026-12-14 nightly backup, match the `60ae15e` manifest.
-- **Preserve runtime data under `mods/`.** Production's LuckPerms permission database and libraries are in `mods/luckperms/` (section 3). A deployment replaces top-level `*.jar` files only. Never delete, swap or replace the whole `mods/` directory.
-- **Apply** (after a verified backup and graceful stop): move the current top-level JARs to a dated directory outside `mods/`, copy in the artifact's JARs, then check the result against the manifest with `verify --listing` before starting. Files copied as root on Picard are unreadable to the server, which then fails with `Mod discovery failed` (seen 2026-12-14); fix with `chown --reference=mods/luckperms mods/*.jar` and `chmod 644 mods/*.jar`.
-- **Roll back** a release that failed before the world ran on it: stop, restore the retained JARs (or re-stage the previous commit), verify them against the previous manifest and start. Keep or revert the stable selector so clients match the server. Once the new release has run against the world, restore JARs, configuration and the pre-deployment world backup together (section 9.4); JARs alone may not reverse registry or world-format changes.
-- **Configuration** changes are separate, recorded migrations. Artifacts never carry production configuration.
+```bash
+bash /mnt/applications/appdata/unimatrix-releases/RELEASE/deploy.sh
+```
+
+| Step | What `deploy.sh` does | If it fails |
+| --- | --- | --- |
+| 1 | Checks every file of the package, that the server runs exactly the previous release (mods, `trees/`, data packs), and that there is room for two copies of the world | Nothing is changed |
+| 2 | Copies the new files next to the server and checks them, then stops it. It goes on only if the server is down and logged that it saved the world | The old version is started again |
+| 3 | Saves `world/`, `config/` and `trees/` to `before.tar` and compares it with the originals | The old version is started again |
+| 4 | Moves the old files aside and the new ones in, and checks the result | The old version is put back, with its world and settings |
+| 5 | Starts the server. It must finish starting, answer three times in a row, answer on its console, have our data packs switched on and still hold the right files | The old version is put back, with its world and settings |
+
+It deletes nothing. Whatever it replaced, `before.tar`, a failed new version and the messages are in `kept-DATE` beside the script, and each update needs about the size of the world. Remove an old `kept-DATE` folder by hand once a newer nightly backup exists. After a power cut in the middle of an update, do not start the server: compare the data folder with `kept-DATE` first.
+
+It changes mods, `trees/`, our data packs, and those files of `server/config/` that differ between the two releases. Other settings stay as the server has them. It cannot start a new world, or change Minecraft, NeoForge, the image or the container template; those remain separate, approved steps.
+
+- **Old scripts.** Do not run the `update.sh` of an earlier release. They go on after a damaged file or a failed stop, and those of 4.1.0 and 4.2.0 can delete the world. Those two were renamed to `update.sh.OLD-DO-NOT-RUN` on 2026-12-17. The one of 4.0.0 starts a new world too, but refuses once someone has played.
+- **Pins.** `server-manifest.json` records the pack commit, index hash, Minecraft and NeoForge versions, each JAR's SHA-512 and provider IDs, and the hashes of `trees/` and the data packs. The boot-test report records the image digest and Java version. Keep both for the current and previous production releases.
+- **Going back later.** Once a release has run on the world, its mods may have changed it. Restore JARs, `config/`, `trees/` and the world from before the update together (section 9.4), and point the stable selector at the previous release.
+- **By hand.** Replace top-level `*.jar` files only, never the whole `mods/` directory, and check the result with `verify --listing` before starting. Files copied as root on Picard are unreadable to the server, which then fails with `Mod discovery failed` (seen 2026-12-14): use `chown --reference=whitelist.json mods/*.jar` and `chmod 644 mods/*.jar`.
+
+Earlier releases: v1.0.0 needed no deployment; v2.0.0 (T-011) and v2.1.0 (T-017) were installed by hand. Their artifacts are in `unimatrix-releases/` on Picard.
 
 ### 9.6 Moving production to 4.0.0
 
-Done on 2026-12-15 and 2026-12-16. Sections 2 to 9 still describe the 26.3 setup;
-where they differ, this section is right. Deployed on 2026-12-16: 180 server JARs of
+Done on 2026-12-15 and 2026-12-16. Deployed on 2026-12-16: 180 server JARs of
 the 4.0.0 release (LuckPerms 5.4.150) and its three data packs, on a new world, with
 image `itzg/minecraft-server@sha256:34d9cc2d392774859412d7a73ce6c6e9849d01f1c5b6e11cdd05a1a55f57e6d8`.
-Checked: mod hashes, data packs, whitelist, server ping and a player's join. Not
-checked: a restore of a 4.0.0 backup.
+Checked: mod hashes, data packs, whitelist, server ping and a player's join.
 
 Version 4.0.0 runs Minecraft 1.21.1 on NeoForge with Java 21 and a new world
 ([DEC-015](../PROJECT.md#dec-015--minecraft-1211-on-neoforge)). Container template changes:

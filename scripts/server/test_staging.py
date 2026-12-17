@@ -1,5 +1,7 @@
 """Offline tests for staging.py. Run: python3 -m unittest discover -s scripts/server"""
 
+import argparse
+import contextlib
 import hashlib
 import io
 import json
@@ -8,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 import staging
 from staging import StagingError
@@ -173,6 +176,15 @@ class PlanReleaseTest(unittest.TestCase):
         with self.assertRaisesRegex(StagingError, "does not match index.toml"):
             staging.plan_release(lambda p: b"tampered" if p == "config/x.json" else read(p), tree)
 
+    def test_tree_files_are_listed_for_the_server_and_must_be_indexed(self):
+        tree_file = b'{"tree": 1}'
+        extra = f'[[files]]\nfile = "trees/a/x.json"\nhash = "{hashlib.sha256(tree_file).hexdigest()}"\n'
+        read, tree = pack({"mods/a.pw.toml": metadata("a.jar")}, extra_index=extra, tree_extra=["trees/a/x.json"])
+        files = {"trees/a/x.json": tree_file}
+        self.assertEqual(staging.plan_release(lambda p: files.get(p) or read(p), tree)["trees"], ["trees/a/x.json"])
+        with self.assertRaisesRegex(StagingError, "trees/ files missing from the index"):
+            staging.plan_release(lambda p: files.get(p) or read(p), [*tree, "trees/a/forgotten.json"])
+
     def test_rejects_non_metadata_entries_outside_config(self):
         extra = '[[files]]\nfile = "options.txt"\nhash = "' + "0" * 64 + '"\n'
         read, tree = pack({"mods/a.pw.toml": metadata("a.jar")}, extra_index=extra)
@@ -325,6 +337,86 @@ class RestoreTest(unittest.TestCase):
             staging.find_data_root(self.root)
         with self.assertRaisesRegex(StagingError, "no server.properties"):
             staging.find_data_root(self.root / "a" / "backups" / "missing")
+
+
+class StageTest(unittest.TestCase):
+    """`stage` on a small repository with two releases."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo, self.cache = self.root / "repo", self.root / "cache"
+        self.repo.mkdir()
+        staging.git(self.repo, "init", "-q")
+        self.first = self.release("1.0.0", {"a.jar": jar("a"), "gone.jar": jar("gone")}, {
+            "trees/t.json": b"old", "server/config/same.toml": b"same", "server/config/x.toml": b"1",
+            "server/datapacks/fixes/pack.mcmeta": b"{}"})
+        self.second = self.release("1.1.0", {"a.jar": jar("a"), "b.jar": jar("b")}, {
+            "trees/t.json": b"new", "server/config/same.toml": b"same", "server/config/x.toml": b"2",
+            "server/config/new/y.toml": b"3", "server/datapacks/fixes/pack.mcmeta": b"{ }"})
+
+    def release(self, version, jars, files, versions='minecraft = "1.21.1"\nneoforge = "21.1.268"\n'):
+        staging.git(self.repo, "rm", "-rq", "--ignore-unmatch", ".")
+        metafiles = {}
+        for name, data in jars.items():
+            value = hashlib.sha512(data).hexdigest()
+            target = self.cache / "sha512" / value
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            metafiles[f"mods/{name}.pw.toml"] = metadata(name, project=name, hash_value=value)
+        index = "".join(f'[[files]]\nfile = "{path}"\nhash = "{hashlib.sha256(data).hexdigest()}"\n'
+                        for path, data in files.items() if path.startswith("trees/"))
+        read, _ = pack(metafiles, extra_index=index, versions=versions)
+        manifest = read("pack.toml").replace(b'version = "1"', f'version = "{version}"'.encode())
+        for path, data in {**metafiles, **files, "index.toml": read("index.toml"), "pack.toml": manifest}.items():
+            (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / path).write_bytes(data)
+        staging.git(self.repo, "add", ".")
+        staging.git(self.repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", version)
+        return staging.git(self.repo, "rev-parse", "HEAD").decode().strip()
+
+    def stage(self, commit, previous=None, name="artifact"):
+        output = self.root / name
+        with mock.patch.object(staging, "repository_root", lambda: self.repo), contextlib.redirect_stdout(io.StringIO()):
+            staging.command_stage(argparse.Namespace(commit=commit, previous=previous, output=output, cache=self.cache))
+        return output
+
+    def names(self, artifact):
+        return {p.relative_to(artifact).as_posix() for p in artifact.rglob("*") if p.is_file()}
+
+    def test_artifact_holds_trees_and_data_packs(self):
+        artifact = self.stage(self.second)
+        self.assertEqual(self.names(artifact), {"mods/a.jar", "mods/b.jar", "trees/t.json", "datapacks/fixes/pack.mcmeta",
+                                                "server-manifest.json", "SHA512SUMS"})
+        manifest = staging.load_manifest(artifact / "server-manifest.json")
+        self.assertEqual(staging.expected_extras(manifest, "trees"), {"trees/t.json": hashlib.sha512(b"new").hexdigest()})
+        staging.check_extras(manifest, artifact)
+        (artifact / "trees" / "t.json").write_bytes(b"changed")
+        with self.assertRaisesRegex(StagingError, "trees/ does not match"):
+            staging.check_extras(manifest, artifact)
+
+    def test_package_describes_both_releases_and_only_changed_settings(self):
+        artifact = self.stage(self.second, self.first)
+        self.assertEqual(self.names(artifact) - self.names(self.stage(self.second, name="plain")),
+                         {"config/x.toml", "config/new/y.toml", "PREVIOUS_SHA512SUMS", "VERSIONS", "deploy.sh"})
+        self.assertEqual((artifact / "VERSIONS").read_text(), "1.0.0 1.1.0\n")
+        def listed(name):
+            return {path: value for value, path in (line.split("  ", 1) for line in (artifact / name).read_text().splitlines())}
+        self.assertEqual(set(listed("PREVIOUS_SHA512SUMS")),
+                         {"mods/a.jar", "mods/gone.jar", "trees/t.json", "datapacks/fixes/pack.mcmeta"})
+        self.assertEqual(listed("PREVIOUS_SHA512SUMS")["trees/t.json"], hashlib.sha512(b"old").hexdigest())
+        for path, value in listed("SHA512SUMS").items():
+            self.assertEqual(hashlib.sha512((artifact / path).read_bytes()).hexdigest(), value)
+        self.assertEqual(set(listed("SHA512SUMS")), self.names(artifact) - {"SHA512SUMS", "server-manifest.json"})
+
+    def test_package_rejects_the_same_release_and_another_platform(self):
+        with self.assertRaisesRegex(StagingError, "same commit"):
+            self.stage(self.second, self.second)
+        other = self.release("2.0.0", {"a.jar": jar("a")}, {}, 'minecraft = "1.21.1"\nneoforge = "21.1.300"\n')
+        with self.assertRaisesRegex(StagingError, "cannot change that"):
+            self.stage(other, self.second)
+        self.assertFalse((self.root / "artifact").exists())
 
 
 class DatapackTest(unittest.TestCase):

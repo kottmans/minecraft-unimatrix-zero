@@ -13,8 +13,8 @@ multiplayer cooperation, and creative building.
 | NeoForge | 21.1.268 |
 | Java | 21 |
 
-Versions up to 3.0.0 were for Minecraft 26.3 with Fabric. Version 4.0.0 is a new
-start on a new world, and the server runs it.
+The server runs this version. Versions up to 3.0.0 were for Minecraft 26.3 with
+Fabric; 4.0.0 was a new start on a new world.
 
 See the [mod list](docs/MODS.md) for every mod in the pack and what it does.
 
@@ -65,7 +65,7 @@ tested on Linux; Windows and macOS are not yet tested.
 | pack.toml | Modpack definition |
 | index.toml | Packwiz file index |
 | launcher/ | Release channel selectors, launcher helper and Prism instance template |
-| scripts/server/ | Server artifact staging and verification tooling |
+| scripts/server/ | Server staging, checking and update tooling |
 | scripts/client/ | Player instance package builder |
 | server/config/ | Server settings we change (not deployed automatically) |
 | server/datapacks/ | World generation, skill tree and fix data packs for the server's world |

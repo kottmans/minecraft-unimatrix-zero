@@ -6,7 +6,7 @@ Unfinished work only. See [completed tasks](COMPLETED_TASKS.md) for historical e
 
 Status: Proposed | Priority: High | Risk: Medium | Depends on: T-011
 
-Scope: from the [T-011 limits](COMPLETED_TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world): confirm the first nightly backup on the direct pool path includes Minecraft and shows a clean save; add the client-side check (dependencies, version ranges, `breaks`) to the staging tooling; capture the new mods' server configuration in `server/config/`; check whether Nullscape still shapes the End and keep or drop it; collect play-testing feedback for balance fixes; decide on a recipe viewer; take a `/tick query` reading with players online to judge Lithium (T-017); confirm with a non-op account that teleporting from Xaero's map is refused (T-019); remove the leftover `DistantHorizons.sqlite.corrupt` and the mixed `mods-v1.0.0` folder on Picard.
+Scope: from the [T-011 limits](COMPLETED_TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world): add the client-side check (dependencies, version ranges, `breaks`) to the staging tooling; capture the new mods' server configuration in `server/config/`; check whether Nullscape still shapes the End and keep or drop it; collect play-testing feedback for balance fixes; decide on a recipe viewer; take a `/tick query` reading with players online to judge Lithium (T-017); confirm with a non-op account that teleporting from Xaero's map is refused (T-019); remove the leftover `DistantHorizons.sqlite.corrupt` and the mixed `mods-v1.0.0` folder on Picard.
 
 ## T-026 — List the server in new players' games
 
@@ -33,6 +33,18 @@ Evidence, 2026-12-15 on Spock: 51 offline tests pass. `stage` verified 160 serve
 Evidence, 2026-12-16: production runs 180 server JARs on a new world, and the maintainer joined and played without a crash or lag warning. The player package, unpacked into an empty directory, installed 173 mods and the resource pack from the internet; all 174 hashes matched.
 
 Remaining: an import of the package into Prism by another player, Windows included; frame rates; the skill trees in play; and what is [not checked yet](docs/KNOWN_ISSUES.md#not-checked-yet). Later: capture other server settings worth changing, and consider geographic difficulty (REQ-004) now that RpgDifficulty is gone.
+
+## T-036 — Other findings of the 4.2.0 review
+
+Status: Proposed | Priority: Medium | Risk: Medium | Depends on: T-035
+
+Scope: what the [review](reviews/2026-12-16-4.2.0.md) found and T-035 leaves out. Nothing is decided.
+
+- Launcher (H4, M1): check the installed mods after the updater has run, and stop the start when one is missing or wrong, without undoing a player's own choices; pass `--bootstrap-no-update`, so the updater stays at the version we packed. Players may need a new launcher package.
+- Staging (M2): check the players' mods and versions as well, not only the server's.
+- Village zones (M3): `scripts/server/village_zones.py` sets 9 chunks where 12 of Dungeons and Taverns' structure sets had 10 (the review's count). Only new land would change.
+- Web copy (L1): the GitHub Pages copy of the pack is incomplete and unused; repair or retire it.
+- Settings: `maxTreeHardness` and `axeDamageMode` are changed in production's `config/dynamictrees-server.toml` but not captured in `server/config/`, so test servers and a rebuilt server use the mod's defaults.
 
 ## T-031 — Magic skill tree and balanced boosts
 

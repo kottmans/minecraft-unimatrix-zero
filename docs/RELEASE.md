@@ -26,19 +26,19 @@ Never move or delete a published tag; release again instead.
    `pack.toml` and add a [CHANGELOG](../CHANGELOG.md) entry. When mods are
    added or removed, or a mod or world setting changes, update the
    [mod list](MODS.md) and its [settings table](MODS.md#settings-we-change).
-2. **Stage and test** on Spock: `staging.py stage` and `boot-test` with
-   production's image digest. For changes that touch the world, also boot a copy
+2. **Stage and test** on Spock: `staging.py stage --previous` with the release
+   production runs now, and `boot-test` with production's image digest. For changes that touch the world, also boot a copy
    of production with `--restore-archive` and check it in game.
 3. **Play-test** with a local test instance fed by a loopback pack server
    ([DEVELOPMENT](DEVELOPMENT.md#local-test-instance)).
 4. **Publish to `main`.** Merge `develop` into `main` so the candidate commit is
    on `main`; it is the release commit.
-5. **Deploy the server** in an announced maintenance window, after a verified
-   backup: stop gracefully, replace top-level JARs from the staging artifact
-   (owned by the server user, not root) and check them with `verify --listing`,
-   apply recorded configuration changes,
-   start, and check health, LuckPerms and a join
+5. **Deploy the server** in an announced maintenance window: copy the staged
+   package to Picard and run its `deploy.sh` there. It saves the world, installs
+   the release, checks the server and puts the old release back if anything fails
    ([OPERATIONS §9.5](OPERATIONS.md#95-server-artifact-pins-and-rollback-plan)).
+   Then read the log for new errors. Whether a player joins before step 6 is the
+   maintainer's choice; without one, say in the record that no join was checked.
 6. **Move players.** Once the server is ready, set `launcher/stable-1.21.1.txt`
    on `main` to the release commit, in its own commit, and merge `main` back into
    `develop`. Clients pick it up at their next launch; the GitHub API may serve
@@ -49,10 +49,11 @@ Never move or delete a published tag; release again instead.
 8. **Record** the deployment in [COMPLETED_TASKS](../COMPLETED_TASKS.md) and the
    production pins in OPERATIONS.
 
-**Rollback.** If players have not moved yet, restore the server's previous JARs
-(OPERATIONS §9.5). If they have, point the stable selector back at the previous
-release commit and restore the server's JARs, configuration and pre-deployment
-world backup together (OPERATIONS §9.4).
+**Rollback.** `deploy.sh` goes back by itself when the new release does not start.
+Later, stop the server and restore the previous JARs, `config/`, `trees/` and the
+world from before the update together (OPERATIONS §9.4): starting a release can
+already change the world. If players have moved, also point the stable selector
+back at the previous release commit.
 
 ## Player package
 

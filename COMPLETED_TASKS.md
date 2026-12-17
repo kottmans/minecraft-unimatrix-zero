@@ -568,3 +568,17 @@ Scope (maintainer, 2026-12-16): wood was too easy to get. Server settings of Dyn
 Evidence, on Spock: the staging boot test passed with all 193 server mods, and the bee setting was kept. The game itself, with the players' mods plus the server's, felled two full-block trees with an iron axe in 6 swings as the counter showed: 7.5 and 4.75 seconds, 11 and 9 durability, 12 Woodcutting points each. Offline tests pass. The update script was tried on a stand-in folder, including a failed start.
 
 Not tested before release: [known issue](docs/KNOWN_ISSUES.md#not-checked-yet) 35. No independent review.
+
+## T-035 — Safe server updates and backups
+
+Status: Closed 2026-12-17 | Priority: High | Risk: Medium | Depends on: —
+
+Scope (maintainer, 2026-12-17), from the independent review of 4.2.0 ([report](reviews/2026-12-16-4.2.0.md), findings C1, H1, H2, H3 and M4): one update script for all releases that stops at any failure and never deletes the world; the old world-deleting scripts on Picard renamed; the LuckPerms path in the restore drill; `trees/` in staging artifacts and boot tests; documents that still described the Fabric server. A player joining before the selector moves was suggested by the review and declined by the maintainer for now.
+
+The fault: the update scripts of 4.1.0 to 4.3.0, written by hand for each release, went on after a damaged file or a failed stop, and the first two could delete the world after a failed backup. No world was lost; the 4.3.0 update stopped the server cleanly and its saved copy is complete.
+
+Evidence, 2026-12-17 on Spock: 51 offline tests pass; those of `deploy.sh` make each step fail, and twelve faults put into the script on purpose were caught, except one that a later check catches as well. On a real 4.2.0 test server on production's image, `deploy.sh` updated to 4.3.0 in 54 seconds, refused a second run, and after a release with a broken mod put 4.3.0 and its world back in 67 seconds, also in a container with a terminal attached like production's. The boot test of 4.2.0 passed with `trees/` in place. The restore drill passed on an archive of that test server.
+
+Not tested: `deploy.sh` on Picard itself, with Docker instead of Podman, and with a world of production's size; a join on the restored copy; the first nightly run with the corrected list. No independent review of these changes.
+
+Found on 2026-12-17: the nightly backups of 15, 16 and 17 December are 111 bytes and hold only an empty `downloads/` folder; the last good one is of 14 December, from the 26.3 world. The backup plugin's source list names the server folder itself, which the plugin then skips ([OPERATIONS §9.2](docs/OPERATIONS.md#92-backups-picard)). The check that would have shown it was open in T-016. The maintainer corrected the list and ran a backup at 08:23: 2.85 GB, with the current world (294 region files), the retired world, all 193 mods, `trees/` and the permission database. It passed the restore drill on production's image: start, restart and restart without network, with the mods, `trees/` and data packs of `c2645c7`, no world errors in the log and unchanged player files. The archive copy and the restored data were deleted.

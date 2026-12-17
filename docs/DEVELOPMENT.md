@@ -105,7 +105,7 @@ Document every change that makes two or more mods work together, in the same com
 - **Switching a broken file off.** Put a file with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` at the same path in `unimatrix-fixes`.
 - **Hiding many files of one mod.** Use `filter` in the `pack.mcmeta` of `unimatrix-fixes`. The game combines every namespace in the list with every path in it, so give each entry a narrow path; an entry without one hides all files of every listed namespace.
 - **Replaced item lists.** `enchantable/equippable.json` in `unimatrix-fixes` replaces the lists of all mods. When you add, update or remove a mod with wearable items, compare it with the mods' own files.
-- **Trees.** Files in [`trees/`](../trees/) override Dynamic Trees. Packwiz gives them to players; the server needs the same folder beside `mods/`, so copy it in every deployment (staging artifacts do not hold it). A species file replaces the mod's whole file: compare them when a tree mod is updated. Files in `world_gen/` are added to the mods' own.
+- **Trees.** Files in [`trees/`](../trees/) override Dynamic Trees. Packwiz gives them to players; the server needs the same folder beside `mods/`, so staging artifacts hold it and `deploy.sh` installs it. A species file replaces the mod's whole file: compare them when a tree mod is updated. Files in `world_gen/` are added to the mods' own.
 - **MCA villagers.** MCA Reborn replaces `minecraft:villager`. Find special villagers by their tags, not by that type.
 - **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.
 
@@ -243,6 +243,15 @@ python3 scripts/server/staging.py boot-test --accept-eula --heap 4G \
     --datapack server/datapacks/unimatrix-fixes
 ```
 
+For production, add `--previous` with the release the server runs now. The output
+is then a package with `deploy.sh`, to be copied to Picard
+([OPERATIONS §9.5](OPERATIONS.md#95-server-artifact-pins-and-rollback-plan)):
+
+```bash
+python3 scripts/server/staging.py stage --commit "$SHA" --cache "$S/cache" \
+    --previous "$(cat launcher/stable-1.21.1.txt)" --output "$S/artifacts/${SHA:0:12}"
+```
+
 `stage` reads `pack.toml`, `index.toml` and metadata from the commit, not the
 working tree, and fails closed. Index and metadata hashes must match. The pack
 must pin exactly Minecraft and NeoForge, and every `.pw.toml` must be indexed.
@@ -253,7 +262,7 @@ and file IDs and a SHA-1; staging downloads them from
 Filenames must be plain `.jar` names, and Modrinth projects, CurseForge projects
 and mod IDs unique. Client-only resource and shader
 packs (`resourcepacks/`, `shaderpacks/`) and checked `config/` files are allowed
-but never enter the server artifact; other locations are rejected. It selects
+but never enter the server artifact; `trees/` does. Other locations are rejected. It selects
 `both` and `server` entries and verifies each download against its pinned
 SHA-512, using a hash-keyed cache. It then reads each JAR's
 `META-INF/neoforge.mods.toml`: every dependency required on a server must come
@@ -263,8 +272,21 @@ authoritative for version ranges. Client mods are not checked yet; T-011 found
 client-only conflicts that way, so launch the development instance before
 production. Output goes to a temporary sibling directory
 and is renamed only after all checks pass. It contains `mods/`,
-`server-manifest.json` (commit, index hash, runtime pins, per-file SHA-512 and
-provider IDs) and `SHA512SUMS`. The same commit gives a byte-identical manifest.
+`trees/`, all of `server/datapacks/` as `datapacks/`, `server-manifest.json`
+(commit, index hash, runtime pins, per-file SHA-512 and provider IDs) and
+`SHA512SUMS`. The same commit gives a byte-identical manifest. With `--previous`
+it also holds `deploy.sh` from the working tree, `PREVIOUS_SHA512SUMS` (what the
+server must hold before the update), `VERSIONS`, and those files of
+`server/config/` that differ between the two releases. Both releases must use the
+same Minecraft and NeoForge.
+
+`scripts/server/test_deploy.py` runs `deploy.sh` against a pretend server and makes
+every step fail once. After a change to the script, also try it on a real test
+server: start a boot-test data directory of the previous release in a container
+of your own, put a `docker` stand-in that calls Podman first in `PATH`, and run
+`deploy.sh` with `DATA` and `MC` set, once with a good release and once with a
+broken one. On Fedora the container needs `--security-opt label=disable`, or the
+server cannot read the files moved in.
 
 `verify --manifest FILE --mods-dir DIR` or `--listing FILE` compares top-level
 `*.jar` files, or `sha512sum` output such as the
@@ -273,7 +295,7 @@ manifest. It reports missing, unexpected and mismatched JARs and exits non-zero
 on any difference.
 
 `boot-test` needs `--accept-eula`. It rechecks the artifact, pulls the image and
-runs it by digest. A new data directory receives the artifact's mods, the
+runs it by digest. A new data directory receives the artifact's mods and `trees/`, the
 commit's `server/config` (checked against `server/config-snapshot.sha256`) and
 the data packs named with `--datapack`. The world is fresh, with online mode
 and an enforced, empty whitelist. No ports are published and no mod-download
@@ -282,7 +304,7 @@ variables are set. Containers are named `uz-staging-*`, labelled
 and a memory limit of heap plus 2 GiB, and are removed afterwards. Required
 checks for the first boot and a restart: server ready, `mc-health` (retried
 every 5 seconds, up to 7 tries, since a new world can refuse status pings for
-about 2 seconds after "Done"), console via `rcon-cli`, mods directory unchanged,
+about 2 seconds after "Done"), console via `rcon-cli`, mods directory and `trees/` unchanged,
 and clean stop with world save. The first
 boot must also list every staged mod in `/neoforge mods` and every data pack in
 `/datapack list`. A final restart with `--network=none` is informational. The
@@ -294,7 +316,7 @@ not install them on a dedicated server. Results go to `boot-report.json`, with
 `online.log` and `offline.log`. The `java21` tag is mutable: the report records
 the digest, and `--image REPOSITORY@sha256:…` repeats a test exactly. Spock's
 memory suits `--heap 3G`; production uses 8G. Delete boot-test directories when
-finished. These commands stage and test; they are not a deployment procedure.
+finished. These commands never touch production.
 
 ### Restore drill
 
@@ -305,9 +327,10 @@ It checks the archive against `ARCHIVE.sha256` in `sha256sum` format (compute it
 on Picard), extracts it with path checks into the new work directory, and uses
 the shallowest directory holding `server.properties` as the data directory.
 Compression is detected; zstd needs Python 3.14 or later. It requires
-`level.dat` and, when LuckPerms is installed, its H2 database. It compares the restored top-level JARs with the
-artifact manifest; this check is informational, and a difference means
-production differs from that release. Restored JARs must be unchanged after
+`level.dat` and, when LuckPerms is installed, its H2 database in
+`config/luckperms/`. It compares the restored top-level JARs, `trees/` and data
+packs with the artifact manifest; these checks are informational, and a difference
+means production differs from that release. Restored JARs must be unchanged after
 boot, and NeoForge must load every restored mod ID. `--join-port PORT --join-wait
 SECONDS` publishes the game port on `127.0.0.1` only and holds the first boot
 open, so the maintainer can join from a matching client and check their
@@ -329,8 +352,10 @@ offline with every check passing, and its JARs matched the manifest. That
 archive was a `tar.gz` taken with saving paused by a script since replaced by
 the Appdata Backup plugin. On the same day a production archive from that plugin
 (members stored under `mnt/user/appdata/minecraft/`) passed the drill, including
-a join.
+a join. Both were Fabric servers. On
+2026-12-17 an archive of a 4.3.0 staging server, packed like the plugin's, passed
+on NeoForge, and so did a production archive of 4.3.0, without a join.
 
 ## Change gate
 
-Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. When server artifacts or staging tooling change, run the staging tests, `stage` and `boot-test`. Production deployment and formal releases remain pending; do not treat these development commands as a live deployment procedure.
+Inspect full scoped diff, check duplicate metadata, exact dependency and side compatibility, provider/license and file integrity. Run `git diff --check`; update canonical docs and task evidence. For documentation-only changes, run `packwiz refresh` and verify pack.toml/index.toml and mods are unchanged. For managed changes inspect index changes and test installer against immutable revision, then launch and join only a compatible approved environment. For world-affecting changes, stage a separate world copy with backup/restore proof. Independent reviews are optional; release approval follows PROJECT policy. When server artifacts or staging tooling change, run the staging tests, `stage` and `boot-test`.
