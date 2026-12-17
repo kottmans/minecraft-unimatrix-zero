@@ -566,11 +566,20 @@ log and server ping. The previous world is kept on Picard as
 `unimatrix-releases/1f6114d76271/world-before-20261216-190244.tar`. To go back, restore
 that file, remove the six JARs and point the stable selector at `bb3a747`.
 
+### 9.8 Moving production to 4.2.0
+
+Done on 2026-12-16: six server JARs added (192 in total), the `unimatrix-skills` data pack
+updated, and the repository's `trees/` folder copied beside `mods/`, on a new world at the
+maintainer's request. Checked: mod hashes, data packs, `trees/`, log and server ping. The
+previous world is kept on Picard as
+`unimatrix-releases/89859bb79bc1/world-before-20261216-202409.tar`. To go back, restore that
+file, remove the six JARs and `trees/`, and point the stable selector at `1f6114d`.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.1.0 since that day (section 9.7). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.2.0 since that day (section 9.8). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

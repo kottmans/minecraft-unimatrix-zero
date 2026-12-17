@@ -73,6 +73,7 @@ You can ignore these in the server's log.
 | `Ignoring unknown attribute 'forge:...'` | Old data on creatures in Ember's buildings |
 | `No starting jigsaw archaion:arena_mainhall found` | One of two starting pieces cannot start a keep, so that attempt is skipped |
 | `Couldn't find template pool reference` | A building has no piece for one of its ends |
+| `Error whilst loading type "Species" with name "dtbop:aspen"` | Dynamic Trees for Biomes O' Plenty does not link one of two aspen saplings to its dynamic tree |
 | `Can't keep up!` while exploring | New land is being created; a problem only if it continues |
 
 ## Fixed

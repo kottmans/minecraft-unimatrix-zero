@@ -548,3 +548,13 @@ Scope (maintainer, 2026-12-16): add Silkier Touch for spawners only, Deeper and 
 Evidence, on Spock: with all server mods, The Sift and the Otherside share an Ancient City's frame in either order: the first portal stays, the other item does nothing. Water closes the Otherside's portal. In a smaller test both portals survived a restart and a pig reached the Otherside. The four summon spells work. The three dungeons, the village and the temple generate with loot. Iron's Spells' two ring slots stay. Two repairs in `unimatrix-fixes`: the Curse of Binding list, and recipes for the missing Create mod. The update ran on a copy of the live world, kept and new, and its undo was tested with a mod missing. Offline tests pass.
 
 Not tested before release: the game itself with these mods, and a player going through The Sift's portal ([known issues](docs/KNOWN_ISSUES.md#not-checked-yet) 28 and 29). No independent review.
+
+## T-033 — Dynamic Trees
+
+Status: Closed 2026-12-16: released as 4.2.0 (`89859bb`), deployed on a new world | Priority: Medium | Risk: High | Depends on: T-030
+
+Scope (maintainer, 2026-12-16): add Dynamic Trees. Needed with it: Dynamic Trees Plus and the add-ons for Terralith, Biomes O' Plenty, BetterEnd and Vanilla Backport; Terralith and Lithostitched now also in players' games.
+
+Evidence, on Spock: a server with all mods starts, and nearly all trees in about 20 places are dynamic. Breaking a dynamic mangrove's roots threw the reported exception, so mangrove swamps and the Skylands use normal trees; new land there was checked. The game itself started with the players' mods and entered a test world. Offline tests pass.
+
+Not tested before release, at the maintainer's request to go on: felling dead trees in the game, Woodcutting points with a real player, frame rate, and the update on a copy of the live world ([known issue](docs/KNOWN_ISSUES.md#not-checked-yet) 33). No independent review.
