@@ -2,5 +2,13 @@
   "pack": {
     "pack_format": 48,
     "description": "Unimatrix Zero fixes and links between mods; see docs/MODS.md"
+  },
+  "filter": {
+    "block": [
+      { "namespace": "^create$", "path": "^recipe/(crushing|cutting|deploying|filling|mixing|pressing|sequenced_assembly)/" },
+      { "namespace": "^create$", "path": "^tags/item/(upright_on_belt|blaze_burner_fuel/special)\\.json$" },
+      { "namespace": "^c$", "path": "^tags/(item/buckets|fluid)/resonarium\\.json$" },
+      { "namespace": "^resonant_synthesis$", "path": "^(recipe/crafting|loot_table/blocks)/(deeper_|otherside_tank)" }
+    ]
   }
 }

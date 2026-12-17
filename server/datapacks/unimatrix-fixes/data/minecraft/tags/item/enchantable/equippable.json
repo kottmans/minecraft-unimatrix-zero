@@ -1,0 +1,32 @@
+{
+  "replace": true,
+  "values": [
+    "#minecraft:foot_armor",
+    "#minecraft:leg_armor",
+    "#minecraft:chest_armor",
+    "#minecraft:head_armor",
+    "minecraft:elytra",
+    "#minecraft:skulls",
+    "minecraft:carved_pumpkin",
+    {"id": "betterend:elytra_armored", "required": false},
+    {"id": "betterend:elytra_crystalite", "required": false},
+    {"id": "cataclysm_spellbooks:ignis_leggings", "required": false},
+    {"id": "cataclysm_spellbooks:abyssal_warlock_leggings", "required": false},
+    {"id": "cataclysm_spellbooks:cursium_mage_skirt", "required": false},
+    {"id": "cataclysm_spellbooks:ignis_helmet", "required": false},
+    {"id": "cataclysm_spellbooks:abyssal_warlock_helmet", "required": false},
+    {"id": "cataclysm_spellbooks:abyssal_warlock_mask", "required": false},
+    {"id": "cataclysm_spellbooks:cursium_mage_circlet", "required": false},
+    {"id": "cataclysm_spellbooks:ignis_boots", "required": false},
+    {"id": "cataclysm_spellbooks:abyssal_warlock_boots", "required": false},
+    {"id": "cataclysm_spellbooks:cursium_mage_boots", "required": false},
+    {"id": "cataclysm_spellbooks:ignis_chestplate", "required": false},
+    {"id": "cataclysm_spellbooks:ignis_chestplate_elytra", "required": false},
+    {"id": "cataclysm_spellbooks:abyssal_warlock_chestplate", "required": false},
+    {"id": "cataclysm_spellbooks:cursium_mage_chestplate", "required": false},
+    {"id": "cataclysm_spellbooks:cursium_mage_elytra", "required": false},
+    {"id": "deeperdarker:soul_elytra", "required": false},
+    {"id": "#icys-better-horses:horse_armor", "required": false},
+    {"id": "the_sift:monarch_elytra", "required": false}
+  ]
+}

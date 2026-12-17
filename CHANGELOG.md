@@ -4,10 +4,22 @@ Releases follow the [release procedure](docs/RELEASE.md#versions).
 
 ## Unreleased
 
-Server only; players need no update. New land only.
+## [4.1.0] - 2026-12-16
+
+### Added
+- Deeper and Darker: the Otherside, a dark sculk dimension. Use a Warden's heart
+  on the frame in an Ancient City to open it. Each city leads either there or to
+  The Sift, whichever is opened first
+  ([how to switch](docs/MODS.md#the-otherside))
+- Deeper and Darker: Spellbooks: Warden Mage armor and four summon spells for
+  Iron's Spells
+- Resonant Synthesis: Otherside armor, and a ring that hides you from Wardens
+- Dungeons And Villages: Deeper and Darker (server only): dungeons and villages
+  in the Otherside
+- Silkier Touch (server only): mine monster spawners with Silk Touch
 
 ### Fixed
-- Buildings of other mods no longer stand in villages
+- Buildings of other mods no longer stand in villages (new land only)
 
 ## [4.0.0] - 2026-12-16
 

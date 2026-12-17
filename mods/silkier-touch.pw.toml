@@ -1,0 +1,13 @@
+name = "Silkier Touch"
+filename = "silkiertouch-1.21.1-1.4.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/dUaXeoyM/versions/Frqk2g6B/silkiertouch-1.21.1-1.4.jar"
+hash-format = "sha512"
+hash = "38168a5b3b6c374f0ac981d7af2edba18deb4b226f35e612b8db95b938ee014aef7bd2968e9b3ae97fb53afa548863ea3de97af25cd6ade7392022a7adc519d6"
+
+[update]
+[update.modrinth]
+mod-id = "dUaXeoyM"
+version = "Frqk2g6B"

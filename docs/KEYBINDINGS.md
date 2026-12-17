@@ -1,6 +1,6 @@
 # Unimatrix Zero — Key bindings
 
-The keys a new player starts with in pack version 4.0.0. Change any of them under
+The keys a new player starts with in pack version 4.1.0. Change any of them under
 **Options → Controls → Key Binds**: your changes stay, and updates never reset them.
 
 **How it works:** the keys under [Keys we change](#keys-we-change) are in
@@ -54,6 +54,8 @@ judged by what they do, not tested in the game.
 | W, A, D | Walking, and flying with an elytra |
 | C, X | Cataclysm, and saved hotbars in creative mode |
 | Left Shift | Sneaking, and longer item descriptions from The Leveling |
+| B | Deeper and Darker's Soul Elytra boost, and the horse's charge |
+| V | Deeper and Darker's Sculk Transmitter, and casting Iron's spells. Only matters while you carry a transmitter |
 
 ## Keeping this page right
 

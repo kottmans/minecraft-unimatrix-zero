@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 4.0.0 (Minecraft 1.21.1 on NeoForge) and what it does,
+Every mod in pack version 4.1.0 (Minecraft 1.21.1 on NeoForge) and what it does,
 grouped by what you notice in game. You never install these yourself: the launcher downloads the right files
 before each start.
 
@@ -60,6 +60,7 @@ you play.
 | Spell Power Attributes | Spell power stats, with matching effects and enchantments |
 | Iron's Spells 'n Spellbooks | A second, separate magic system: over 100 spells cast with mana from spellbooks and scrolls, with wizard enemies, two bosses and its own structures |
 | Cataclysm: Spellbooks | More spells, spellbooks and gear for Iron's Spells, themed on L_Ender's Cataclysm. In beta |
+| Deeper and Darker: Spellbooks | Warden Mage armour, a spellbook, a staff and four summon spells for Iron's Spells, one of which calls a Warden |
 | Better Combat | Melee combat in the style of Minecraft Dungeons: combos and weapon-specific swings |
 | Combat Roll | A dodge roll, with stats and enchantments that improve it |
 | Critical Strike | Chance-based critical hits for melee and ranged attacks |
@@ -81,6 +82,7 @@ you play.
 | Enchanting Infuser | A new enchanting table: choose your enchantments at fair prices, without the randomness |
 | Enchants Plus | 20 vanilla-style enchantments and 5 new curses *(server only)* |
 | Lootr | Loot chests are per player, so everyone gets their own loot from each chest |
+| Silkier Touch | Mine a monster spawner with a Silk Touch pickaxe and place it somewhere else; it keeps its creature *(server only)* |
 
 ## World generation
 
@@ -116,6 +118,23 @@ you play.
 | Mod | What it does |
 |---|---|
 | Mielon's The Sift | A strange new dimension of ichor, sculk, ancient life and resonant souls. Blow a goat horn in the centre of an Ancient City to open the way in |
+
+### The Otherside
+
+| Mod | What it does |
+|---|---|
+| Deeper and Darker | The Otherside: a dark sculk dimension with four biomes, its own creatures, Ancient Temples and Warden gear. Use the heart of a killed Warden on the frame in an Ancient City to open the way in |
+| Dungeons And Villages: Deeper and Darker | Three kinds of dungeon with over 50 rooms, and villages, in the Otherside *(server only)* |
+| Resonant Synthesis | Upgrades Warden armour to Otherside armour, and adds a ring that hides your steps from sculk and Wardens. New ores in the Otherside and near Ancient Cities. In beta |
+
+**One Ancient City leads to one place.** The Sift and the Otherside use the same
+frame. Whichever portal opens first keeps it, and the other does nothing (you
+keep the heart). To switch a city:
+
+- **Otherside to The Sift:** let water touch the portal. It closes, and the horn
+  works again. The heart is used up.
+- **The Sift to the Otherside:** remove the whole portal first. Water only removes
+  the part it touches; TNT removes more, and the frame survives it.
 
 ## Structures
 
@@ -301,13 +320,14 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Architectury API | Countered's Terrain Slabs |
 | Armor Model API | RPG Series armour (Archers, Armory, Paladins & Priests, Rogues & Warriors, Wizards) |
 | Asphodel API | Wilder Flowers |
-| AzureLib | Cataclysm: Spellbooks |
+| AzureLib | Cataclysm: Spellbooks, Deeper and Darker: Spellbooks |
 | Balm | Cooking for Blockheads |
 | BCLib: New Dawn | BetterEnd |
 | Better Library | No mod here requires it; a small library for settings and join messages |
 | Bookshelf | DarkPaintings |
 | Bundle API | Archers |
 | Cloth Config | Better Combat, Spell Engine |
+| Collective | Silkier Touch *(server only)* |
 | Common Network | Gliders |
 | Delight Lib | More Delight |
 | Forge Config API Port | No mod here requires it; shared settings files |
@@ -371,8 +391,11 @@ new world.
 | My Nether's Delight | Loot added to bastion treasure and hoglin stable chests | Repaired (missing) | Its files use a name that our Farmer's Delight no longer reads | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Gliders | Accessory slots | Back (back and cape) | Nothing in the pack provides a cape slot, which logged an error | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Cataclysm: Spellbooks, Dungeons and Taverns, Scorched | 11 recipes, one advancement and one function | Off | Their items or functions are missing in these versions, so they only logged errors | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
+| Deeper and Darker: Spellbooks | The list of items that can have Curse of Binding | Written out in full, without one entry (broken) | The mod lists a staff under a name that does not exist, so the game dropped the whole list and the curse fitted nothing | [`equippable.json`](../server/datapacks/unimatrix-fixes/data/minecraft/tags/item/enchantable/equippable.json) |
+| Resonant Synthesis | Recipes, drops and lists for the Create mod | Off | We do not have Create, so they only logged about 30 errors | `filter` in [`pack.mcmeta`](../server/datapacks/unimatrix-fixes/pack.mcmeta) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` (`true`) | No usage data sent | [`server/config/gofish/telemetry-config.json`](../server/config/gofish/telemetry-config.json) |
+| Silkier Touch | Everything except `enableSpawnerDrop` | `false` (mostly `true`) | Only spawners become minable, not dragon eggs, cakes, farmland and the like | [`server/config/serilum/silkiertouch.json`](../server/config/serilum/silkiertouch.json) |
 
 ### Links between mods
 

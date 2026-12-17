@@ -103,6 +103,8 @@ Document every change that makes two or more mods work together, in the same com
 - **Ground check for a building.** Use Lithostitched's `set_structure_spawn_condition` with a `grid` of `height_filter` conditions, as in `level_ground/`. The range is the building's start height minus the ground height, so subtract how far the ground may rise and add how far it may drop.
 - **Villages.** `scripts/server/village_zones.py` writes other mods' structure sets with a zone around villages. Run it again when one of those mods is added, updated or removed: the server does not start if a set names a structure that is gone.
 - **Switching a broken file off.** Put a file with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` at the same path in `unimatrix-fixes`.
+- **Hiding many files of one mod.** Use `filter` in the `pack.mcmeta` of `unimatrix-fixes`. The game combines every namespace in the list with every path in it, so give each entry a narrow path; an entry without one hides all files of every listed namespace.
+- **Replaced item lists.** `enchantable/equippable.json` in `unimatrix-fixes` replaces the lists of all mods. When you add, update or remove a mod with wearable items, compare it with the mods' own files.
 - **MCA villagers.** MCA Reborn replaces `minecraft:villager`. Find special villagers by their tags, not by that type.
 - **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.
 

@@ -381,6 +381,11 @@ hash = "307c41344f40f728313dbbd9a6fef04ab757ce25d99ff566afef8a520a112bbc"
 metafile = true
 
 [[files]]
+file = "mods/collective.pw.toml"
+hash = "ec27377491a352de3e077208245fbc7b2dab755a4cec279583674391a56db1a2"
+metafile = true
+
+[[files]]
 file = "mods/combat-roll.pw.toml"
 hash = "0248e349cc72a42389624d284128be2f1dd8f190f153766f2220f8b85abd3d87"
 metafile = true
@@ -416,6 +421,16 @@ hash = "d7e54e7675a3a588548620aab37f19308240121b2d8ae81cedf36ea87cef128d"
 metafile = true
 
 [[files]]
+file = "mods/deeper-and-darker-spellbooks.pw.toml"
+hash = "62b209622a7e293ee44e890abbcf0d0e0ee43d25e4e79f2e6a675491a64eabc4"
+metafile = true
+
+[[files]]
+file = "mods/deeperdarker.pw.toml"
+hash = "92f38012cbd53feb2aff64a47f650f5dc7d0683be4417d8eca8ac0a7c1eb157e"
+metafile = true
+
+[[files]]
 file = "mods/delight-lib.pw.toml"
 hash = "7ae066538fadf874b14801cad43d2f30b0f839375129f91419be217c857dbdc5"
 metafile = true
@@ -433,6 +448,11 @@ metafile = true
 [[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
 hash = "c2472912889f950ede940ba88fec9b8df92501a408be1ebecc385677d23882b6"
+metafile = true
+
+[[files]]
+file = "mods/dungeons-and-villages-deeper-and-darker.pw.toml"
+hash = "b39d29e04876eace410749ba7d0c52d5f752ff6930689ed4f713e28ae6dffdb7"
 metafile = true
 
 [[files]]
@@ -846,6 +866,11 @@ hash = "d45a113bbe7e839ee0c18f52547df3989334d9b6668ad612c70cc0281a3ec165"
 metafile = true
 
 [[files]]
+file = "mods/resonant-synthesis.pw.toml"
+hash = "623679cd04b30e3a4f8fe4461a48beb83fed9d6ca6b5a4fd672c317328bedb98"
+metafile = true
+
+[[files]]
 file = "mods/rogues-and-warriors.pw.toml"
 hash = "c10667c9c3e1727239283c7d1687e2e62a1c2ebbe49e4d7ca208c9f940082dff"
 metafile = true
@@ -873,6 +898,11 @@ metafile = true
 [[files]]
 file = "mods/shippy-ships.pw.toml"
 hash = "938d433136db11333521b69194bdd38b2b54278b11256f0698872b7e779b2204"
+metafile = true
+
+[[files]]
+file = "mods/silkier-touch.pw.toml"
+hash = "20414938bf3980211b5b65c949fc829f13bafc2f3ff915d4f45120b44938caa9"
 metafile = true
 
 [[files]]
