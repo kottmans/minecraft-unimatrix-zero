@@ -456,6 +456,11 @@ hash = "b39d29e04876eace410749ba7d0c52d5f752ff6930689ed4f713e28ae6dffdb7"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-felling.pw.toml"
+hash = "89e102d8145a73e2c58c1d4aef449862f106761e413e178fefab1302fc0a7882"
+metafile = true
+
+[[files]]
 file = "mods/dynamic-trees-biomes-o-plenty.pw.toml"
 hash = "daf4f1d91e2d9648ebf6a9253ddfc9ea29d449846a440a377d11deb54c0a4745"
 metafile = true

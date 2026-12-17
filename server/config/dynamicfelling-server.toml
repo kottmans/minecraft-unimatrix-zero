@@ -1,0 +1,3 @@
+[Miscellaneous]
+	#Chance (0 to 1) per hit that each bee nest in the tree releases angry bees (a campfire under the nest keeps them calm)
+	beeAngerChance = 0.05

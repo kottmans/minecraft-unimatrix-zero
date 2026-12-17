@@ -4,6 +4,19 @@ Releases follow the [release procedure](docs/RELEASE.md#versions).
 
 ## Unreleased
 
+## [4.3.0] - 2026-12-16
+
+### Added
+- Dynamic Felling: chop dynamic trees swing by swing. Thicker trunks take more
+  swings, better axes and Efficiency take fewer, and axes can be sharpened with a
+  whetstone
+
+### Changed
+- An axe loses about 1 durability for each log a tree gives
+- Giant trees take much longer to break without an axe
+- Woodcutting skills that raise axe speed no longer help on dynamic trees; Feller
+  still does
+
 ## [4.2.0] - 2026-12-16
 
 ### Added

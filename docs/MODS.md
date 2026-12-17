@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 4.2.0 (Minecraft 1.21.1 on NeoForge) and what it does,
+Every mod in pack version 4.3.0 (Minecraft 1.21.1 on NeoForge) and what it does,
 grouped by what you notice in game. You never install these yourself: the launcher downloads the right files
 before each start.
 
@@ -99,6 +99,7 @@ you play.
 | Scorched | Deserts and badlands with oases, new trees, sandcrawlers, and larger pyramids to explore in place of the normal desert pyramid *(server only)* |
 | Dynamic Trees | Trees grow naturally from a seed, with branches and roots, and the whole tree falls when you cut the trunk. New land only; trees in buildings, mangrove swamps, Terralith's Skylands, The Sift, the Otherside and from Scorched stay normal |
 | Dynamic Trees Plus | The same for cacti and giant mushrooms |
+| Dynamic Felling | Chop these trees swing by swing instead of holding the button; thicker trunks take more swings, and two players can chop together. Axes go dull: grind a whetstone by holding right-click with smooth stone in your main hand and six sand in the other, then hold right-click with your axe and the whetstone in your other hand |
 | Dynamic Trees for Terralith, Biomes O' Plenty, BetterEnd and Vanilla Backport | Four add-ons that do the same for the trees of those mods |
 
 ### Nether
@@ -403,6 +404,8 @@ new world.
 | Resonant Synthesis | Recipes, drops and lists for the Create mod | Off | We do not have Create, so they only logged about 30 errors | `filter` in [`pack.mcmeta`](../server/datapacks/unimatrix-fixes/pack.mcmeta) |
 | Dynamic Trees | Mangrove swamps and Terralith's Skylands | Normal trees (dynamic) | Breaking a dynamic mangrove's roots crashes the server ([report](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1210)), and the Skylands got no trees at all ([report](https://github.com/DynamicTreesTeam/DynamicTrees-Terralith/issues/21)) | [`trees/dynamictrees/`](../trees/dynamictrees/) |
 | Dynamic Trees | Leaves of dead trees of Biomes O' Plenty and Terralith | Withered leaves (none) | Without a leaf type, the game can crash when a dead tree falls through another tree's leaves ([report](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/148)) | [`trees/dtbop/`](../trees/dtbop/), [`trees/dtterralith/`](../trees/dtterralith/) |
+| Dynamic Trees | `maxTreeHardness`; `axeDamageMode` | `60` (`20`); `VOLUME` (`THICKNESS`) | Wood from giant trees was too cheap: an axe now loses about 1 durability per log. With Dynamic Felling the cutting time only counts without an axe, where it keeps fists from being a shortcut | `config/dynamictrees-server.toml` on the server only; not in this repository, so set it again on a newly built server |
+| Dynamic Felling | `beeAngerChance` | `0.05` (`0.25`) | Many of our trees have bee nests; at the default, felling one would nearly always anger the bees | [`server/config/dynamicfelling-server.toml`](../server/config/dynamicfelling-server.toml) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` (`true`) | No usage data sent | [`server/config/gofish/telemetry-config.json`](../server/config/gofish/telemetry-config.json) |
 | Silkier Touch | Everything except `enableSpawnerDrop` | `false` (mostly `true`) | Only spawners become minable, not dragon eggs, cakes, farmland and the like | [`server/config/serilum/silkiertouch.json`](../server/config/serilum/silkiertouch.json) |

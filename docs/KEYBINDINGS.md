@@ -1,6 +1,6 @@
 # Unimatrix Zero — Key bindings
 
-The keys a new player starts with in pack version 4.2.0. Change any of them under
+The keys a new player starts with in pack version 4.3.0. Change any of them under
 **Options → Controls → Key Binds**: your changes stay, and updates never reset them.
 
 **How it works:** the keys under [Keys we change](#keys-we-change) are in

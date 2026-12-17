@@ -1,6 +1,6 @@
 # Unimatrix Zero — Known issues
 
-Every problem we know about in pack version 4.2.0 (Minecraft 1.21.1 on NeoForge).
+Every problem we know about in pack version 4.3.0 (Minecraft 1.21.1 on NeoForge).
 Last checked: 2026-12-16.
 
 **Keeping this list:** add a problem when it is found, with a number that is never
@@ -34,6 +34,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 30 | Many bee nests on trees near flowers | Dynamic Trees gives a tree a small chance of a nest each time it grows ([report](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1202)) | None yet; we can switch nests on dynamic trees off |
 | 31 | Dead trees have a few withered leaves | Our own fix for a crash, see [settings](MODS.md#settings-we-change) | None |
 | 32 | Pines of Biomes O' Plenty grow oddly, and birch branches can show holes where they meet | Faults in Dynamic Trees and its add-on ([pines](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/142), [birches](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1206)) | Wait for an update |
+| 34 | Woodcutting skills that raise axe speed do nothing on dynamic trees | Dynamic Felling sets its own pace and only counts the axe, Efficiency, sharpness and Haste | None yet; Feller works, because it gives Haste. Regular logs are not affected |
 
 ## Missing features
 
@@ -59,6 +60,7 @@ Parts of mods that do not work in these versions.
 | 28 | Going through The Sift's portal and back with Deeper and Darker installed | On a test server the portal opened, but the stand-in player could not travel through it |
 | 29 | Frame rate and looks of Deeper and Darker, its Spellbooks and Resonant Synthesis | Only tested on a server, which draws nothing |
 | 33 | Dynamic Trees in the game: frame rate, looks, and felling a dead tree next to a living one | Only tested on a server, which draws nothing |
+| 35 | Dynamic Felling in the game: swing animations together with Better Combat, and Woodcutting points | Its author warns that mods which change player animations may conflict |
 
 ## Harmless log messages
 
