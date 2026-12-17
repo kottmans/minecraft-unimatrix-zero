@@ -365,8 +365,17 @@ def trees() -> list[Tree]:
         Tree(
             "woodcutting", "Woodcutting", MC + "iron_axe", BACKGROUNDS + "husbandry.png",
             "Fell trees faster, fight with the axe, and move like a squirrel.",
-            ["Chopping logs with an axe (2 each)."],
-            [source("mine_block", mined(log={"block": "#minecraft:logs"}), [("log", "2")])],
+            ["Chopping logs with an axe (2 each).",
+             "Felling a whole tree with one cut (2 to 24, by the thickness of the trunk)."],
+            # Dynamic Trees: the whole tree falls at once, so a thick trunk counts for more than one log. It counts for
+            # less than the wood it gives, because a trunk can also be cut slice by slice from the top.
+            [source("mine_block", mined(
+                log={"block": "#minecraft:logs"},
+                thin={"block": "#dynamictrees:branches", "state": {"radius": {"min": "5", "max": "6"}}},
+                medium={"block": "#dynamictrees:branches", "state": {"radius": "7"}},
+                thick={"block": "#dynamictrees:branches", "state": {"radius": "8"}},
+                giant={"block": "#dynamictrees:branches", "state": {"radius": {"min": "9"}}}),
+                [("log", "2"), ("thin", "4"), ("medium", "6"), ("thick", "10"), ("giant", "22")])],
             points=120, hours=70, rate=3000,
             root=small("Woodsman", "stone_axe", axe_speed(2)),
             branches=[

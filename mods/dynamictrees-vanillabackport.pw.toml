@@ -1,0 +1,18 @@
+name = "Dynamic Trees - VanillaBackport"
+filename = "dtvanillabackport-1.21.1-2.0.0h.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/sA2S5ZLK/versions/HXpZyorN/dtvanillabackport-1.21.1-2.0.0h.jar"
+hash-format = "sha512"
+hash = "ce63f11b47a858785fc027f5ba444cb63524152899d4a7824903ba037b9e5010ad5d4e333d591b974ed2b7d7430293bf574acaacea380d6f925aeaf66f1ca401"
+
+[update]
+[update.modrinth]
+mod-id = "sA2S5ZLK"
+version = "HXpZyorN"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Dynamic Trees for Vanilla Backport's pale oak and poplar."

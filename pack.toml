@@ -1,12 +1,12 @@
 name = "Unimatrix Zero"
 author = "kottmans"
-version = "4.1.0"
+version = "4.2.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b1d7982ef67883a721abadeb498f45e4c7c1ba847fe448b019fa1f6090002c66"
+hash = "a8963828c5be78ef8e838d0518b8cb74c64cfeaed7660bf20d3ec11dc4f6035d"
 
 [versions]
 minecraft = "1.21.1"

@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 4.1.0 (Minecraft 1.21.1 on NeoForge) and what it does,
+Every mod in pack version 4.2.0 (Minecraft 1.21.1 on NeoForge) and what it does,
 grouped by what you notice in game. You never install these yourself: the launcher downloads the right files
 before each start.
 
@@ -90,13 +90,16 @@ you play.
 
 | Mod | What it does |
 |---|---|
-| Terralith | Almost 100 new biomes, from realistic to lightly fantastical, built from vanilla blocks *(server only)* |
+| Terralith | Almost 100 new biomes, from realistic to lightly fantastical, built from vanilla blocks |
 | Biomes O' Plenty | More than 50 new biomes with new trees, flowers and plants |
 | Vanilla Backport | Newer Minecraft features: Pale Garden, Sulfur Caves and Dappled Forest biomes, the Happy Ghast, Copper Golem and Nautilus, spears, copper gear, shelves, cushions and more |
 | Wilder Flowers | Wildflowers, clover patches and flower garlands |
 | Countered's Terrain Slabs | Smoother terrain, with natural slabs on slopes |
 | Streams Reflowing | Streams and lakes that follow the land down to rivers and the sea, with currents that carry boats and items |
 | Scorched | Deserts and badlands with oases, new trees, sandcrawlers, and larger pyramids to explore in place of the normal desert pyramid *(server only)* |
+| Dynamic Trees | Trees grow naturally from a seed, with branches and roots, and the whole tree falls when you cut the trunk. New land only; trees in buildings, mangrove swamps, Terralith's Skylands, The Sift, the Otherside and from Scorched stay normal |
+| Dynamic Trees Plus | The same for cacti and giant mushrooms |
+| Dynamic Trees for Terralith, Biomes O' Plenty, BetterEnd and Vanilla Backport | Four add-ons that do the same for the trees of those mods |
 
 ### Nether
 
@@ -127,9 +130,14 @@ you play.
 | Dungeons And Villages: Deeper and Darker | Three kinds of dungeon with over 50 rooms, and villages, in the Otherside *(server only)* |
 | Resonant Synthesis | Upgrades Warden armour to Otherside armour, and adds a ring that hides your steps from sculk and Wardens. New ores in the Otherside and near Ancient Cities. In beta |
 
+**Opening The Sift:** blow the goat horn in front of the frame and place a note block
+on each of the eight blocks that light up. Tune them by right-clicking 0, 2, 6, 5, 4,
+1, 3 and 7 times, from left to right, then left-click each once in that order.
+
 **One Ancient City leads to one place.** The Sift and the Otherside use the same
-frame. Whichever portal opens first keeps it, and the other does nothing (you
-keep the heart). To switch a city:
+frame. Whichever comes first keeps it, and the other does nothing (you keep the
+heart). The horn claims the frame at once, even before you play the melody. To
+switch a city:
 
 - **Otherside to The Sift:** let water touch the portal. It closes, and the horn
   works again. The heart is used up.
@@ -340,7 +348,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Iron's Lib | Iron's Spells 'n Spellbooks, Ace's Spell Utils |
 | Kotlin for Forge | Elytra Trims, Fzzy Config |
 | Lionfish API | L_Ender's Cataclysm |
-| Lithostitched | Terralith *(server only)* |
+| Lithostitched | Terralith |
 | MidnightLib | Countered's Terrain Slabs |
 | Modefite | Wilder Flowers |
 | Modonomicon | The guide book of Icy's Better Horses |
@@ -393,6 +401,8 @@ new world.
 | Cataclysm: Spellbooks, Dungeons and Taverns, Scorched | 11 recipes, one advancement and one function | Off | Their items or functions are missing in these versions, so they only logged errors | [`server/datapacks/unimatrix-fixes/`](../server/datapacks/unimatrix-fixes/) |
 | Deeper and Darker: Spellbooks | The list of items that can have Curse of Binding | Written out in full, without one entry (broken) | The mod lists a staff under a name that does not exist, so the game dropped the whole list and the curse fitted nothing | [`equippable.json`](../server/datapacks/unimatrix-fixes/data/minecraft/tags/item/enchantable/equippable.json) |
 | Resonant Synthesis | Recipes, drops and lists for the Create mod | Off | We do not have Create, so they only logged about 30 errors | `filter` in [`pack.mcmeta`](../server/datapacks/unimatrix-fixes/pack.mcmeta) |
+| Dynamic Trees | Mangrove swamps and Terralith's Skylands | Normal trees (dynamic) | Breaking a dynamic mangrove's roots crashes the server ([report](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1210)), and the Skylands got no trees at all ([report](https://github.com/DynamicTreesTeam/DynamicTrees-Terralith/issues/21)) | [`trees/dynamictrees/`](../trees/dynamictrees/) |
+| Dynamic Trees | Leaves of dead trees of Biomes O' Plenty and Terralith | Withered leaves (none) | Without a leaf type, the game can crash when a dead tree falls through another tree's leaves ([report](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/148)) | [`trees/dtbop/`](../trees/dtbop/), [`trees/dtterralith/`](../trees/dtterralith/) |
 | MCA Reborn | `allowDestinyTeleportation` | `false` (`true`) | Everyone starts at the shared spawn instead of a chosen start location | [`server/config/mca.json`](../server/config/mca.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` (`true`) | No usage data sent | [`server/config/gofish/telemetry-config.json`](../server/config/gofish/telemetry-config.json) |
 | Silkier Touch | Everything except `enableSpawnerDrop` | `false` (mostly `true`) | Only spawners become minable, not dragon eggs, cakes, farmland and the like | [`server/config/serilum/silkiertouch.json`](../server/config/serilum/silkiertouch.json) |
@@ -406,6 +416,7 @@ Our own small files that make mods work together. They change neither mod.
 | Terralith + Scorched | Scorched's oases, trees, cacti, wells and fewer dead bushes appear in Terralith's desert and badlands | Both mods replace the desert, badlands, wooded badlands and eroded badlands, and the game uses Terralith's version: Scorched's features are missing there | [`unimatrix-fixes`](../server/datapacks/unimatrix-fixes/data/unimatrix/neoforge/biome_modifier/scorched/) |
 | Skill trees + RPG Series + Iron's Spells + Cataclysm: Spellbooks | The Philosopher skill (Alchemy) heals you for kills with magic from any of them, and with harming potions, poison and thorns | Each mod labels its magic differently, so only RPG Series spells counted | [`magic.json`](../server/datapacks/unimatrix-skills/data/unimatrix/tags/damage_type/magic.json), from [`capstones.py`](../scripts/skills/capstones.py) |
 | Skill trees + Farmer's Delight, More Delight, My Nether's Delight | Their meals earn points in the Cooking tree | Only vanilla food would count | [`trees.py`](../scripts/skills/trees.py) |
+| Skill trees + Dynamic Trees | Felling a tree with one cut earns 2 to 24 points in the Woodcutting tree, by the thickness of the trunk | A whole tree would count as one log | [`trees.py`](../scripts/skills/trees.py) |
 | Skill trees + Critical Strike, Combat Roll, Spell Engine | The Combat tree improves critical hits, dodge rolls and evasion | Those mods' stats could only come from gear | [`trees.py`](../scripts/skills/trees.py) |
 | Dungeons and Taverns + MCA Reborn | After your first trade with a tavern's quest villager, they offer two maps to structures, each for 14 emeralds and a compass | Nothing happens: the trigger has a mistake, and the mod does not recognise MCA's villagers | [`quest_trader.mcfunction`](../server/datapacks/unimatrix-fixes/data/unimatrix/function/quest_trader.mcfunction) |
 | Villages (Terralith, Epic Structures Villages) + the buildings of ten other mods, and L_Ender's Cataclysm | Their buildings stay about 9 chunks (145 blocks) away from a village's centre | They were built into villages and cut the ground away: an ATi camp and an Iron's Spells tower stood in a Terralith village | `worldgen/structure_set/` in [`unimatrix-fixes`](../server/datapacks/unimatrix-fixes/), made by [`village_zones.py`](../scripts/server/village_zones.py) |

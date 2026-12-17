@@ -4,6 +4,20 @@ Releases follow the [release procedure](docs/RELEASE.md#versions).
 
 ## Unreleased
 
+## [4.2.0] - 2026-12-16
+
+### Added
+- Dynamic Trees: trees grow naturally, and the whole tree falls when you cut the
+  trunk. Also for cacti, giant mushrooms and the trees of Terralith, Biomes O'
+  Plenty, BetterEnd and Vanilla Backport. New land only; mangrove swamps and the
+  Skylands keep normal trees
+
+### Changed
+- Woodcutting: felling a whole tree earns 2 to 24 points, by the thickness of the
+  trunk
+- Terralith and Lithostitched are now also needed in your own game; the launcher
+  downloads them
+
 ## [4.1.0] - 2026-12-16
 
 ### Added

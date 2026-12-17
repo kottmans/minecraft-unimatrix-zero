@@ -456,6 +456,36 @@ hash = "b39d29e04876eace410749ba7d0c52d5f752ff6930689ed4f713e28ae6dffdb7"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-trees-biomes-o-plenty.pw.toml"
+hash = "daf4f1d91e2d9648ebf6a9253ddfc9ea29d449846a440a377d11deb54c0a4745"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-trees-terralith.pw.toml"
+hash = "24050577c6a28935d15210fabc3a5785dc7c4309b89a42cd3c4f93a4f4e5ddb1"
+metafile = true
+
+[[files]]
+file = "mods/dynamictrees-betterend.pw.toml"
+hash = "4166b3482dbe9829d6a670a1502f4c09f3c713276e86861e07edb21c82f3f90b"
+metafile = true
+
+[[files]]
+file = "mods/dynamictrees-vanillabackport.pw.toml"
+hash = "7bf389835386ab80d10483b2b9d07142a4d132d43a11de749e44e779ec85a071"
+metafile = true
+
+[[files]]
+file = "mods/dynamictrees.pw.toml"
+hash = "43b203c02d161b0f64ad831acbdc5d4a3da5cc80d068579ada0e49c4ad934359"
+metafile = true
+
+[[files]]
+file = "mods/dynamictreesplus.pw.toml"
+hash = "11a0f0606c661677660813c3a3244647e8fdbb4823f1a5d5030ef436a5bb3268"
+metafile = true
+
+[[files]]
 file = "mods/elytra-trims.pw.toml"
 hash = "989f9da404df2bc6ab5a19dd762b7ba40856b75d9c371e69e4f35a1d8721645e"
 metafile = true
@@ -627,7 +657,7 @@ metafile = true
 
 [[files]]
 file = "mods/lithostitched.pw.toml"
-hash = "3c49abb807e720c647591d5608a00a2349e3b4522736cb094b36c0229781d1f1"
+hash = "30bca545d13b063ecc2f2b003d94738a30df080158432d166675cbb5771091d8"
 metafile = true
 
 [[files]]
@@ -997,7 +1027,7 @@ metafile = true
 
 [[files]]
 file = "mods/terralith.pw.toml"
-hash = "e2c83b0c49b53b7508fe6768d42edafb5bd4e2aaacf578d4ca5e7a4c7152de5b"
+hash = "314eba6df41ef66bfdd5d51375110c3b1cb788bc6b20f07b9ce6b04db5e8377a"
 metafile = true
 
 [[files]]
@@ -1069,3 +1099,35 @@ metafile = true
 file = "resourcepacks/sparkles.pw.toml"
 hash = "d2bd32a7b696306f4af8333181e4e6bf58a1baeb965aa4dc3dee4fe418ae53cc"
 metafile = true
+
+[[files]]
+file = "trees/LICENSE.txt"
+hash = "15c41236d0fd4d12b1279f1b7061b9d8b44497d5d51939ba8c93987209f89f1b"
+
+[[files]]
+file = "trees/dtbop/species/dead.json"
+hash = "273d5448da675a44e64db1dc032177d0da2efa85037a89477a41829b82ffa758"
+
+[[files]]
+file = "trees/dtbop/species/tall_dead.json"
+hash = "66a8967136318b9209f41a314bf46e4cc58ae61412839b19f811659940206b74"
+
+[[files]]
+file = "trees/dtterralith/species/dead_mangrove.json"
+hash = "e1c978a386699524790f48ca1da0f1584e24f4777d88aaef84375249cfe390fb"
+
+[[files]]
+file = "trees/dtterralith/species/dead_oak.json"
+hash = "9cb667e66858ea2787110642c197ee456f9598226e97992bf1449ea444783477"
+
+[[files]]
+file = "trees/dynamictrees/species/mangrove.json"
+hash = "1b584e0483f8df625d287f650b952f6bea24e62a33669f85aa1aee38c7c8b170"
+
+[[files]]
+file = "trees/dynamictrees/world_gen/default.json"
+hash = "ef6fc29a6fd14602d5543545be3d8d424ebbbfb77ba191d82827323a4461fe4c"
+
+[[files]]
+file = "trees/dynamictrees/world_gen/feature_cancellers.json"
+hash = "2ad75a6c44fa8453d51e8e5214d61b9b26599974c1091b66c895ed902142cfc5"

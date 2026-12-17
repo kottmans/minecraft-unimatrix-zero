@@ -1,0 +1,9 @@
+{
+  "family": "oak",
+  "tapering": 0.3,
+  "leaves_properties": "dtbop:dying",
+  "does_rot": false,
+  "features": [
+    "dtterralith:random_stripped_branches"
+  ]
+}

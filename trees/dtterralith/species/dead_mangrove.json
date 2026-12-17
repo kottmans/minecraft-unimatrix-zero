@@ -1,0 +1,16 @@
+{
+  "family": "mangrove",
+  "tapering": 0.3,
+  "leaves_properties": "dtbop:dying",
+  "does_rot": false,
+  "generate_seed": false,
+  "generate_sapling": false,
+  "acceptable_soils": [
+    "dirt_like",
+    "mud_like",
+    "snow_like"
+  ],
+  "features": [
+    "dtterralith:random_stripped_branches"
+  ]
+}

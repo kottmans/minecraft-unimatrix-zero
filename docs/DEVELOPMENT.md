@@ -105,6 +105,7 @@ Document every change that makes two or more mods work together, in the same com
 - **Switching a broken file off.** Put a file with only `{"neoforge:conditions": [{"type": "neoforge:false"}]}` at the same path in `unimatrix-fixes`.
 - **Hiding many files of one mod.** Use `filter` in the `pack.mcmeta` of `unimatrix-fixes`. The game combines every namespace in the list with every path in it, so give each entry a narrow path; an entry without one hides all files of every listed namespace.
 - **Replaced item lists.** `enchantable/equippable.json` in `unimatrix-fixes` replaces the lists of all mods. When you add, update or remove a mod with wearable items, compare it with the mods' own files.
+- **Trees.** Files in [`trees/`](../trees/) override Dynamic Trees. Packwiz gives them to players; the server needs the same folder beside `mods/`, so copy it in every deployment (staging artifacts do not hold it). A species file replaces the mod's whole file: compare them when a tree mod is updated. Files in `world_gen/` are added to the mods' own.
 - **MCA villagers.** MCA Reborn replaces `minecraft:villager`. Find special villagers by their tags, not by that type.
 - **Forge names.** Files written for Forge may use `#forge:` tags, which NeoForge does not have; the NeoForge names start with `#c:`.
 

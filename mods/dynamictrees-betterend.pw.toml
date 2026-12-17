@@ -1,0 +1,18 @@
+name = "Dynamic Trees - BetterEnd"
+filename = "dtbetterend-1.21.1-2.4.0h2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hsutGSf2/versions/6uYWrTlK/dtbetterend-1.21.1-2.4.0h2.jar"
+hash-format = "sha512"
+hash = "5fce23f70157736dd3d9dda77db582bfeee4adc42f5cd1600143e833c1050db5b8c8206254af83627007b7052646c84e60428fe6d0d7e9698b62072d21f0cfc3"
+
+[update]
+[update.modrinth]
+mod-id = "hsutGSf2"
+version = "6uYWrTlK"
+
+[option]
+optional = true
+default = true
+description = "Needed to join Unimatrix Zero. Dynamic Trees for BetterEnd's trees."

@@ -1,0 +1,19 @@
+[
+  {
+    "_comment": "See default.json.",
+    "select": {
+      "OR": [
+        {
+          "name": "minecraft:mangrove_swamp"
+        },
+        {
+          "name": "terralith:skylands.*"
+        }
+      ]
+    },
+    "cancellers": {
+      "method": "replace",
+      "namespace": "unimatrix"
+    }
+  }
+]

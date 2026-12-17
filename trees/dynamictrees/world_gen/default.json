@@ -1,0 +1,18 @@
+[
+  {
+    "_comment": "Normal trees here: dynamic mangrove roots crash the server, and Skylands get no dynamic trees.",
+    "select": {
+      "OR": [
+        {
+          "name": "minecraft:mangrove_swamp"
+        },
+        {
+          "name": "terralith:skylands.*"
+        }
+      ]
+    },
+    "apply": {
+      "blacklist": true
+    }
+  }
+]

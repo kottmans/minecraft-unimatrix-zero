@@ -1,6 +1,6 @@
 # Unimatrix Zero — Known issues
 
-Every problem we know about in pack version 4.1.0 (Minecraft 1.21.1 on NeoForge).
+Every problem we know about in pack version 4.2.0 (Minecraft 1.21.1 on NeoForge).
 Last checked: 2026-12-16.
 
 **Keeping this list:** add a problem when it is found, with a number that is never
@@ -30,7 +30,10 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 24 | A double chest in a building turns into two gold chests | Intended: Lootr gives every player their own loot and does not support double chests. Gold means you have not opened it yet | Open both, each has its own loot. Chests you place yourself stay double |
 | 25 | The game is slow on a laptop with 8 GB of memory and Intel graphics | The game needs about 6.7 GB with everything on; setting 6144 MB is too much for such a laptop | Set 4096 MB and switch off shaders, Distant Horizons and the moving foliage. A Light package that does this is prepared, not published |
 | 26 | With Alacrity, leaves look like a few flat planes; with the normal look they are fine | Not a fault of the pack. Alacrity builds a leaf block from 4 to 10 large flat planes. Suspected: Interactive Foliage, which redraws leaves, cannot handle them. More Culling is ruled out, and the `dynamictrees` errors in the log are harmless | Switch off **wavingLeaves** in Interactive Foliage, or the whole mod; you can still join. Or use a small add-on pack that turns leaves into normal blocks with Alacrity's textures; not tried in the game yet |
-| 27 | The goat horn or the Warden's heart does nothing in an Ancient City | The Sift and the Otherside share one frame, and the other portal is already open there | Use another city, or [close the open portal](MODS.md#the-otherside) |
+| 27 | The goat horn or the Warden's heart does nothing in an Ancient City | The Sift and the Otherside share one frame. The horn claims it at once with an invisible portal, even before the melody is played | Use another city, or [close the open portal](MODS.md#the-otherside) |
+| 30 | Many bee nests on trees near flowers | Dynamic Trees gives a tree a small chance of a nest each time it grows ([report](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1202)) | None yet; we can switch nests on dynamic trees off |
+| 31 | Dead trees have a few withered leaves | Our own fix for a crash, see [settings](MODS.md#settings-we-change) | None |
+| 32 | Pines of Biomes O' Plenty grow oddly, and birch branches can show holes where they meet | Faults in Dynamic Trees and its add-on ([pines](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/142), [birches](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1206)) | Wait for an update |
 
 ## Missing features
 
@@ -55,6 +58,7 @@ Parts of mods that do not work in these versions.
 | 21 | The Philosopher skill with Iron's Spells | The damage types are recognised; not tried with a real kill |
 | 28 | Going through The Sift's portal and back with Deeper and Darker installed | On a test server the portal opened, but the stand-in player could not travel through it |
 | 29 | Frame rate and looks of Deeper and Darker, its Spellbooks and Resonant Synthesis | Only tested on a server, which draws nothing |
+| 33 | Dynamic Trees in the game: frame rate, looks, and felling a dead tree next to a living one | Only tested on a server, which draws nothing |
 
 ## Harmless log messages
 

@@ -23,12 +23,97 @@
         }
        }
       ]
+     },
+     "thin": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#dynamictrees:branches",
+         "state": {
+          "radius": {
+           "min": "5",
+           "max": "6"
+          }
+         }
+        }
+       }
+      ]
+     },
+     "medium": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#dynamictrees:branches",
+         "state": {
+          "radius": "7"
+         }
+        }
+       }
+      ]
+     },
+     "thick": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#dynamictrees:branches",
+         "state": {
+          "radius": "8"
+         }
+        }
+       }
+      ]
+     },
+     "giant": {
+      "operations": [
+       {
+        "type": "get_mined_block_state"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "block": "#dynamictrees:branches",
+         "state": {
+          "radius": {
+           "min": "9"
+          }
+         }
+        }
+       }
+      ]
      }
     },
     "experience": [
      {
       "condition": "log",
       "expression": "2"
+     },
+     {
+      "condition": "thin",
+      "expression": "4"
+     },
+     {
+      "condition": "medium",
+      "expression": "6"
+     },
+     {
+      "condition": "thick",
+      "expression": "10"
+     },
+     {
+      "condition": "giant",
+      "expression": "22"
      }
     ]
    }

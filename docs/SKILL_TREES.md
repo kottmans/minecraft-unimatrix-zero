@@ -78,6 +78,7 @@ Fell trees faster, fight with the axe, and move like a squirrel.
 **Earn points by:**
 
 - Chopping logs with an axe (2 each).
+- Felling a whole tree with one cut (2 to 24, by the thickness of the trunk).
 
 | Branch | Small skills | Larger skills | Crossroads (one of) | Capstone |
 |---|---|---|---|---|
