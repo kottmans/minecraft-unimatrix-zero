@@ -60,7 +60,7 @@ Parts of mods that do not work in these versions.
 | 28 | Going through The Sift's portal and back with Deeper and Darker installed | On a test server the portal opened, but the stand-in player could not travel through it |
 | 29 | Frame rate and looks of Deeper and Darker, its Spellbooks and Resonant Synthesis | Only tested on a server, which draws nothing |
 | 33 | Dynamic Trees in the game: frame rate, looks, and felling a dead tree next to a living one | Only tested on a server, which draws nothing |
-| 35 | Dynamic Felling in the game: swing animations together with Better Combat, and Woodcutting points | Its author warns that mods which change player animations may conflict |
+| 35 | Dynamic Felling: two players chopping one tree, trunks wider than one block, sharpening, and how a swing looks to others | Tried in the game by one player on normal trees only; there it works with Better Combat |
 
 ## Harmless log messages
 

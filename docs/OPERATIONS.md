@@ -575,11 +575,22 @@ previous world is kept on Picard as
 `unimatrix-releases/89859bb79bc1/world-before-20261216-202409.tar`. To go back, restore that
 file, remove the six JARs and `trees/`, and point the stable selector at `1f6114d`.
 
+### 9.9 Moving production to 4.3.0
+
+Done on 2026-12-16 on the same world: one server JAR added (193 in total) and
+`config/dynamicfelling-server.toml`. Earlier that evening `maxTreeHardness` and
+`axeDamageMode` in `config/dynamictrees-server.toml` were changed on the running server;
+NeoForge reloads such a file at once, and players get the new values when they next join.
+Checked: mod hashes, settings, log and server ping. The world from before the update is kept on
+Picard as `unimatrix-releases/c2645c713571/world-before-20261216-220113.tar`, and the earlier
+tree settings as `unimatrix-releases/89859bb79bc1/dynamictrees-server.toml.before-20261216`.
+To go back, remove the JAR and its config file and point the stable selector at `89859bb`.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.2.0 since that day (section 9.8). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.3.0 since that day (section 9.9). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

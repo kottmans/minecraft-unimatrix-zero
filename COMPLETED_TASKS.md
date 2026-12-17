@@ -558,3 +558,13 @@ Scope (maintainer, 2026-12-16): add Dynamic Trees. Needed with it: Dynamic Trees
 Evidence, on Spock: a server with all mods starts, and nearly all trees in about 20 places are dynamic. Breaking a dynamic mangrove's roots threw the reported exception, so mangrove swamps and the Skylands use normal trees; new land there was checked. The game itself started with the players' mods and entered a test world. Offline tests pass.
 
 Not tested before release, at the maintainer's request to go on: felling dead trees in the game, Woodcutting points with a real player, frame rate, and the update on a copy of the live world ([known issue](docs/KNOWN_ISSUES.md#not-checked-yet) 33). No independent review.
+
+## T-034 — Dynamic Felling
+
+Status: Closed 2026-12-16: released as 4.3.0 (`c2645c7`), deployed on the same world | Priority: Medium | Risk: Medium | Depends on: T-033
+
+Scope (maintainer, 2026-12-16): wood was too easy to get. Server settings of Dynamic Trees: `maxTreeHardness` 60 and `axeDamageMode` `VOLUME`. Then add Dynamic Felling 1.3.0 with `beeAngerChance` 0.05. Changes to the Woodcutting skills were offered and declined, because the skill trees are to be reworked as a whole.
+
+Evidence, on Spock: the staging boot test passed with all 193 server mods, and the bee setting was kept. The game itself, with the players' mods plus the server's, felled two full-block trees with an iron axe in 6 swings as the counter showed: 7.5 and 4.75 seconds, 11 and 9 durability, 12 Woodcutting points each. Offline tests pass. The update script was tried on a stand-in folder, including a failed start.
+
+Not tested before release: [known issue](docs/KNOWN_ISSUES.md#not-checked-yet) 35. No independent review.
