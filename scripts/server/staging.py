@@ -202,9 +202,9 @@ def plan_release(read, tree_paths: list[str]) -> dict:
             raise StagingError(f"{path} is indexed twice")
         indexed.add(str(path))
         if not entry.get("metafile"):
-            # Client defaults such as config/*.json: checked, never part of the server artifact.
-            if path.parts[0] != "config" or path.name.endswith(".pw.toml"):
-                raise StagingError(f"{path}: only config/ files may be indexed without metadata")
+            # Client defaults (config/) and Dynamic Trees overrides (trees/): checked, never part of the server artifact.
+            if path.parts[0] not in ("config", "trees") or path.name.endswith(".pw.toml"):
+                raise StagingError(f"{path}: only config/ files and trees/ may be indexed without metadata")
             fmt = entry.get("hash-format", default_fmt)
             if digest(fmt, read(str(path))) != expect_hash(entry.get("hash"), fmt, str(path)):
                 raise StagingError(f"{path} does not match {index_path}")
