@@ -15,7 +15,7 @@ As of 2026-12-14, the existing Minecraft 26.3 Fabric baseline is operational at 
 - REQ-003: Keep exact compatible client/server versions and side assignments; stage and validate before production. Prevent clients receiving an incompatible release before the server is ready.
 - REQ-004: Build a cohesive fantasy RPG survival experience with combat/magic, equipment progression, exploration, village quests, marriage/family, farming, cooking and building. No mandatory classes or level-based equipment locks. Reward peaceful professions as well as combat. Prefer geographic difficulty scaling rather than server-age scaling; balance settings remain subject to testing.
 - REQ-005: Retain ordinary survival travel and existing permission boundaries. No default command teleportation, including future home/warp/spawn/back/request commands. Keep online authentication and whitelist.
-- REQ-006: Keep Alacrity as the preferred visual style; develop compatible models/textures where permitted. Do not redistribute assets without permission.
+- REQ-006: The normal Minecraft look is the standard ([DEC-016](#dec-016--the-normal-minecraft-look-is-the-standard)). Do not redistribute assets without permission.
 - NFR-001: Reproducible pinned releases, integrity checks, safe backups and verified recovery; no routine boot-time remote mod downloads. Measure performance before limiting Distant Horizons or other features.
 - NFR-002: Public-ready metadata and documentation without credentials, player identities or private world data. No direct CI administration of the production server.
 
@@ -275,6 +275,16 @@ Accepted, 2026-12-15 (maintainer).
 - DEC-008's Fabric launcher pin no longer applies. Production pins
   `NEOFORGE_VERSION` and the image digest.
 
+### DEC-016 — The normal Minecraft look is the standard
+
+Accepted, 2026-12-16 (maintainer). It replaces Alacrity as the preferred style.
+
+- The pack is made and tested for Minecraft's own look, which most mods follow;
+  shaders are each player's choice.
+- Alacrity is a personal extra. It covers Minecraft's own blocks and only Terrain
+  Slabs among about 40 of our mods with blocks of their own. Problems that only
+  appear with it are not ours to solve, unless the fix costs the pack nothing.
+
 ## Expansion scope
 
 Superseded for 4.0.0 by DEC-015 and the [mod list](docs/MODS.md); the table below records the 26.3 scope.
@@ -301,7 +311,7 @@ Compatibility gates: test fresh and copied worlds with Terralith/Biomes O' Plent
 2. Documentation retrofit and consistent release selector — T-004/T-005 complete; pack hostname HTTPS resolved (T-006).
 3. Controlled server staging, backup and restore, and baseline deployment/release — T-007, T-008, T-014 and T-009 complete.
 4. Expansion on a fresh world, including Create Fly and Enderscape removal — T-011 complete (v2.0.0); v2.1.0 and v2.2.0 added building, performance and map mods (T-017, T-019); follow-ups in T-016. Each batch must satisfy relevant compatibility gates.
-5. Alacrity compatibility — T-013; balance after testing. Custom skill trees, closed as not pursued in T-012, were reopened by the maintainer on 2026-12-15 and replace Default Skill Trees (T-029); Skill Tree (RPG Series) stays.
+5. Balance after testing. Alacrity compatibility is not pursued (DEC-016). Custom skill trees, closed as not pursued in T-012, were reopened by the maintainer on 2026-12-15 and replace Default Skill Trees (T-029); Skill Tree (RPG Series) stays.
 
 ## Testing and review policy
 

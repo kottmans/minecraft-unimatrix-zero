@@ -78,11 +78,3 @@ Scope: find and fix the causes behind the workarounds in the [known issues](docs
 Status: Proposed | Priority: Low | Risk: Low | Depends on: T-017
 
 Scope: Better Lib (`better_lib`) and YetAnotherConfigLib (`yet_another_config_lib_v3`) have been in the pack since the baseline capture (`c7a9c22`). On 2026-12-14 no mod in v2.1.0 listed either one: neither the Modrinth metadata of the pinned versions nor any `fabric.mod.json` (`depends`, `recommends` or `suggests`) named them. Find out whether anything uses them, for example for settings screens or at runtime without declaring it. Remove them in a later minor release only if nothing does, after a boot test and a client launch, and update the [mod list](docs/MODS.md). Update, 2026-12-15: Particle Interactions (T-022) builds its settings screen with YetAnotherConfigLib when it is present (14 classes use it; it does not declare it), so YACL is now used and stays; Do a Barrel Roll (T-023) also suggests it for its settings screen.
-
-## T-013 — Alacrity compatibility
-
-Status: Proposed | Priority: Medium | Risk: Medium | Depends on: T-011
-
-Scope: audit approved mod visual gaps, prioritize model overrides/reuse and licensed assets, test resource-pack ordering, shapes/rendering and Distant Horizons. No unlicensed redistribution.
-
-Note, 2026-12-14: a player uses Solas Shader 3.9 (Modrinth `EpQFjzrQ`, Iris, All Rights Reserved; lists Distant Horizons as compatible) with Alacrity 39 (`PUUpX2qq`, All Rights Reserved). Both are listed as optional extras in the [mod list](docs/MODS.md#optional-extras). Possible pack default, not approved: ship both files and enable them only for new installs (like the Distant Horizons default), since existing players keep their own options. Test Solas with Distant Horizons and with BetterEnd's custom End sky (T-020), and its cost on weaker PCs.

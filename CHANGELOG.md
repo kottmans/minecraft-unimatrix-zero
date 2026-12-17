@@ -206,5 +206,4 @@ The existing server baseline, released as it runs. Release commit `60ae15e`.
 
 ## Planned
 
-- Alacrity resource pack integration
 - Balance tuning from play-testing

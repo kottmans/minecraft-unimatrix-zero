@@ -279,12 +279,13 @@ which ordinary players cannot use.
 
 Not part of the pack: add them yourself if you like. In Prism, select the
 instance, choose **Edit**, then **Resource packs** or **Shader packs** and
-**Download**. Your own choices are never overwritten by the pack.
+**Download**. Your own choices are never overwritten by the pack. The pack is made
+and tested for the normal Minecraft look, so these may not match every mod.
 
 | Pack | What it is | Notes |
 |---|---|---|
-| Alacrity | 32× resource pack, the server's preferred look | A player uses it with Solas; version 39 supports 1.21.1 |
-| Solas Shader | Stylised fantasy shader pack for Iris | A player uses it with Alacrity; version 3.9 supports 1.21.1 and lists Distant Horizons as compatible. Shaders are demanding: press **K** in game to switch them off |
+| Alacrity | 32× resource pack | Covers Minecraft's own blocks, but of our mods only Terrain Slabs, so other mods' blocks keep the normal look. Some bushes and signs [look wrong](KNOWN_ISSUES.md#problems-in-the-game) |
+| Solas Shader | Stylised fantasy shader pack for Iris | A player uses it with Alacrity; version 3.9 supports 1.21.1 and lists Distant Horizons as compatible. Shaders are demanding: press **F7** in game to switch them off |
 
 ## Libraries
 
