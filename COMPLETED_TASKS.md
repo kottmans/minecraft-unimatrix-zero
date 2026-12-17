@@ -538,3 +538,13 @@ Status: Closed 2026-12-16, not pursued: the normal Minecraft look is the standar
 Scope: audit approved mod visual gaps, prioritize model overrides/reuse and licensed assets, test resource-pack ordering, shapes/rendering and Distant Horizons. No unlicensed redistribution.
 
 Note, 2026-12-14: a player uses Solas Shader 3.9 (Modrinth `EpQFjzrQ`, Iris, All Rights Reserved; lists Distant Horizons as compatible) with Alacrity 39 (`PUUpX2qq`, All Rights Reserved). Both are listed as optional extras in the [mod list](docs/MODS.md#optional-extras). Possible pack default, not approved: ship both files and enable them only for new installs (like the Distant Horizons default), since existing players keep their own options. Test Solas with Distant Horizons and with BetterEnd's custom End sky (T-020), and its cost on weaker PCs.
+
+## T-032 — The Otherside and minable spawners
+
+Status: Closed 2026-12-16: released as 4.1.0 (`1f6114d`), deployed on a new world | Priority: Medium | Risk: Medium | Depends on: T-030
+
+Scope (maintainer, 2026-12-16): add Silkier Touch for spawners only, Deeper and Darker, Deeper and Darker: Spellbooks, Resonant Synthesis, and Dungeons And Villages: Deeper and Darker.
+
+Evidence, on Spock: with all server mods, The Sift and the Otherside share an Ancient City's frame in either order: the first portal stays, the other item does nothing. Water closes the Otherside's portal. In a smaller test both portals survived a restart and a pig reached the Otherside. The four summon spells work. The three dungeons, the village and the temple generate with loot. Iron's Spells' two ring slots stay. Two repairs in `unimatrix-fixes`: the Curse of Binding list, and recipes for the missing Create mod. The update ran on a copy of the live world, kept and new, and its undo was tested with a mod missing. Offline tests pass.
+
+Not tested before release: the game itself with these mods, and a player going through The Sift's portal ([known issues](docs/KNOWN_ISSUES.md#not-checked-yet) 28 and 29). No independent review.

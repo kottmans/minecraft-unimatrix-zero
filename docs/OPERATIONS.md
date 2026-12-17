@@ -557,11 +557,20 @@ Order, in an announced maintenance window with no players online:
 5. Change the template, start, and check health, the mod list (`neoforge mods`), `datapack list`, the End's `land_biomes_size` (448) in `level.dat`, the whitelist and a join.
 6. Create `launcher/stable-1.21.1.txt` with the release commit, then publish the new player package. Leave `launcher/stable-commit.txt` as it is.
 
+### 9.7 Moving production to 4.1.0
+
+Done on 2026-12-16: six server JARs added (186 in total), the `unimatrix-fixes` data pack
+and `config/serilum/silkiertouch.json` updated, on a new world at the maintainer's request.
+4.1.0 also runs on a 4.0.0 world; this was tested on a copy. Checked: mod hashes, data packs,
+log and server ping. The previous world is kept on Picard as
+`unimatrix-releases/1f6114d76271/world-before-20261216-190244.tar`. To go back, restore
+that file, remove the six JARs and point the stable selector at `bb3a747`.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Production runs version 4.0.0 on Minecraft 1.21.1 / NeoForge since 2026-12-16 (section 9.6, T-030). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.1.0 since that day (section 9.7). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 
