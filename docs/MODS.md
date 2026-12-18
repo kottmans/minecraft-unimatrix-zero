@@ -1,6 +1,6 @@
 # Unimatrix Zero — Mod list
 
-Every mod in pack version 4.3.0 (Minecraft 1.21.1 on NeoForge) and what it does,
+Every mod in pack version 4.4.0 (Minecraft 1.21.1 on NeoForge) and what it does,
 grouped by what you notice in game. You never install these yourself: the launcher downloads the right files
 before each start.
 

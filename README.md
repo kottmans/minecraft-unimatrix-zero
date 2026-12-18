@@ -8,7 +8,7 @@ multiplayer cooperation, and creative building.
 
 | Component | Version |
 |---|---|
-| Modpack | 4.3.0 |
+| Modpack | 4.4.0 |
 | Minecraft | 1.21.1 |
 | NeoForge | 21.1.268 |
 | Java | 21 |

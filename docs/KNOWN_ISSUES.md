@@ -1,6 +1,6 @@
 # Unimatrix Zero — Known issues
 
-Every problem we know about in pack version 4.3.0 (Minecraft 1.21.1 on NeoForge).
+Every problem we know about in pack version 4.4.0 (Minecraft 1.21.1 on NeoForge).
 Last checked: 2026-12-17.
 
 **Keeping this list:** add a problem when it is found, with a number that is never
@@ -63,6 +63,8 @@ Parts of mods that do not work in these versions.
 | 29 | Frame rate and looks of Deeper and Darker, its Spellbooks and Resonant Synthesis | Only tested on a server, which draws nothing |
 | 33 | Dynamic Trees in the game: frame rate, looks, and felling a dead tree next to a living one | Only tested on a server, which draws nothing |
 | 35 | Dynamic Felling: two players chopping one tree, trunks wider than one block, sharpening, and how a swing looks to others | Tried in the game by one player on normal trees only; there it works with Better Combat |
+| 38 | The mods new in 4.4.0 in the game: frame rate and memory beside Distant Horizons, Traveler's Titles, and the backpack and horse keys | Tested on servers and up to the title screen only |
+| 39 | Improved Mobs and Dungeon Difficulty with several players online | Tested on a server without players; the average level and the boost for each extra player need real players |
 
 ## Harmless log messages
 

@@ -2,7 +2,7 @@
 
 Releases follow the [release procedure](docs/RELEASE.md#versions).
 
-## Unreleased
+## [4.4.0] - 2026-12-17
 
 ### Added
 - Jewelry (RPG Series): gems to mine, rings and necklaces with combat bonuses,
