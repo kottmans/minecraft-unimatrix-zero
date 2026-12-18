@@ -6,7 +6,7 @@ Unfinished work only. See [completed tasks](COMPLETED_TASKS.md) for historical e
 
 Status: Proposed | Priority: High | Risk: Medium | Depends on: T-011
 
-Scope: from the [T-011 limits](COMPLETED_TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world): add the client-side check (dependencies, version ranges, `breaks`) to the staging tooling; capture the new mods' server configuration in `server/config/`; check whether Nullscape still shapes the End and keep or drop it; collect play-testing feedback for balance fixes; decide on a recipe viewer; take a `/tick query` reading with players online to judge Lithium (T-017); confirm with a non-op account that teleporting from Xaero's map is refused (T-019); remove the leftover `DistantHorizons.sqlite.corrupt` and the mixed `mods-v1.0.0` folder on Picard.
+Scope: from the [T-011 limits](COMPLETED_TASKS.md#t-011--release-the-expanded-pack-on-a-fresh-world): add the client-side check (dependencies, version ranges, `breaks`) to the staging tooling; capture the new mods' server configuration in `server/config/`; check whether Nullscape still shapes the End and keep or drop it; collect play-testing feedback for balance fixes; take a `/tick query` reading with players online to judge Lithium (T-017); confirm with a non-op account that teleporting from Xaero's map is refused (T-019); remove the leftover `DistantHorizons.sqlite.corrupt` and the mixed `mods-v1.0.0` folder on Picard.
 
 ## T-026 — List the server in new players' games
 
@@ -46,9 +46,25 @@ Scope: what the [review](reviews/2026-12-16-4.2.0.md) found and T-035 leaves out
 - Web copy (L1): the GitHub Pages copy of the pack is incomplete and unused; repair or retire it.
 - Settings: `maxTreeHardness` and `axeDamageMode` are changed in production's `config/dynamictrees-server.toml` but not captured in `server/config/`, so test servers and a rebuilt server use the mod's defaults.
 
+## T-037 — Jewelry and more food
+
+Status: Committed to `main`, not released (2026-12-17) | Priority: Medium | Risk: Medium | Depends on: —
+
+Scope (maintainer, 2026-12-17): add Jewelry (RPG Series), Rustic Delight, Farmer's Cutting for Biomes O' Plenty and BetterEnd, Brewin' And Chewin', Farmer's Knives, Ocean's, Crate, Barbeque's, Fruits, Storage and Display Delight, Gazebos (RPG Series), Dungeon Difficulty, Farmer's Spell 'n Spell Book and Improved Mobs with TenshiLib, Traveler's Titles with YUNG's API (players only) and Traveler's Backpack. Difficulty: Improved Mobs for the whole world (each player's own level, averaged when together) plus Dungeon Difficulty for places; the maintainer chose this over Apotheosis's World Tiers for now (2026-12-17). Dungeon Difficulty covers 195 modded Overworld structures and 49 in the Nether and the End; the Nether and the End are one level easier than its defaults, and each extra player online adds half its default (10% health, 5% damage) (maintainer, 2026-12-17). Mythic Upgrades was looked at as a swap for Jewelry; the maintainer kept Jewelry, which is made for the RPG Series, and keeps Mythic Upgrades as a possible swap later (T-031) (2026-12-17). Nothing else changes. Corpse, Just Enough Items, Jade and AppleSkin were built in as well, and taken out the same day because the maintainer does not want them.
+
+Sides: the two Farmer's Cutting add-ons hold only recipes and Gazebos only village buildings, so `server`; the other ten `both`, and players need them to join. The launcher texts of four mods they need were extended.
+
+Evidence, 2026-12-17 on Spock, for the first 12 mods, without Gazebos: 66 offline tests pass. `stage` verified 205 server JARs (174 both, 31 server only), exactly the 12 new ones compared with 4.3.0. The boot test (production's image digest, 4 GB heap, `unimatrix:spaced`, all data packs) passed on a new world, and so did a world made by 4.3.0 and then started with the new mods. New errors: recipes of Farmer's Knives for mods we do not have, and two of More Delight for meals it lacks ([known](docs/KNOWN_ISSUES.md#harmless-log-messages)). The game reached its title screen three times on a hidden screen without errors from the new mods (without Distant Horizons). Jewelry's gem ore, Jeweler's Kit, rings and necklaces worked in the real game, in an earlier build that also had the four removed mods.
+
+Open: Dynamic Trees removes 13 of Fruits Delight's 17 fruits from new land (none in 705 chunks; lemons do grow), because they use Minecraft's tree type. `feature_canceller_exclusions.json` in `unimatrix-fixes` lists them in Dynamic Trees' own tag for exceptions; its test was stopped, so it is not known to work.
+
+Not tested: Gazebos, a join over the network, several players, a copy of the production world, Jewelry's shops in villages, and memory and frame rate in play.
+
+Remaining: version number, commit, test with a copy of a production backup, and release. Balance: rings and necklaces add 4 to 15% damage or spell power each, on top of the skill trees (T-031).
+
 ## T-031 — Magic skill tree and balanced boosts
 
-Status: Idea (maintainer, 2026-12-16: keep it as an idea, the skill trees need special attention) | Priority: Medium | Risk: Medium | Depends on: T-030
+Status: Planned for the update after T-037 (maintainer, 2026-12-17: rework all the skill trees then; Apotheosis is out) | Priority: Medium | Risk: Medium | Depends on: T-030
 
 Goal: casters progress as fighters do, with Iron's Spells 'n Spellbooks and the RPG Series treated alike. Maintainer's wishes so far: maxed-out trees give every fighting style a similar boost, about 45% overall; our own trees rather than premade ones are under discussion; players could specialize in one magic system or the other. Nothing is decided or built, and building needs a new approval.
 
@@ -59,6 +75,15 @@ Proposed design:
 - The same slow pace as the other trees: about 70 to 90 hours.
 
 Today's totals for a player with every point: melee 28% plus sword 36%, axe 46%, trident 47% or mace 33%; ranged 27% plus 15% arrow speed; magic 29%. Critical hits add 7% chance and 28% damage. To reach 45%, swords, axes, tridents and maces go down and ranged goes up. First find out how the mods combine these boosts: whether general and weapon damage add or multiply, and whether Iron's and Spell Power's own stats multiply with Pufferfish's.
+
+Checked in the mod code on 2026-12-17, not yet in game:
+
+- Pufferfish counts each hit as exactly one of magic, ranged or melee. Sword, axe, trident and mace bonuses follow the main-hand item and apply to every hit, spells included. Spell Engine builds every RPG Series melee weapon as a sword, so the axe and mace bonuses reach only vanilla and a few modded axes and maces.
+- Magic damage and resistance cover Iron's spells and RPG Series arcane, fire, frost and healing spells; RPG warrior, rogue and archer abilities are physical. Critical Strike covers melee and arrows, not spells. Pet damage does not reach Iron's summons.
+- Doing nothing today: 19 evasion skills (a multiplier on a stat that starts at 0), 16 sweeping skills (Better Combat turns vanilla sweeping off), 84 luck skills outside Fishing (only fishing and a few chests use luck) and any speed skill on dynamic trees (Dynamic Felling uses only the axe's tier and Efficiency). No spell in the pack uses RPG Series soul, air, water, earth, blood, nature, shadow, holy or unholy power, or Iron's Hydro or Occult power.
+- Overlaps: healing (Pufferfish, Iron's Lib, Spell Engine), fall damage (Pufferfish and two vanilla stats), experience (Pufferfish and Iron's Lib).
+- Besides stats, the RPG Series Skill Tree lets our trees give a stat only while a weapon type is held, or give an RPG Series spell.
+- Battle Correction (global player damage settings per damage type) was looked at and not added; a fallback if one fighting style stays too strong because of gear.
 
 Building blocks:
 
@@ -73,7 +98,17 @@ Looked at and not chosen:
 - [Iron's Spells 'n Spellbooks Dynamic Skill Trees](https://modrinth.com/mod/irons-spells-n-spellbooks-dynamic-skill-trees) (MIT): four finished trees for Iron's only, with up to 44% spell power plus 20% for a main school, on top of our own boosts.
 - [Pufferfish's Skills: Iron's Spellbooks Compat](https://www.curseforge.com/minecraft/mc-mods/irons-spellbooks-x-pufferfishs-skills): can lock spells behind skills or grant a spell as a skill. It could serve capstones later.
 
-Related ideas: recipes that swap spare runes and Iron's materials; Iron's wizards dropping runes and Iron's scrolls in other mods' dungeons; Spell Power's enchantments also strengthening Iron's spells, which works against specializing; RPG Series robes giving Iron's power, which may be too strong. One shared mana bar would need a custom mod.
+Related ideas, kept for later (maintainer, 2026-12-17):
+
+- Recipes that swap spare runes and Iron's materials, both ways. Wanted, but balance them first: it is not known what the two are worth to each other. For reference, a Rune Crafting Altar makes 8 or 16 runes from one stone and one reagent.
+- RPG Series robes giving Iron's power, which may be too strong.
+- Apotheosis (World Tiers, affix gear, gems): out for the skill tree rework (maintainer, 2026-12-17); if it comes back later, then as a replacement for Improved Mobs, not on top of it. Overlaps: Jewelry's gems and sockets, Enchanting Infuser, Silkier Touch, armour formula, Iron's gear needs an add-on.
+- Mythic Upgrades (5.1.1 for 1.21.1 NeoForge; needs Cloth Config, which we have): a possible later swap for Jewelry (maintainer, 2026-12-17). It adds eight gem ores, gear sets above netherite with set effects, crystal geodes, nine potions and new cave biomes in the Overworld and the End. Five of its gems share names with Jewelry's (Ruby, Topaz, Citrine, Jade, Sapphire), so run one or the other. Its caves are added by changing the Overworld's and the End's biome sources: test them with WorldWeaver, Terralith and BetterEnd on a new world and a copy of production first.
+- Farmer's Spell 'n Spell Book (added in T-037) brings a new Iron's school, Gluttony, and meals that restore mana: include it in the balance of the rework (maintainer, 2026-12-17).
+- Spell Power's enchantments also strengthening Iron's spells, which works against specializing.
+- One shared mana bar, which would need a custom mod.
+
+The shared loot (runes from Iron's wizards, Iron's scrolls in other mods' dungeons) is built in T-037. No existing mod that links the two systems was found on Modrinth or CurseForge on 2026-12-17.
 
 ## T-021 — Client display issues
 

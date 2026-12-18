@@ -15,4 +15,4 @@ version = "RFCD8Aio"
 [option]
 optional = true
 default = true
-description = "Needed to join Unimatrix Zero. Spell power stats, with matching effects and enchantments. Keep it on while any of these are on: Skill Tree, Spell Engine."
+description = "Needed to join Unimatrix Zero. Spell power stats, with matching effects and enchantments. Keep it on while any of these are on: Jewelry, Skill Tree, Spell Engine."

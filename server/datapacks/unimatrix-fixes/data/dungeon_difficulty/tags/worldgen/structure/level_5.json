@@ -1,0 +1,92 @@
+{
+  "values": [
+    {
+      "id": "mes:astral_hideaway",
+      "required": false
+    },
+    {
+      "id": "mes:bloody_mary",
+      "required": false
+    },
+    {
+      "id": "mes:ender_spire",
+      "required": false
+    },
+    {
+      "id": "mes:enderkeep_courtyard",
+      "required": false
+    },
+    {
+      "id": "mes:enderwatch_tower",
+      "required": false
+    },
+    {
+      "id": "mes:manuscript_shrine",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_basic",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_crashed",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_crashed_2",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_crashed_deepslate",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_deepslate",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_deepslate_2",
+      "required": false
+    },
+    {
+      "id": "mes:mega_ship_deepslate_3",
+      "required": false
+    },
+    {
+      "id": "mes:phantom_citadel",
+      "required": false
+    },
+    {
+      "id": "mes:royalty_mega_ship",
+      "required": false
+    },
+    {
+      "id": "mes:royalty_mega_ship_3",
+      "required": false
+    },
+    {
+      "id": "mes:royalty_mega_ship_crashed",
+      "required": false
+    },
+    {
+      "id": "mes:starlight_voyager",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_castle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_lighthouse",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_ship",
+      "required": false
+    }
+  ]
+}

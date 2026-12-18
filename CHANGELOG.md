@@ -4,6 +4,37 @@ Releases follow the [release procedure](docs/RELEASE.md#versions).
 
 ## Unreleased
 
+### Added
+- Jewelry (RPG Series): gems to mine, rings and necklaces with combat bonuses,
+  gem sockets on gear, and jeweler villagers. Gems and shops in new land only
+- Rustic Delight: coffee, pancakes, bell peppers and cotton. Wild plants in new
+  land only
+- Brewin' And Chewin': a keg for brewing drinks and ageing cheese, plus pizza,
+  quiche and fondue. Strong drinks make the screen wobble
+- Ocean's Delight (seafood), Barbeque's Delight (grilled skewers) and Fruits Delight
+  (17 fruits; trees and bushes in new land only)
+- Farmer's Knives: knives from more materials
+- Crate Delight, Storage Delight and Display Delight: crates, kitchen cabinets and
+  meals you can put on the table
+- Gazebos (RPG Series; server only): a place in villages to bind spells, in new land
+  only
+- Iron's wizards drop runes for RPG Series spells, and Iron's scrolls can be found in
+  the dungeons of other mods
+- Farmer's Spell 'n Spell Book: magic meals and drinks for Iron's Spells, and a new
+  school of spells, Gluttony
+- Improved Mobs: monsters grow stronger and better equipped the longer each player
+  plays, up to a cap; they cannot break blocks, steal or hunt villagers
+- Dungeon Difficulty: tougher monsters in dungeons, including those of other mods,
+  and in the Nether and the End, with stronger loot to match
+- Cold and warm farm animals and wolf coats that fit more of Terralith's and Biomes
+  O' Plenty's biomes
+- Traveler's Backpack: wearable, upgradeable backpacks; B or the button in the
+  inventory opens it. In new instances the horse's charge moves to C and Cataclysm's
+  helmet ability to F4; older instances keep their keys
+- Traveler's Titles (players only): the name of a biome or dimension when you enter it
+- Farmer's Cutting for Biomes O' Plenty and BetterEnd (server only): more recipes
+  for the cutting board
+
 ## [4.3.0] - 2026-12-16
 
 ### Added

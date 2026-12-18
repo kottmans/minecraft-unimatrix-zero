@@ -36,6 +36,7 @@ it to [Fixed](#fixed) with what solved it. Settings we change on purpose are in 
 | 32 | Pines of Biomes O' Plenty grow oddly, and birch branches can show holes where they meet | Faults in Dynamic Trees and its add-on ([pines](https://github.com/DynamicTreesTeam/DynamicTrees-BOP/issues/142), [birches](https://github.com/DynamicTreesTeam/DynamicTrees/issues/1206)) | Wait for an update |
 | 36 | The game starts although the mod update before it failed | The updater's error window offers to go on without the failed files or without the update. Found in a review of its code, not tried (T-036) | Don't choose **Continue** or **Ignore update**. Cancel the launch and start again |
 | 34 | Woodcutting skills that raise axe speed do nothing on dynamic trees | Dynamic Felling sets its own pace and only counts the axe, Efficiency, sharpness and Haste | None yet; Feller works, because it gives Haste. Regular logs are not affected |
+| 37 | Meals from Rustic, Ocean's, Barbeque's and Fruits Delight, Brewin' And Chewin' and Farmer's Spell 'n Spell Book earn no points in the Cooking tree | The tree lists each meal by name, and these are not on it yet | None yet; to be done with the rework of the skill trees (T-031) |
 
 ## Missing features
 
@@ -77,6 +78,11 @@ You can ignore these in the server's log.
 | `No starting jigsaw archaion:arena_mainhall found` | One of two starting pieces cannot start a keep, so that attempt is skipped |
 | `Couldn't find template pool reference` | A building has no piece for one of its ends |
 | `Error whilst loading type "Species" with name "dtbop:aspen"` | Dynamic Trees for Biomes O' Plenty does not link one of two aspen saplings to its dynamic tree |
+| `Parsing error loading recipe farmersknives:...` and `Failed to parse resource conditions ... farmersknives:...` (50 lines) | Farmer's Knives has recipes for ten mods that we do not have; our five knives are not affected |
+| `Parsing error loading recipe brewinandchewin:hamburger_with_cheese` and `toast_with_cheese` | More Delight has recipes for two meals that it does not add itself |
+| `Parsing error loading recipe botanypots:farmers_spell/...` (4 lines) | Farmer's Spell 'n Spell Book has recipes for Botany Pots, which we do not have |
+| `Couldn't get patreon file` (TenshiLib) | TenshiLib fetches its author's supporter list from GitHub at every start; on a server without internet access it fails |
+| `Error during default entity config for EntityType ... cataclysm...` (Improved Mobs, 43 lines) | Improved Mobs cannot read Cataclysm's monsters and leaves them unchanged |
 | `Can't keep up!` while exploring | New land is being created; a problem only if it continues |
 
 ## Fixed

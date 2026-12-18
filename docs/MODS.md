@@ -55,11 +55,16 @@ you play.
 | Armory (RPG Series) | Armour sets with distinctive designs and set bonuses |
 | Arsenal (RPG Series) | Legendary weapons that are won in the world, not crafted |
 | Relics (RPG Series) | Powerful trinkets that grant special abilities |
+| Jewelry (RPG Series) | Mine gems deep underground (new land only) and craft rings and necklaces with combat bonuses, or cut the gems to fit into sockets on gear. Jeweler villagers, and rarer pieces in dungeon chests |
+| Gazebos (RPG Series) | Small gazebos in villages with a Spell Binding Table and a chest of books, at most one per village and in new land only *(server only)* |
+| Improved Mobs | Monsters near you get gradually stronger and better equipped the longer you have played; with friends nearby, the average of your levels counts. With the mod installed you see your level on screen |
+| Dungeon Difficulty | Monsters are tougher in some structures, biomes and dimensions, and the gear found there is stronger to match |
 | Runes | Craftable runes that spells use as ammunition |
 | Spell Engine | The magic system the RPG Series classes are built on |
 | Spell Power Attributes | Spell power stats, with matching effects and enchantments |
 | Iron's Spells 'n Spellbooks | A second, separate magic system: over 100 spells cast with mana from spellbooks and scrolls, with wizard enemies, two bosses and its own structures |
 | Cataclysm: Spellbooks | More spells, spellbooks and gear for Iron's Spells, themed on L_Ender's Cataclysm. In beta |
+| Farmer's Spell 'n Spell Book | Joins Iron's Spells and Farmer's Delight: magic meals and drinks, some of which restore mana, an Arcane Cooking Pot, and a new school of spells, Gluttony |
 | Deeper and Darker: Spellbooks | Warden Mage armour, a spellbook, a staff and four summon spells for Iron's Spells, one of which calls a Warden |
 | Better Combat | Melee combat in the style of Minecraft Dungeons: combos and weapon-specific swings |
 | Combat Roll | A dodge roll, with stats and enchantments that improve it |
@@ -183,6 +188,16 @@ switch a city:
 |---|---|
 | Farmer's Delight | New crops, cooking stations and meals |
 | More Delight | Extra meals, knives and ingredients |
+| Rustic Delight | Coffee, pancakes, bell peppers, cotton and calamari. Its wild plants grow in jungles and forests, in new land only |
+| Brewin' And Chewin' | A keg for brewing beer, mead, vodka and other drinks, ageing cheese and pickling, plus pizza, quiche and fondue. Drinks give useful effects, but too many make the screen wobble and the mouse hard to control |
+| Ocean's Delight | Seafood meals from squid, guardians, cod and kelp |
+| Barbeque's Delight | A grill for skewers, with sauces and spices |
+| Fruits Delight | 17 fruits, such as peaches, mangoes and lemons, with jams, juices and desserts. The trees and bushes grow in new land only, also in Terralith's and Biomes O' Plenty's biomes |
+| Farmer's Knives | Five extra knives: copper, BetterEnd's Thallasium, Terminite and Aeternium, and the Warden Knife of Deeper and Darker |
+| Crate Delight | Crates and bags to store crops, fish, eggs, bread and more as blocks |
+| Storage Delight | Drawers, cabinets and shelves for kitchens |
+| Display Delight | Place meals on plates and tables as decoration |
+| Farmer's Cutting: Biomes O' Plenty, and BetterEnd | Two add-ons that let the cutting board work with the wood and flowers of those mods *(server only)* |
 | My Nether's Delight | Nether ingredients and dishes |
 | Cooking for Blockheads | A kitchen you build from blocks, which shows what you can cook with what you have |
 | Go Fish Rehooked | Fishing becomes a progression system that spans every dimension |
@@ -261,6 +276,7 @@ Rain and Subtle Effects); each one can be tuned or switched off from the **Mods*
 | Do a Barrel Roll | Elytra flight like a flight simulator: roll, pitch and yaw |
 | Gliders | Gliders from wood to netherite, for crossing land and breaking falls before you have an elytra. Heat lifts you; rain brings lightning |
 | Better Nether Portals | Build Nether portals in any shape or orientation |
+| Traveler's Backpack | Wearable backpacks that can be upgraded, with fluid tanks, tool slots and abilities by design. B opens it |
 | Shippy Ships | Build and sail your own ships, from a small sailboat to a galleon, with cargo space, dyed sails and storms; bigger ships need a crew. By Caesius_Leo |
 | Elytra Trims | Armour trims, banner patterns and dyes on elytras |
 | Pulse Trims | Armour trims glow and pulse *(players only)* |
@@ -292,6 +308,7 @@ Rain and Subtle Effects); each one can be tuned or switched off from the **Mods*
 |---|---|
 | Xaero's Minimap | A minimap in the corner of the screen, with waypoints *(players only)* |
 | Xaero's World Map | A full-screen map of everywhere you have explored *(players only)* |
+| Traveler's Titles | Shows the name of a biome or dimension when you enter it *(players only)* |
 | LuckPerms | Permission groups that decide who can use which commands *(server only)* |
 
 The maps can mark waypoints, but teleporting to one uses the `/tp` command,
@@ -326,7 +343,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | AddonsLib | Macaw's Biomes O' Plenty |
 | Anvian's Lib | Go Fish Rehooked |
 | Aquarius Libs | Most Animal Garden species |
-| Architectury API | Countered's Terrain Slabs |
+| Architectury API | Countered's Terrain Slabs, Farmer's Knives |
 | Armor Model API | RPG Series armour (Archers, Armory, Paladins & Priests, Rogues & Warriors, Wizards) |
 | Asphodel API | Wilder Flowers |
 | AzureLib | Cataclysm: Spellbooks, Deeper and Darker: Spellbooks |
@@ -343,7 +360,7 @@ Libraries add little or nothing on their own; other mods need them to work.
 | Forgified Fabric API | Do a Barrel Roll |
 | Fusion (Connected Textures) | Rechiseled |
 | Fzzy Config | Subtle Effects |
-| GeckoLib | Icy's Better Horses, Iron's Spells 'n Spellbooks, Mielon's The Sift |
+| GeckoLib | Farmer's Spell 'n Spell Book, Icy's Better Horses, Iron's Spells 'n Spellbooks, Mielon's The Sift |
 | GlitchCore | Biomes O' Plenty |
 | Ingenium API | Shippy Ships |
 | Iron's Lib | Iron's Spells 'n Spellbooks, Ace's Spell Utils |
@@ -359,16 +376,18 @@ Libraries add little or nothing on their own; other mods need them to work.
 | playerAnimator | Better Combat, Combat Roll, Iron's Spells 'n Spellbooks, Spell Engine |
 | Prickle | DarkPaintings |
 | Puzzles Lib | Enchanting Infuser |
-| Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics) |
+| Ranged Weapon API | RPG Series bows and crossbows (Archers, Armory, Arsenal, Relics) and Jewelry |
 | Shield API | Arsenal |
-| Structure Pool API | Rogues & Warriors, Wizards |
+| Structure Pool API | Gazebos, Jewelry, Rogues & Warriors, Wizards |
 | SuperMartijn642's Config Lib | Rechiseled |
 | SuperMartijn642's Core Lib | Rechiseled |
 | SWAY API | Interactive Foliage *(players only)* |
+| TenshiLib | Improved Mobs |
 | TerraBlender | Biomes O' Plenty |
 | WorldWeaver: New Dawn | BetterEnd and BCLib; it also provides the world type the server uses |
 | WunderLib: New Dawn | BetterEnd, BCLib and WorldWeaver |
 | YetAnotherConfigLib | No mod here requires it; some mods use it for their settings screens |
+| YUNG's API | Traveler's Titles *(players only)* |
 
 ## Settings we change
 
@@ -384,6 +403,12 @@ new world.
 
 | Mod | Setting | Value (default) | Why | File |
 |---|---|---|---|---|
+| Dungeon Difficulty | Levels of the Nether and the End | Nether 2, its fortresses and big structures 3, Wither 2; End 3, main island 4, cities and big structures 4, Ruined Citadel 5, dragon 3 (one level higher each) | Eased slightly: each level adds 25% health, 20% damage and 1 armour to monsters | [`difficulty_v2.json`](../server/config/dungeon_difficulty/difficulty_v2.json) |
+| Dungeon Difficulty | Each extra player online | Monsters +10% health and +5% damage, up to 10 players (+20%, +10%) | Halved, because Improved Mobs already makes monsters stronger as players progress | [`difficulty_v2.json`](../server/config/dungeon_difficulty/difficulty_v2.json) |
+| Dungeon Difficulty | Modded structures | 77 at level 1, 86 at level 2, 32 at level 3 in the Overworld; 26 in the Nether and 23 in the End; 11 boss structures marked as heroic | Only vanilla structures were listed. Houses, wells, taverns, villages and scenery stay normal | [`structure tags`](../server/datapacks/unimatrix-fixes/data/dungeon_difficulty/tags/worldgen/structure/) |
+| Improved Mobs | Difficulty growth; cap; extras | 0.05 per 2 minutes of play, up to 100, none while away for 5 minutes (0.1, up to 250, always); block breaking, stealing from chests, flying mounts and hunting villagers switched off (on) | Each player's level reaches the cap after about 67 hours of play, like the skill trees. The extras would wreck builds and villages | [`server/config/improvedmobs/common.toml`](../server/config/improvedmobs/common.toml) |
+| Improved Mobs | Gear monsters can wear | A fixed list without the boss and legendary gear of Cataclysm, its Spellbooks, Arsenal and Deeper and Darker: Spellbooks, Iron's Spells' weapons and gliders (built by the mod) | On first start Improved Mobs cannot build the list, because The Leveling's settings are not loaded yet, and monsters would get no gear. Rebuild it with `/reload` on a test server when gear mods change | [`equipment.json`](../server/config/improvedmobs/equipment.json) |
+| Improved Mobs | Monster boosts at the cap | Health +100%, damage +50%, speed +0.02, projectiles and explosions ×1.5, magic resistance 10% (+500%, +300%, +0.1, ×3, 40%) | Stays modest on top of Dungeon Difficulty, the skill trees and the RPG gear; 40% magic resistance would have hit mages hardest | [`attributes.json`](../server/datapacks/unimatrix-fixes/data/improvedmobs/improvedmobs/config/attributes.json) |
 | WorldWeaver | World type | `unimatrix:spaced` (`minecraft:normal`) | WorldWeaver's `wover:normal`, which BetterEnd's End needs, with End land, void and barrens biomes at size 448 (256): 1.75 times as wide | `LEVEL_TYPE` in the server's container settings; [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
 | WorldWeaver | `force_default_world_preset` | `false` (`true`) | Otherwise it ignores our world type and uses its own | [`server/config/wover/main.json`](../server/config/wover/main.json) |
 | Minecraft, with Terralith | Climate sampling scale (`xz_scale`) of five density functions: vanilla `continents`; Terralith `temperature`, `vegetation`, `base_erosion` and `cliff_cringe/modified_continents` | `0.142857` (`0.25`) | Overworld biomes 1.75 times as wide | [`server/datapacks/unimatrix-worldgen/`](../server/datapacks/unimatrix-worldgen/) |
@@ -422,6 +447,10 @@ Our own small files that make mods work together. They change neither mod.
 | Skill trees + Dynamic Trees | Felling a tree with one cut earns 2 to 24 points in the Woodcutting tree, by the thickness of the trunk | A whole tree would count as one log | [`trees.py`](../scripts/skills/trees.py) |
 | Skill trees + Critical Strike, Combat Roll, Spell Engine | The Combat tree improves critical hits, dodge rolls and evasion | Those mods' stats could only come from gear | [`trees.py`](../scripts/skills/trees.py) |
 | Dungeons and Taverns + MCA Reborn | After your first trade with a tavern's quest villager, they offer two maps to structures, each for 14 emeralds and a compass | Nothing happens: the trigger has a mistake, and the mod does not recognise MCA's villagers | [`quest_trader.mcfunction`](../server/datapacks/unimatrix-fixes/data/unimatrix/function/quest_trader.mcfunction) |
+| Iron's Spells + RPG Series | Iron's wizards drop the runes that RPG Series spells use: 4 to 10 each, by their kind of magic (necromancers 1 to 4, half the time) | They only dropped things for Iron's own spells | [`magic_link`](../server/datapacks/unimatrix-fixes/data/unimatrix/loot_table/magic_link/) |
+| Iron's Spells + the dungeons of other mods | Iron's scrolls in 96 kinds of treasure chest (35% each) and 100 kinds of ordinary chest (10% each, weaker spells) | Iron's only knows vanilla dungeons and mods we do not have; RPG Series scrolls already appear there | [`loot_modifiers/magic_link`](../server/datapacks/unimatrix-fixes/data/unimatrix/loot_modifiers/magic_link/) |
+| Dynamic Trees + Fruits Delight | Fruit trees, such as peach, orange and mango, grow in new land | Dynamic Trees removes every ordinary tree to plant its own, and has none for these: 13 of the 17 fruits could not be found | [`feature_canceller_exclusions.json`](../server/datapacks/unimatrix-fixes/data/dynamictrees/tags/worldgen/placed_feature/feature_canceller_exclusions.json) |
+| Vanilla Backport + Terralith + Biomes O' Plenty | Cold or warm pigs, cows and chickens in eight more biomes, and fitting wolf coats in seven more | Both biome mods label most of their climates themselves; these biomes were left out and had the ordinary animals | [`spawns_..._farm_animals`](../server/datapacks/unimatrix-fixes/data/minecraft/tags/worldgen/biome/), [`has_wolf_variant`](../server/datapacks/unimatrix-fixes/data/c/tags/worldgen/biome/has_wolf_variant/) |
 | Villages (Terralith, Epic Structures Villages) + the buildings of ten other mods, and L_Ender's Cataclysm | Their buildings stay about 9 chunks (145 blocks) away from a village's centre | They were built into villages and cut the ground away: an ATi camp and an Iron's Spells tower stood in a Terralith village | `worldgen/structure_set/` in [`unimatrix-fixes`](../server/datapacks/unimatrix-fixes/), made by [`village_zones.py`](../scripts/server/village_zones.py) |
 
 The magic damage and magic resistance skills already work for both RPG Series and
@@ -435,6 +464,7 @@ Iron's Spells without a link. Ideas not built yet are in
 | Distant Horizons | `enableAutoUpdater` | `false` | The pack picks mod versions to match the server | [`config/DistantHorizons.toml`](../config/DistantHorizons.toml) |
 | WorldWeaver | Welcome screen seen, `check_for_new_versions` | `true`, `false` | No first-launch welcome or update prompt | [`config/wover/client.json`](../config/wover/client.json) |
 | Go Fish Rehooked | `enable_telemetry` | `false` | No usage data sent | [`config/gofish/telemetry-config.json`](../config/gofish/telemetry-config.json) |
+| Traveler's Titles | `Blacklisted Dimensions` | Mielon's Sift and Iron's Spells' pocket dimension (none) | It has no name for these two dimensions and would show "???" on entering them; biome titles are all named | [`config/travelerstitles-neoforge-1_21.toml`](../config/travelerstitles-neoforge-1_21.toml) |
 | BetterEnd: New Dawn | `custom_sky` | `false` (`true`) | Its starry End sky draws over terrain (see [known issues](KNOWN_ISSUES.md#problems-in-the-game)) | [`config/betterend/client.json`](../config/betterend/client.json) |
 | Cinematic Interactions | `multiplayer.serverHintSeen` | `true` (`false`) | Skips its first-start question about a client-only mode: our server has the mod, so the full mode applies (`clientOnlyMode` stays `false`) | [`config/cinematic-client.json`](../config/cinematic-client.json) |
 | Weather Glass | `glass_mods_auto` | `mcwwindows,the_sift` (none) | Rain, snow and frost also show on Macaw's mosaic and one-way glass and The Sift's Ichor Glass. Macaw's framed windows are not covered: the mod only picks blocks with "glass" in their name | [`config/weatherglass.properties`](../config/weatherglass.properties) |

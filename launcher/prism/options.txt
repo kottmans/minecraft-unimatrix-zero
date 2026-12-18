@@ -10,3 +10,7 @@ key_gui.xaero_enlarge_map:key.keyboard.equal
 key_key.socialInteractions:key.keyboard.unknown
 key_key.mca.skin_library:key.keyboard.f10
 key_key.jacaranda.open:key.keyboard.f6
+key_key.travelersbackpack.cycle_tool:key.keyboard.unknown
+key_key.icys-better-horses.charge:key.keyboard.c
+key_key.cataclysm.helmet_ability:key.keyboard.f4
+key_key.saveToolbarActivator:key.keyboard.unknown

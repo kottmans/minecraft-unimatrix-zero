@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "terralith:caldera",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    }
+  ]
+}

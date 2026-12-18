@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "entries": [
+    "unimatrix:magic_link/arcane_runes",
+    "unimatrix:magic_link/fire_runes",
+    "unimatrix:magic_link/frost_runes",
+    "unimatrix:magic_link/healing_runes",
+    "unimatrix:magic_link/necromancer_runes",
+    "unimatrix:magic_link/scroll_common",
+    "unimatrix:magic_link/scroll_treasure"
+  ]
+}

@@ -37,7 +37,8 @@ class OptionalModsTest(unittest.TestCase):
         self.assertEqual(lines[0], "version:3955")  # Minecraft 1.21.1; without it the game converts old keys
         keys = [line.partition(":")[2] for line in lines[1:]]
         self.assertTrue(all(line.startswith("key_") for line in lines[1:]))
-        self.assertEqual(len(keys), len(set(keys)))
+        bound = [key for key in keys if key != "key.keyboard.unknown"]  # unbinding may repeat
+        self.assertEqual(len(bound), len(set(bound)))
         self.assertNotIn("key.keyboard.k", keys)  # the skill trees' key
 
     def test_key_list_matches_the_package(self):

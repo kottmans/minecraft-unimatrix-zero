@@ -1,0 +1,7 @@
+#Traveler's Titles. Unimatrix Zero only sets the line below; the game adds every other setting with its default.
+["Traveler's Titles"]
+
+	["Traveler's Titles"."Dimension Titles"]
+		#Dimensions that should not have any title displayed when the player enters them.
+		#Unimatrix Zero: these two have no name, so their title would read "???".
+		"Blacklisted Dimensions" = "[the_sift:the_sift, irons_spellbooks:pocket_dimension]"

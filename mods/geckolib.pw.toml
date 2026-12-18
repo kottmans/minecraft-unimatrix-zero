@@ -15,4 +15,4 @@ version = "k7D9pAsm"
 [option]
 optional = true
 default = true
-description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Icy's Better Horses, Iron's Lib, Iron's Spells 'n Spellbooks, Mielon's The Sift 2.0."
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Farmer's Spell 'n Spell Book, Icy's Better Horses, Iron's Lib, Iron's Spells 'n Spellbooks, Mielon's The Sift 2.0."

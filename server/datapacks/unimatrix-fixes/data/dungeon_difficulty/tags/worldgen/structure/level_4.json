@@ -1,0 +1,108 @@
+{
+  "values": [
+    {
+      "id": "cataclysm:burning_arena",
+      "required": false
+    },
+    {
+      "id": "cataclysm:soul_black_smith",
+      "required": false
+    },
+    {
+      "id": "incendium:forbidden_castle",
+      "required": false
+    },
+    {
+      "id": "incendium:nether_reactor",
+      "required": false
+    },
+    {
+      "id": "incendium:pipeline",
+      "required": false
+    },
+    {
+      "id": "incendium:ruined_lab",
+      "required": false
+    },
+    {
+      "id": "incendium:sanctum",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ancient_battleground",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:citadel",
+      "required": false
+    },
+    {
+      "id": "mns:copper_tower",
+      "required": false
+    },
+    {
+      "id": "mns:crimson_manor",
+      "required": false
+    },
+    {
+      "id": "mns:dragon_arena",
+      "required": false
+    },
+    {
+      "id": "mns:hanging_spire",
+      "required": false
+    },
+    {
+      "id": "mns:large_arena",
+      "required": false
+    },
+    {
+      "id": "mns:mega_fortress",
+      "required": false
+    },
+    {
+      "id": "mns:nether_tower",
+      "required": false
+    },
+    {
+      "id": "mns:small_arena",
+      "required": false
+    },
+    {
+      "id": "mns:warped_citadel",
+      "required": false
+    },
+    {
+      "id": "mns:warped_tower",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_keep",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_crimson",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_soul",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_warped",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_skeleton_tower_waste",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_donjon",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_outstation",
+      "required": false
+    }
+  ]
+}

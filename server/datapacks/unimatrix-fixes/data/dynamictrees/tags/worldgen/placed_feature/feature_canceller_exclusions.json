@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "fruitsdelight:tree/apple_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/bayberry_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/durian_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/fig_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/hawberry_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/kiwi_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/lychee_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/mango_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/mangosteen_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/orange_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/peach_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/pear_tree",
+      "required": false
+    },
+    {
+      "id": "fruitsdelight:tree/persimmon_tree",
+      "required": false
+    }
+  ]
+}

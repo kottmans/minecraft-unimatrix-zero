@@ -23,15 +23,19 @@ an older zip keeps the keys it has.
 | Social screen | Minecraft | none | P | P calls your horse; the screen is also in the pause menu | `key.socialInteractions` |
 | Skin library | MCA Reborn | F10 | U | U lists the waypoints | `key.mca.skin_library` |
 | Jacaranda's menu | Jacaranda | F6 | J | J shows or hides the quests | `key.jacaranda.open` |
+| Horse charge | Icy's Better Horses | C | B | B opens the backpack | `key.icys-better-horses.charge` |
+| Helmet ability | L_Ender's Cataclysm | F4 | C | C is the horse's charge | `key.cataclysm.helmet_ability` |
+| Save hotbar (creative mode) | Minecraft | none | C | C is the horse's charge | `key.saveToolbarActivator` |
+| Swap tool, hose mode | Traveler's Backpack | none | Z | Z is Cataclysm's weapon ability | `key.travelersbackpack.cycle_tool` |
 
 ## All mod keys
 
 | Group | Keys |
 |---|---|
 | **Fighting** | R dodge roll · V cast an Iron's spell · ` Iron's spell wheel · Left Alt with the mouse wheel: scroll through Iron's spells · Left Alt: use the hotbar instead of RPG Series spells |
-| **Cataclysm gear** | Z weapon · X boots · Y chestplate · C helmet |
-| **Character** | K skill trees · G accessories · J quests on screen · H sit · F10 skin library |
-| **Horses** | R menu · P call · G manage · V and Z gears · B charge · H rear · Left Ctrl look around · Left Alt cart · Ctrl+E rider panel |
+| **Cataclysm gear** | Z weapon · X boots · Y chestplate · F4 helmet |
+| **Character** | K skill trees · G accessories · J quests on screen · H sit · B backpack · F10 skin library |
+| **Horses** | R menu · P call · G manage · V and Z gears · C charge · H rear · Left Ctrl look around · Left Alt cart · Ctrl+E rider panel |
 | **Ships** | V ship control · Page Up put passengers off · Up and Down zoom |
 | **Flying** | W, A and D steer with an elytra · I turns Do a Barrel Roll on and off |
 | **Maps** | M world map · U waypoints · - new waypoint · = large minimap · Keypad + instant waypoint · ] world map settings · F9 minimap settings |
@@ -52,9 +56,10 @@ judged by what they do, not tested in the game.
 | R, V, Z, G, H, Left Ctrl | Horse actions with actions on foot; V also with ships |
 | Left Alt | Iron's Spells, RPG Series spells, horse carts and workstations. The one to watch if you use both magic systems |
 | W, A, D | Walking, and flying with an elytra |
-| C, X | Cataclysm, and saved hotbars in creative mode |
+| X | Cataclysm's boots ability, and loading a saved hotbar in creative mode |
 | Left Shift | Sneaking, and longer item descriptions from The Leveling |
-| B | Deeper and Darker's Soul Elytra boost, and the horse's charge |
+| B | Traveler's Backpack, and Deeper and Darker's Soul Elytra boost. In games installed from a zip older than 4.4.0, also the horse's charge: set **Toggle Horse Charge** to C yourself |
+| Z | Cataclysm's weapon ability. In games installed from a zip older than 4.4.0, also Traveler's Backpack's tool swap |
 | V | Deeper and Darker's Sculk Transmitter, and casting Iron's spells. Only matters while you carry a transmitter |
 
 ## Keeping this page right

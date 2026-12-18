@@ -1,0 +1,2030 @@
+{
+  "version": 2,
+  "__comment": [
+    "Mobs will be able to equip items declared here",
+    "Value is the item. It also accepts item components. The default config has an example with a harming potion",
+    "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
+  ],
+  "MAINHAND": [
+    {
+      "value": "minecraft:copper_axe",
+      "weight": 392.0,
+      "quality": 2.9436473846435547
+    },
+    {
+      "value": "minecraft:copper_sword",
+      "weight": 807.0,
+      "quality": 2.3134610652923584
+    },
+    {
+      "value": "minecraft:crossbow",
+      "weight": 300.0,
+      "quality": 3.2151718139648438
+    },
+    {
+      "value": "minecraft:diamond_axe",
+      "weight": 285.0,
+      "quality": 3.2709994316101074
+    },
+    {
+      "value": "minecraft:diamond_sword",
+      "weight": 365.0,
+      "quality": 3.012598991394043
+    },
+    {
+      "value": "minecraft:enchanted_book",
+      "weight": 200.0,
+      "quality": 3.6840314865112305
+    },
+    {
+      "value": "minecraft:fishing_rod",
+      "weight": 598.0,
+      "quality": 2.5562479496002197
+    },
+    {
+      "value": "minecraft:golden_axe",
+      "weight": 607.0,
+      "quality": 2.543901205062866
+    },
+    {
+      "value": "minecraft:golden_sword",
+      "weight": 1101.0,
+      "quality": 2.086219310760498
+    },
+    {
+      "value": "minecraft:iron_axe",
+      "weight": 377.0,
+      "quality": 2.9814453125
+    },
+    {
+      "value": "minecraft:iron_sword",
+      "weight": 631.0,
+      "quality": 2.5113117694854736
+    },
+    {
+      "value": "minecraft:lava_bucket",
+      "weight": 247.0,
+      "quality": 3.432752847671509
+    },
+    {
+      "value": "minecraft:netherite_axe",
+      "weight": 233.0,
+      "quality": 3.498669147491455
+    },
+    {
+      "value": "minecraft:netherite_sword",
+      "weight": 293.0,
+      "quality": 3.2420272827148438
+    },
+    {
+      "value": "minecraft:stone_axe",
+      "weight": 434.0,
+      "quality": 2.843437433242798
+    },
+    {
+      "value": "minecraft:stone_sword",
+      "weight": 1013.0,
+      "quality": 2.144665241241455
+    },
+    {
+      "value": "minecraft:trident",
+      "weight": 303.0,
+      "quality": 3.20731520652771
+    },
+    {
+      "value": "minecraft:wooden_axe",
+      "weight": 630.0,
+      "quality": 2.512298345565796
+    },
+    {
+      "value": "minecraft:wooden_sword",
+      "weight": 1180.0,
+      "quality": 2.0387377738952637
+    },
+    {
+      "value": "archers:aeternium_spear",
+      "weight": 261.0,
+      "quality": 3.3672068119049072
+    },
+    {
+      "value": "archers:diamond_spear",
+      "weight": 365.0,
+      "quality": 3.012598991394043
+    },
+    {
+      "value": "archers:flint_spear",
+      "weight": 1013.0,
+      "quality": 2.144665241241455
+    },
+    {
+      "value": "archers:golden_spear",
+      "weight": 1101.0,
+      "quality": 2.086219310760498
+    },
+    {
+      "value": "archers:heavy_crossbow",
+      "weight": 263.0,
+      "quality": 3.361302614212036
+    },
+    {
+      "value": "archers:iron_spear",
+      "weight": 631.0,
+      "quality": 2.5113117694854736
+    },
+    {
+      "value": "archers:netherite_heavy_crossbow",
+      "weight": 253.0,
+      "quality": 3.4035720825195312
+    },
+    {
+      "value": "archers:netherite_rapid_crossbow",
+      "weight": 253.0,
+      "quality": 3.4035720825195312
+    },
+    {
+      "value": "archers:netherite_spear",
+      "weight": 293.0,
+      "quality": 3.2420272827148438
+    },
+    {
+      "value": "archers:rapid_crossbow",
+      "weight": 263.0,
+      "quality": 3.361302614212036
+    },
+    {
+      "value": "betterend:aeternium_axe",
+      "weight": 214.0,
+      "quality": 3.6000888347625732
+    },
+    {
+      "value": "betterend:aeternium_sword",
+      "weight": 267.0,
+      "quality": 3.343071222305298
+    },
+    {
+      "value": "betterend:terminite_axe",
+      "weight": 258.0,
+      "quality": 3.3826510906219482
+    },
+    {
+      "value": "betterend:terminite_sword",
+      "weight": 378.0,
+      "quality": 2.977638006210327
+    },
+    {
+      "value": "betterend:thallasium_axe",
+      "weight": 403.0,
+      "quality": 2.916111469268799
+    },
+    {
+      "value": "betterend:thallasium_sword",
+      "weight": 668.0,
+      "quality": 2.463688850402832
+    },
+    {
+      "value": "deeperdarker:resonarium_axe",
+      "weight": 282.0,
+      "quality": 3.2833306789398193
+    },
+    {
+      "value": "deeperdarker:resonarium_sword",
+      "weight": 360.0,
+      "quality": 3.027121067047119
+    },
+    {
+      "value": "deeperdarker:warden_axe",
+      "weight": 197.0,
+      "quality": 3.699463129043579
+    },
+    {
+      "value": "deeperdarker:warden_sword",
+      "weight": 245.0,
+      "quality": 3.4422414302825928
+    },
+    {
+      "value": "farmers_spell:boreal_knife",
+      "weight": 291.0,
+      "quality": 3.2483575344085693
+    },
+    {
+      "value": "farmers_spell:echoing_knife",
+      "weight": 291.0,
+      "quality": 3.2483575344085693
+    },
+    {
+      "value": "farmers_spell:gospel",
+      "weight": 809.0,
+      "quality": 2.311581611633301
+    },
+    {
+      "value": "farmers_spell:grow_knife",
+      "weight": 478.0,
+      "quality": 2.753556489944458
+    },
+    {
+      "value": "farmers_spell:hell_knife",
+      "weight": 291.0,
+      "quality": 3.2483575344085693
+    },
+    {
+      "value": "farmers_spell:twilight_blade",
+      "weight": 360.0,
+      "quality": 3.026200294494629
+    },
+    {
+      "value": "gofish:blaze_rod",
+      "weight": 572.0,
+      "quality": 2.594534158706665
+    },
+    {
+      "value": "gofish:celestial_rod",
+      "weight": 564.0,
+      "quality": 2.607081890106201
+    },
+    {
+      "value": "gofish:diamond_reinforced_rod",
+      "weight": 528.0,
+      "quality": 2.6648149490356445
+    },
+    {
+      "value": "gofish:ender_rod",
+      "weight": 538.0,
+      "quality": 2.647961378097534
+    },
+    {
+      "value": "gofish:frosted_rod",
+      "weight": 564.0,
+      "quality": 2.607081890106201
+    },
+    {
+      "value": "gofish:matrix_rod",
+      "weight": 550.0,
+      "quality": 2.629007339477539
+    },
+    {
+      "value": "gofish:skeletal_rod",
+      "weight": 593.0,
+      "quality": 2.5643091201782227
+    },
+    {
+      "value": "gofish:slime_rod",
+      "weight": 564.0,
+      "quality": 2.607081890106201
+    },
+    {
+      "value": "gofish:soul_rod",
+      "weight": 538.0,
+      "quality": 2.647961378097534
+    },
+    {
+      "value": "mca:scythe",
+      "weight": 294.0,
+      "quality": 3.2384262084960938
+    },
+    {
+      "value": "paladins:aeternium_claymore",
+      "weight": 149.0,
+      "quality": 4.059296131134033
+    },
+    {
+      "value": "paladins:aeternium_great_hammer",
+      "weight": 110.0,
+      "quality": 4.492624282836914
+    },
+    {
+      "value": "paladins:aeternium_mace",
+      "weight": 185.0,
+      "quality": 3.7742395401000977
+    },
+    {
+      "value": "paladins:diamond_claymore",
+      "weight": 225.0,
+      "quality": 3.538285970687866
+    },
+    {
+      "value": "paladins:diamond_great_hammer",
+      "weight": 171.0,
+      "quality": 3.8752384185791016
+    },
+    {
+      "value": "paladins:diamond_mace",
+      "weight": 275.0,
+      "quality": 3.312136650085449
+    },
+    {
+      "value": "paladins:golden_claymore",
+      "weight": 713.0,
+      "quality": 2.41087007522583
+    },
+    {
+      "value": "paladins:golden_great_hammer",
+      "weight": 539.0,
+      "quality": 2.6462090015411377
+    },
+    {
+      "value": "paladins:golden_mace",
+      "weight": 856.0,
+      "quality": 2.268557548522949
+    },
+    {
+      "value": "paladins:iron_claymore",
+      "weight": 359.0,
+      "quality": 3.030766010284424
+    },
+    {
+      "value": "paladins:iron_great_hammer",
+      "weight": 263.0,
+      "quality": 3.362302780151367
+    },
+    {
+      "value": "paladins:iron_mace",
+      "weight": 446.0,
+      "quality": 2.8189427852630615
+    },
+    {
+      "value": "paladins:netherite_claymore",
+      "weight": 175.0,
+      "quality": 3.8448917865753174
+    },
+    {
+      "value": "paladins:netherite_great_hammer",
+      "weight": 133.0,
+      "quality": 4.21790885925293
+    },
+    {
+      "value": "paladins:netherite_mace",
+      "weight": 217.0,
+      "quality": 3.579868793487549
+    },
+    {
+      "value": "paladins:stone_claymore",
+      "weight": 551.0,
+      "quality": 2.6271963119506836
+    },
+    {
+      "value": "paladins:stone_great_hammer",
+      "weight": 396.0,
+      "quality": 2.9335556030273438
+    },
+    {
+      "value": "paladins:wooden_great_hammer",
+      "weight": 557.0,
+      "quality": 2.6170437335968018
+    },
+    {
+      "value": "rogues:aeternium_dagger",
+      "weight": 345.0,
+      "quality": 3.0705201625823975
+    },
+    {
+      "value": "rogues:aeternium_double_axe",
+      "weight": 185.0,
+      "quality": 3.7742395401000977
+    },
+    {
+      "value": "rogues:aeternium_glaive",
+      "weight": 225.0,
+      "quality": 3.5390799045562744
+    },
+    {
+      "value": "rogues:aeternium_sickle",
+      "weight": 300.0,
+      "quality": 3.217914581298828
+    },
+    {
+      "value": "rogues:diamond_dagger",
+      "weight": 457.0,
+      "quality": 2.796630859375
+    },
+    {
+      "value": "rogues:diamond_double_axe",
+      "weight": 275.0,
+      "quality": 3.312136650085449
+    },
+    {
+      "value": "rogues:diamond_glaive",
+      "weight": 323.0,
+      "quality": 3.137873649597168
+    },
+    {
+      "value": "rogues:diamond_sickle",
+      "weight": 410.0,
+      "quality": 2.8978099822998047
+    },
+    {
+      "value": "rogues:flint_dagger",
+      "weight": 1362.0,
+      "quality": 1.9432390928268433
+    },
+    {
+      "value": "rogues:golden_dagger",
+      "weight": 1332.0,
+      "quality": 1.9578578472137451
+    },
+    {
+      "value": "rogues:golden_double_axe",
+      "weight": 856.0,
+      "quality": 2.268557548522949
+    },
+    {
+      "value": "rogues:golden_glaive",
+      "weight": 1003.0,
+      "quality": 2.1521735191345215
+    },
+    {
+      "value": "rogues:golden_sickle",
+      "weight": 1220.0,
+      "quality": 2.0160326957702637
+    },
+    {
+      "value": "rogues:iron_dagger",
+      "weight": 834.0,
+      "quality": 2.288146495819092
+    },
+    {
+      "value": "rogues:iron_double_axe",
+      "weight": 446.0,
+      "quality": 2.8189427852630615
+    },
+    {
+      "value": "rogues:iron_glaive",
+      "weight": 549.0,
+      "quality": 2.630439043045044
+    },
+    {
+      "value": "rogues:iron_sickle",
+      "weight": 735.0,
+      "quality": 2.3868846893310547
+    },
+    {
+      "value": "rogues:netherite_dagger",
+      "weight": 374.0,
+      "quality": 2.9895153045654297
+    },
+    {
+      "value": "rogues:netherite_double_axe",
+      "weight": 217.0,
+      "quality": 3.579868793487549
+    },
+    {
+      "value": "rogues:netherite_glaive",
+      "weight": 258.0,
+      "quality": 3.3801002502441406
+    },
+    {
+      "value": "rogues:netherite_sickle",
+      "weight": 331.0,
+      "quality": 3.113985776901245
+    },
+    {
+      "value": "rogues:stone_double_axe",
+      "weight": 711.0,
+      "quality": 2.4138424396514893
+    },
+    {
+      "value": "the_sift:siftite_axe",
+      "weight": 200.0,
+      "quality": 3.683060884475708
+    },
+    {
+      "value": "the_sift:siftite_sword",
+      "weight": 249.0,
+      "quality": 3.4232757091522217
+    }
+  ],
+  "OFFHAND": [
+    {
+      "value": "minecraft:bow",
+      "weight": 673.0,
+      "quality": 2.458298921585083
+    },
+    {
+      "value": "minecraft:ender_pearl",
+      "weight": 247.0,
+      "quality": 3.429659128189087
+    },
+    {
+      "value": "minecraft:flint_and_steel",
+      "weight": 448.0,
+      "quality": 2.8152613639831543
+    },
+    {
+      "value": {
+        "id": "minecraft:lingering_potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:harming"
+          }
+        }
+      },
+      "weight": 264.0,
+      "quality": 3.357743740081787
+    },
+    {
+      "value": "minecraft:shield",
+      "weight": 584.0,
+      "quality": 2.577247142791748
+    },
+    {
+      "value": "minecraft:snowball",
+      "weight": 687.0,
+      "quality": 2.4406015872955322
+    },
+    {
+      "value": {
+        "id": "minecraft:splash_potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:harming"
+          }
+        }
+      },
+      "weight": 264.0,
+      "quality": 3.357743740081787
+    },
+    {
+      "value": "minecraft:tnt",
+      "weight": 83.0,
+      "quality": 4.932424068450928
+    },
+    {
+      "value": "minecraft:wind_charge",
+      "weight": 209.0,
+      "quality": 3.6262364387512207
+    },
+    {
+      "value": "archers:composite_longbow",
+      "weight": 643.0,
+      "quality": 2.495115041732788
+    },
+    {
+      "value": "archers:crystal_longbow",
+      "weight": 333.0,
+      "quality": 3.1072325706481934
+    },
+    {
+      "value": "archers:crystal_shortbow",
+      "weight": 333.0,
+      "quality": 3.1072325706481934
+    },
+    {
+      "value": "archers:mechanic_shortbow",
+      "weight": 460.0,
+      "quality": 2.789337396621704
+    },
+    {
+      "value": "archers:netherite_longbow",
+      "weight": 423.0,
+      "quality": 2.8687381744384766
+    },
+    {
+      "value": "archers:netherite_shortbow",
+      "weight": 423.0,
+      "quality": 2.8687381744384766
+    },
+    {
+      "value": "archers:royal_longbow",
+      "weight": 460.0,
+      "quality": 2.789337396621704
+    },
+    {
+      "value": "paladins:aeternium_kite_shield",
+      "weight": 274.0,
+      "quality": 3.3135876655578613
+    },
+    {
+      "value": "paladins:diamond_kite_shield",
+      "weight": 366.0,
+      "quality": 3.010589838027954
+    },
+    {
+      "value": "paladins:golden_kite_shield",
+      "weight": 656.0,
+      "quality": 2.478790044784546
+    },
+    {
+      "value": "paladins:iron_kite_shield",
+      "weight": 406.0,
+      "quality": 2.909071683883667
+    },
+    {
+      "value": "paladins:netherite_kite_shield",
+      "weight": 321.0,
+      "quality": 3.143314838409424
+    }
+  ],
+  "FEET": [
+    {
+      "value": "minecraft:chainmail_boots",
+      "weight": 1127.0,
+      "quality": 2.069922685623169
+    },
+    {
+      "value": "minecraft:copper_boots",
+      "weight": 1273.0,
+      "quality": 1.9874095916748047
+    },
+    {
+      "value": "minecraft:diamond_boots",
+      "weight": 338.0,
+      "quality": 3.0924582481384277
+    },
+    {
+      "value": "minecraft:golden_boots",
+      "weight": 1209.0,
+      "quality": 2.021885395050049
+    },
+    {
+      "value": "minecraft:iron_boots",
+      "weight": 894.0,
+      "quality": 2.2358243465423584
+    },
+    {
+      "value": "minecraft:leather_boots",
+      "weight": 1710.0,
+      "quality": 1.8014342784881592
+    },
+    {
+      "value": "minecraft:netherite_boots",
+      "weight": 241.0,
+      "quality": 3.4611473083496094
+    },
+    {
+      "value": "archers:archer_armor_feet",
+      "weight": 805.0,
+      "quality": 2.315742254257202
+    },
+    {
+      "value": "archers:netherite_ranger_armor_feet",
+      "weight": 546.0,
+      "quality": 2.634521722793579
+    },
+    {
+      "value": "archers:ranger_armor_feet",
+      "weight": 655.0,
+      "quality": 2.480264186859131
+    },
+    {
+      "value": "armory_rpgs:absolution_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:astral_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:avatar_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:deathmantle_armor_feet",
+      "weight": 505.0,
+      "quality": 2.703874349594116
+    },
+    {
+      "value": "armory_rpgs:destroyer_armor_feet",
+      "weight": 309.0,
+      "quality": 3.184950590133667
+    },
+    {
+      "value": "armory_rpgs:glacier_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:justicar_armor_feet",
+      "weight": 309.0,
+      "quality": 3.184950590133667
+    },
+    {
+      "value": "armory_rpgs:lightbringer_armor_feet",
+      "weight": 309.0,
+      "quality": 3.184950590133667
+    },
+    {
+      "value": "armory_rpgs:onslaught_armor_feet",
+      "weight": 309.0,
+      "quality": 3.184950590133667
+    },
+    {
+      "value": "armory_rpgs:riftstalker_armor_feet",
+      "weight": 505.0,
+      "quality": 2.703874349594116
+    },
+    {
+      "value": "armory_rpgs:rimeweave_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:scarlet_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:slayer_armor_feet",
+      "weight": 505.0,
+      "quality": 2.703874349594116
+    },
+    {
+      "value": "armory_rpgs:smouldering_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:strider_armor_feet",
+      "weight": 505.0,
+      "quality": 2.703874349594116
+    },
+    {
+      "value": "armory_rpgs:tempest_robe_feet",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "betterend:aeternium_boots",
+      "weight": 131.0,
+      "quality": 4.240261077880859
+    },
+    {
+      "value": "betterend:crystalite_boots",
+      "weight": 362.0,
+      "quality": 3.0211880207061768
+    },
+    {
+      "value": "betterend:terminite_boots",
+      "weight": 274.0,
+      "quality": 3.3151769638061523
+    },
+    {
+      "value": "betterend:thallasium_boots",
+      "weight": 933.0,
+      "quality": 2.2045047283172607
+    },
+    {
+      "value": "deeperdarker:resonarium_boots",
+      "weight": 310.0,
+      "quality": 3.1823039054870605
+    },
+    {
+      "value": "deeperdarker:warden_boots",
+      "weight": 151.0,
+      "quality": 4.038336753845215
+    },
+    {
+      "value": "farmers_spell:gluttony_chef_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:archevoker_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:cryomancer_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:cultist_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:electromancer_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:netherite_mage_boots",
+      "weight": 258.0,
+      "quality": 3.3818910121917725
+    },
+    {
+      "value": "irons_spellbooks:plagued_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:priest_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:pumpkin_boots",
+      "weight": 390.0,
+      "quality": 2.9469029903411865
+    },
+    {
+      "value": "irons_spellbooks:pyromancer_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:shadowwalker_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "irons_spellbooks:speed_boots",
+      "weight": 310.0,
+      "quality": 3.1819565296173096
+    },
+    {
+      "value": "irons_spellbooks:wandering_magician_boots",
+      "weight": 650.0,
+      "quality": 2.487107515335083
+    },
+    {
+      "value": "irons_spellbooks:wizard_boots",
+      "weight": 347.0,
+      "quality": 3.0645039081573486
+    },
+    {
+      "value": "paladins:crusader_armor_feet",
+      "weight": 408.0,
+      "quality": 2.904308557510376
+    },
+    {
+      "value": "paladins:netherite_crusader_armor_feet",
+      "weight": 320.0,
+      "quality": 3.1487925052642822
+    },
+    {
+      "value": "paladins:netherite_prior_robe_feet",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "paladins:paladin_armor_feet",
+      "weight": 805.0,
+      "quality": 2.315742254257202
+    },
+    {
+      "value": "paladins:priest_robe_feet",
+      "weight": 1306.0,
+      "quality": 1.9709489345550537
+    },
+    {
+      "value": "paladins:prior_robe_feet",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "resonant_synthesis:otherside_boots",
+      "weight": 126.0,
+      "quality": 4.2909016609191895
+    },
+    {
+      "value": "rogues:assassin_armor_feet",
+      "weight": 655.0,
+      "quality": 2.480264186859131
+    },
+    {
+      "value": "rogues:berserker_armor_feet",
+      "weight": 408.0,
+      "quality": 2.904308557510376
+    },
+    {
+      "value": "rogues:netherite_assassin_armor_feet",
+      "weight": 535.0,
+      "quality": 2.653333902359009
+    },
+    {
+      "value": "rogues:netherite_berserker_armor_feet",
+      "weight": 320.0,
+      "quality": 3.1487925052642822
+    },
+    {
+      "value": "rogues:rogue_armor_feet",
+      "weight": 1070.0,
+      "quality": 2.105844736099243
+    },
+    {
+      "value": "rogues:warrior_armor_feet",
+      "weight": 1070.0,
+      "quality": 2.105844736099243
+    },
+    {
+      "value": "the_sift:siftite_boots",
+      "weight": 196.0,
+      "quality": 3.7072947025299072
+    },
+    {
+      "value": "wizards:arcane_robe_feet",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:fire_robe_feet",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:frost_robe_feet",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:netherite_arcane_robe_feet",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:netherite_fire_robe_feet",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:netherite_frost_robe_feet",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:wizard_robe_feet",
+      "weight": 1306.0,
+      "quality": 1.9709489345550537
+    }
+  ],
+  "LEGS": [
+    {
+      "value": "minecraft:chainmail_leggings",
+      "weight": 688.0,
+      "quality": 2.4399499893188477
+    },
+    {
+      "value": "minecraft:copper_leggings",
+      "weight": 1061.0,
+      "quality": 2.112046718597412
+    },
+    {
+      "value": "minecraft:diamond_leggings",
+      "weight": 243.0,
+      "quality": 3.4514291286468506
+    },
+    {
+      "value": "minecraft:golden_leggings",
+      "weight": 1033.0,
+      "quality": 2.1311895847320557
+    },
+    {
+      "value": "minecraft:iron_leggings",
+      "weight": 473.0,
+      "quality": 2.7647476196289062
+    },
+    {
+      "value": "minecraft:leather_leggings",
+      "weight": 1710.0,
+      "quality": 1.8014342784881592
+    },
+    {
+      "value": "minecraft:netherite_leggings",
+      "weight": 188.0,
+      "quality": 3.756369113922119
+    },
+    {
+      "value": "archers:archer_armor_legs",
+      "weight": 916.0,
+      "quality": 2.217895984649658
+    },
+    {
+      "value": "archers:netherite_ranger_armor_legs",
+      "weight": 596.0,
+      "quality": 2.5599822998046875
+    },
+    {
+      "value": "archers:ranger_armor_legs",
+      "weight": 727.0,
+      "quality": 2.3956689834594727
+    },
+    {
+      "value": "armory_rpgs:absolution_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:astral_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:avatar_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:deathmantle_armor_legs",
+      "weight": 435.0,
+      "quality": 2.8427772521972656
+    },
+    {
+      "value": "armory_rpgs:destroyer_armor_legs",
+      "weight": 221.0,
+      "quality": 3.5603339672088623
+    },
+    {
+      "value": "armory_rpgs:glacier_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:justicar_armor_legs",
+      "weight": 221.0,
+      "quality": 3.5603339672088623
+    },
+    {
+      "value": "armory_rpgs:lightbringer_armor_legs",
+      "weight": 221.0,
+      "quality": 3.5603339672088623
+    },
+    {
+      "value": "armory_rpgs:onslaught_armor_legs",
+      "weight": 221.0,
+      "quality": 3.5603339672088623
+    },
+    {
+      "value": "armory_rpgs:riftstalker_armor_legs",
+      "weight": 435.0,
+      "quality": 2.8427772521972656
+    },
+    {
+      "value": "armory_rpgs:rimeweave_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:scarlet_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:slayer_armor_legs",
+      "weight": 435.0,
+      "quality": 2.8427772521972656
+    },
+    {
+      "value": "armory_rpgs:smouldering_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "armory_rpgs:strider_armor_legs",
+      "weight": 435.0,
+      "quality": 2.8427772521972656
+    },
+    {
+      "value": "armory_rpgs:tempest_robe_legs",
+      "weight": 599.0,
+      "quality": 2.5554466247558594
+    },
+    {
+      "value": "betterend:aeternium_leggings",
+      "weight": 113.0,
+      "quality": 4.444669246673584
+    },
+    {
+      "value": "betterend:crystalite_leggings",
+      "weight": 295.0,
+      "quality": 3.235137701034546
+    },
+    {
+      "value": "betterend:terminite_leggings",
+      "weight": 203.0,
+      "quality": 3.6657161712646484
+    },
+    {
+      "value": "betterend:thallasium_leggings",
+      "weight": 588.0,
+      "quality": 2.57124400138855
+    },
+    {
+      "value": "deeperdarker:resonarium_leggings",
+      "weight": 221.0,
+      "quality": 3.5582163333892822
+    },
+    {
+      "value": "deeperdarker:warden_leggings",
+      "weight": 129.0,
+      "quality": 4.2621073722839355
+    },
+    {
+      "value": "farmers_spell:gluttony_chef_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:archevoker_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:cryomancer_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:cultist_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:electromancer_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:netherite_mage_leggings",
+      "weight": 194.0,
+      "quality": 3.720561981201172
+    },
+    {
+      "value": "irons_spellbooks:plagued_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:priest_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:pumpkin_leggings",
+      "weight": 260.0,
+      "quality": 3.3741540908813477
+    },
+    {
+      "value": "irons_spellbooks:pyromancer_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:shadowwalker_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "irons_spellbooks:wandering_magician_leggings",
+      "weight": 378.0,
+      "quality": 2.979390859603882
+    },
+    {
+      "value": "irons_spellbooks:wizard_leggings",
+      "weight": 240.0,
+      "quality": 3.4650168418884277
+    },
+    {
+      "value": "paladins:crusader_armor_legs",
+      "weight": 267.0,
+      "quality": 3.341822385787964
+    },
+    {
+      "value": "paladins:netherite_crusader_armor_legs",
+      "weight": 227.0,
+      "quality": 3.5314927101135254
+    },
+    {
+      "value": "paladins:netherite_prior_robe_legs",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "paladins:paladin_armor_legs",
+      "weight": 425.0,
+      "quality": 2.8635711669921875
+    },
+    {
+      "value": "paladins:priest_robe_legs",
+      "weight": 1306.0,
+      "quality": 1.9709489345550537
+    },
+    {
+      "value": "paladins:prior_robe_legs",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "resonant_synthesis:otherside_leggings",
+      "weight": 92.0,
+      "quality": 4.760068416595459
+    },
+    {
+      "value": "rogues:assassin_armor_legs",
+      "weight": 541.0,
+      "quality": 2.643049478530884
+    },
+    {
+      "value": "rogues:berserker_armor_legs",
+      "weight": 267.0,
+      "quality": 3.341822385787964
+    },
+    {
+      "value": "rogues:netherite_assassin_armor_legs",
+      "weight": 456.0,
+      "quality": 2.7971765995025635
+    },
+    {
+      "value": "rogues:netherite_berserker_armor_legs",
+      "weight": 227.0,
+      "quality": 3.5314927101135254
+    },
+    {
+      "value": "rogues:rogue_armor_legs",
+      "weight": 916.0,
+      "quality": 2.217895984649658
+    },
+    {
+      "value": "rogues:warrior_armor_legs",
+      "weight": 640.0,
+      "quality": 2.499960422515869
+    },
+    {
+      "value": "the_sift:siftite_leggings",
+      "weight": 156.0,
+      "quality": 3.995328903198242
+    },
+    {
+      "value": "wizards:arcane_robe_legs",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:fire_robe_legs",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:frost_robe_legs",
+      "weight": 915.0,
+      "quality": 2.219151258468628
+    },
+    {
+      "value": "wizards:netherite_arcane_robe_legs",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:netherite_fire_robe_legs",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:netherite_frost_robe_legs",
+      "weight": 705.0,
+      "quality": 2.419673204421997
+    },
+    {
+      "value": "wizards:wizard_robe_legs",
+      "weight": 1306.0,
+      "quality": 1.9709489345550537
+    }
+  ],
+  "CHEST": [
+    {
+      "value": "minecraft:chainmail_chestplate",
+      "weight": 415.0,
+      "quality": 2.8866281509399414
+    },
+    {
+      "value": "minecraft:copper_chestplate",
+      "weight": 522.0,
+      "quality": 2.6745519638061523
+    },
+    {
+      "value": "minecraft:diamond_chestplate",
+      "weight": 178.0,
+      "quality": 3.827427864074707
+    },
+    {
+      "value": "minecraft:elytra",
+      "weight": 894.0,
+      "quality": 2.2360680103302
+    },
+    {
+      "value": "minecraft:golden_chestplate",
+      "weight": 433.0,
+      "quality": 2.8458337783813477
+    },
+    {
+      "value": "minecraft:iron_chestplate",
+      "weight": 333.0,
+      "quality": 3.1066086292266846
+    },
+    {
+      "value": "minecraft:leather_chestplate",
+      "weight": 849.0,
+      "quality": 2.274960517883301
+    },
+    {
+      "value": "minecraft:netherite_chestplate",
+      "weight": 157.0,
+      "quality": 3.9863688945770264
+    },
+    {
+      "value": "archers:archer_armor_chest",
+      "weight": 619.0,
+      "quality": 2.5267233848571777
+    },
+    {
+      "value": "archers:netherite_ranger_armor_chest",
+      "weight": 458.0,
+      "quality": 2.793184518814087
+    },
+    {
+      "value": "archers:ranger_armor_chest",
+      "weight": 528.0,
+      "quality": 2.6654202938079834
+    },
+    {
+      "value": "armory_rpgs:absolution_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:astral_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:avatar_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:deathmantle_armor_chest",
+      "weight": 361.0,
+      "quality": 3.023005485534668
+    },
+    {
+      "value": "armory_rpgs:destroyer_armor_chest",
+      "weight": 162.0,
+      "quality": 3.946610927581787
+    },
+    {
+      "value": "armory_rpgs:glacier_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:justicar_armor_chest",
+      "weight": 162.0,
+      "quality": 3.946610927581787
+    },
+    {
+      "value": "armory_rpgs:lightbringer_armor_chest",
+      "weight": 162.0,
+      "quality": 3.946610927581787
+    },
+    {
+      "value": "armory_rpgs:onslaught_armor_chest",
+      "weight": 162.0,
+      "quality": 3.946610927581787
+    },
+    {
+      "value": "armory_rpgs:riftstalker_armor_chest",
+      "weight": 361.0,
+      "quality": 3.023005485534668
+    },
+    {
+      "value": "armory_rpgs:rimeweave_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:scarlet_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:slayer_armor_chest",
+      "weight": 361.0,
+      "quality": 3.023005485534668
+    },
+    {
+      "value": "armory_rpgs:smouldering_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "armory_rpgs:strider_armor_chest",
+      "weight": 361.0,
+      "quality": 3.023005485534668
+    },
+    {
+      "value": "armory_rpgs:tempest_robe_chest",
+      "weight": 431.0,
+      "quality": 2.8509128093719482
+    },
+    {
+      "value": "betterend:aeternium_chestplate",
+      "weight": 110.0,
+      "quality": 4.484134197235107
+    },
+    {
+      "value": "betterend:crystalite_chestplate",
+      "weight": 208.0,
+      "quality": 3.632941722869873
+    },
+    {
+      "value": "betterend:elytra_armored",
+      "weight": 112.0,
+      "quality": 4.460902690887451
+    },
+    {
+      "value": "betterend:elytra_crystalite",
+      "weight": 148.0,
+      "quality": 4.064807415008545
+    },
+    {
+      "value": "betterend:terminite_chestplate",
+      "weight": 187.0,
+      "quality": 3.763434648513794
+    },
+    {
+      "value": "betterend:thallasium_chestplate",
+      "weight": 364.0,
+      "quality": 3.015228509902954
+    },
+    {
+      "value": "deeperdarker:resonarium_chestplate",
+      "weight": 162.0,
+      "quality": 3.9507694244384766
+    },
+    {
+      "value": "deeperdarker:soul_elytra",
+      "weight": 457.0,
+      "quality": 2.7951667308807373
+    },
+    {
+      "value": "deeperdarker:warden_chestplate",
+      "weight": 116.0,
+      "quality": 4.40525484085083
+    },
+    {
+      "value": "farmers_spell:gluttony_chef_apron",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:archevoker_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:cryomancer_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:cultist_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:electromancer_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:infernal_sorcerer_chestplate",
+      "weight": 164.0,
+      "quality": 3.9283945560455322
+    },
+    {
+      "value": "irons_spellbooks:netherite_mage_chestplate",
+      "weight": 147.0,
+      "quality": 4.077130317687988
+    },
+    {
+      "value": "irons_spellbooks:paladin_chestplate",
+      "weight": 114.0,
+      "quality": 4.431456565856934
+    },
+    {
+      "value": "irons_spellbooks:plagued_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:priest_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:pumpkin_chestplate",
+      "weight": 182.0,
+      "quality": 3.7996826171875
+    },
+    {
+      "value": "irons_spellbooks:pyromancer_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:shadowwalker_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "irons_spellbooks:wandering_magician_chestplate",
+      "weight": 277.0,
+      "quality": 3.30415678024292
+    },
+    {
+      "value": "irons_spellbooks:wizard_chestplate",
+      "weight": 172.0,
+      "quality": 3.8680737018585205
+    },
+    {
+      "value": "paladins:crusader_armor_chest",
+      "weight": 185.0,
+      "quality": 3.778278350830078
+    },
+    {
+      "value": "paladins:netherite_crusader_armor_chest",
+      "weight": 165.0,
+      "quality": 3.925422191619873
+    },
+    {
+      "value": "paladins:netherite_prior_robe_chest",
+      "weight": 481.0,
+      "quality": 2.748082160949707
+    },
+    {
+      "value": "paladins:paladin_armor_chest",
+      "weight": 300.0,
+      "quality": 3.217651605606079
+    },
+    {
+      "value": "paladins:priest_robe_chest",
+      "weight": 692.0,
+      "quality": 2.435655355453491
+    },
+    {
+      "value": "paladins:prior_robe_chest",
+      "weight": 565.0,
+      "quality": 2.6054632663726807
+    },
+    {
+      "value": "resonant_synthesis:otherside_chestplate",
+      "weight": 94.0,
+      "quality": 4.727237224578857
+    },
+    {
+      "value": "rogues:assassin_armor_chest",
+      "weight": 427.0,
+      "quality": 2.859889030456543
+    },
+    {
+      "value": "rogues:berserker_armor_chest",
+      "weight": 185.0,
+      "quality": 3.778278350830078
+    },
+    {
+      "value": "rogues:netherite_assassin_armor_chest",
+      "weight": 375.0,
+      "quality": 2.986649513244629
+    },
+    {
+      "value": "rogues:netherite_berserker_armor_chest",
+      "weight": 165.0,
+      "quality": 3.925422191619873
+    },
+    {
+      "value": "rogues:rogue_armor_chest",
+      "weight": 619.0,
+      "quality": 2.5267233848571777
+    },
+    {
+      "value": "rogues:warrior_armor_chest",
+      "weight": 380.0,
+      "quality": 2.974346399307251
+    },
+    {
+      "value": "the_sift:monarch_elytra",
+      "weight": 894.0,
+      "quality": 2.2360680103302
+    },
+    {
+      "value": "the_sift:siftite_chestplate",
+      "weight": 137.0,
+      "quality": 4.17542028427124
+    },
+    {
+      "value": "wizards:arcane_robe_chest",
+      "weight": 565.0,
+      "quality": 2.6054632663726807
+    },
+    {
+      "value": "wizards:fire_robe_chest",
+      "weight": 565.0,
+      "quality": 2.6054632663726807
+    },
+    {
+      "value": "wizards:frost_robe_chest",
+      "weight": 565.0,
+      "quality": 2.6054632663726807
+    },
+    {
+      "value": "wizards:netherite_arcane_robe_chest",
+      "weight": 481.0,
+      "quality": 2.748082160949707
+    },
+    {
+      "value": "wizards:netherite_fire_robe_chest",
+      "weight": 481.0,
+      "quality": 2.748082160949707
+    },
+    {
+      "value": "wizards:netherite_frost_robe_chest",
+      "weight": 481.0,
+      "quality": 2.748082160949707
+    },
+    {
+      "value": "wizards:wizard_robe_chest",
+      "weight": 692.0,
+      "quality": 2.435655355453491
+    }
+  ],
+  "HEAD": [
+    {
+      "value": "minecraft:chainmail_helmet",
+      "weight": 1498.0,
+      "quality": 1.8827675580978394
+    },
+    {
+      "value": "minecraft:copper_helmet",
+      "weight": 1626.0,
+      "quality": 1.8319398164749146
+    },
+    {
+      "value": "minecraft:diamond_helmet",
+      "weight": 913.0,
+      "quality": 2.2206380367279053
+    },
+    {
+      "value": "minecraft:golden_helmet",
+      "weight": 1458.0,
+      "quality": 1.89992094039917
+    },
+    {
+      "value": "minecraft:iron_helmet",
+      "weight": 1586.0,
+      "quality": 1.8471894264221191
+    },
+    {
+      "value": "minecraft:leather_helmet",
+      "weight": 2162.0,
+      "quality": 1.666147232055664
+    },
+    {
+      "value": "minecraft:netherite_helmet",
+      "weight": 704.0,
+      "quality": 2.420958995819092
+    },
+    {
+      "value": "minecraft:turtle_helmet",
+      "weight": 1313.0,
+      "quality": 1.9670552015304565
+    },
+    {
+      "value": "archers:archer_armor_head",
+      "weight": 1427.0,
+      "quality": 1.9132156372070312
+    },
+    {
+      "value": "archers:netherite_ranger_armor_head",
+      "weight": 955.0,
+      "quality": 2.1872150897979736
+    },
+    {
+      "value": "archers:ranger_armor_head",
+      "weight": 1163.0,
+      "quality": 2.0483486652374268
+    },
+    {
+      "value": "armory_rpgs:absolution_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:astral_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:avatar_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:deathmantle_armor_head",
+      "weight": 876.0,
+      "quality": 2.250802516937256
+    },
+    {
+      "value": "armory_rpgs:destroyer_armor_head",
+      "weight": 758.0,
+      "quality": 2.3627536296844482
+    },
+    {
+      "value": "armory_rpgs:glacier_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:justicar_armor_head",
+      "weight": 758.0,
+      "quality": 2.3627536296844482
+    },
+    {
+      "value": "armory_rpgs:lightbringer_armor_head",
+      "weight": 758.0,
+      "quality": 2.3627536296844482
+    },
+    {
+      "value": "armory_rpgs:onslaught_armor_head",
+      "weight": 758.0,
+      "quality": 2.3627536296844482
+    },
+    {
+      "value": "armory_rpgs:riftstalker_armor_head",
+      "weight": 876.0,
+      "quality": 2.250802516937256
+    },
+    {
+      "value": "armory_rpgs:rimeweave_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:scarlet_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:slayer_armor_head",
+      "weight": 876.0,
+      "quality": 2.250802516937256
+    },
+    {
+      "value": "armory_rpgs:smouldering_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "armory_rpgs:strider_armor_head",
+      "weight": 876.0,
+      "quality": 2.250802516937256
+    },
+    {
+      "value": "armory_rpgs:tempest_robe_head",
+      "weight": 923.0,
+      "quality": 2.2121448516845703
+    },
+    {
+      "value": "betterend:aeternium_helmet",
+      "weight": 436.0,
+      "quality": 2.840785503387451
+    },
+    {
+      "value": "betterend:crystalite_helmet",
+      "weight": 715.0,
+      "quality": 2.408824920654297
+    },
+    {
+      "value": "betterend:terminite_helmet",
+      "weight": 696.0,
+      "quality": 2.431032657623291
+    },
+    {
+      "value": "betterend:thallasium_helmet",
+      "weight": 1234.0,
+      "quality": 2.008556842803955
+    },
+    {
+      "value": "deeperdarker:resonarium_helmet",
+      "weight": 845.0,
+      "quality": 2.278076410293579
+    },
+    {
+      "value": "deeperdarker:warden_helmet",
+      "weight": 535.0,
+      "quality": 2.652522563934326
+    },
+    {
+      "value": "farmers_spell:gluttony_chef_hat",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:archevoker_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:cryomancer_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:cultist_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:electromancer_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:gold_crown",
+      "weight": 71.0,
+      "quality": 5.195582866668701
+    },
+    {
+      "value": "irons_spellbooks:netherite_mage_helmet",
+      "weight": 675.0,
+      "quality": 2.4553921222686768
+    },
+    {
+      "value": "irons_spellbooks:plagued_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:priest_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:pumpkin_helmet",
+      "weight": 964.0,
+      "quality": 2.180828094482422
+    },
+    {
+      "value": "irons_spellbooks:pyromancer_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:shadowwalker_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:tarnished_helmet",
+      "weight": 1157.0,
+      "quality": 2.0519349575042725
+    },
+    {
+      "value": "irons_spellbooks:wandering_magician_helmet",
+      "weight": 1125.0,
+      "quality": 2.0709919929504395
+    },
+    {
+      "value": "irons_spellbooks:wizard_hat",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "irons_spellbooks:wizard_helmet",
+      "weight": 811.0,
+      "quality": 2.3101279735565186
+    },
+    {
+      "value": "paladins:crusader_armor_head",
+      "weight": 1046.0,
+      "quality": 2.1221258640289307
+    },
+    {
+      "value": "paladins:netherite_crusader_armor_head",
+      "weight": 802.0,
+      "quality": 2.3186845779418945
+    },
+    {
+      "value": "paladins:netherite_prior_robe_head",
+      "weight": 1072.0,
+      "quality": 2.104440927505493
+    },
+    {
+      "value": "paladins:paladin_armor_head",
+      "weight": 1427.0,
+      "quality": 1.9132156372070312
+    },
+    {
+      "value": "paladins:priest_robe_head",
+      "weight": 1815.0,
+      "quality": 1.7661267518997192
+    },
+    {
+      "value": "paladins:prior_robe_head",
+      "weight": 1363.0,
+      "quality": 1.9430564641952515
+    },
+    {
+      "value": "resonant_synthesis:otherside_helmet",
+      "weight": 418.0,
+      "quality": 2.881096839904785
+    },
+    {
+      "value": "rogues:assassin_armor_head",
+      "weight": 1163.0,
+      "quality": 2.0483486652374268
+    },
+    {
+      "value": "rogues:berserker_armor_head",
+      "weight": 1046.0,
+      "quality": 2.1221258640289307
+    },
+    {
+      "value": "rogues:netherite_assassin_armor_head",
+      "weight": 936.0,
+      "quality": 2.202094316482544
+    },
+    {
+      "value": "rogues:netherite_berserker_armor_head",
+      "weight": 802.0,
+      "quality": 2.3186845779418945
+    },
+    {
+      "value": "rogues:rogue_armor_head",
+      "weight": 1556.0,
+      "quality": 1.8591099977493286
+    },
+    {
+      "value": "rogues:warrior_armor_head",
+      "weight": 1427.0,
+      "quality": 1.9132156372070312
+    },
+    {
+      "value": "the_sift:sifter_cap",
+      "weight": 2162.0,
+      "quality": 1.666147232055664
+    },
+    {
+      "value": "the_sift:siftite_helmet",
+      "weight": 588.0,
+      "quality": 2.5714914798736572
+    },
+    {
+      "value": "wilderflowers:cheery_wildflower_garland",
+      "weight": 0.0,
+      "quality": 0.0
+    },
+    {
+      "value": "wilderflowers:hopeful_wildflower_garland",
+      "weight": 0.0,
+      "quality": 0.0
+    },
+    {
+      "value": "wilderflowers:moody_wildflower_garland",
+      "weight": 0.0,
+      "quality": 0.0
+    },
+    {
+      "value": "wilderflowers:playful_wildflower_garland",
+      "weight": 0.0,
+      "quality": 0.0
+    },
+    {
+      "value": "wizards:arcane_robe_head",
+      "weight": 1363.0,
+      "quality": 1.9430564641952515
+    },
+    {
+      "value": "wizards:fire_robe_head",
+      "weight": 1363.0,
+      "quality": 1.9430564641952515
+    },
+    {
+      "value": "wizards:frost_robe_head",
+      "weight": 1363.0,
+      "quality": 1.9430564641952515
+    },
+    {
+      "value": "wizards:netherite_arcane_robe_head",
+      "weight": 1072.0,
+      "quality": 2.104440927505493
+    },
+    {
+      "value": "wizards:netherite_fire_robe_head",
+      "weight": 1072.0,
+      "quality": 2.104440927505493
+    },
+    {
+      "value": "wizards:netherite_frost_robe_head",
+      "weight": 1072.0,
+      "quality": 2.104440927505493
+    },
+    {
+      "value": "wizards:wizard_robe_head",
+      "weight": 1815.0,
+      "quality": 1.7661267518997192
+    }
+  ]
+}

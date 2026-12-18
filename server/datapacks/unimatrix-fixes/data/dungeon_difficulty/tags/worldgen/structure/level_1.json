@@ -1,0 +1,312 @@
+{
+  "values": [
+    {
+      "id": "ati_structures:arachnid_dwelling",
+      "required": false
+    },
+    {
+      "id": "ati_structures:haunted_ruin",
+      "required": false
+    },
+    {
+      "id": "ati_structures:illager_homestead",
+      "required": false
+    },
+    {
+      "id": "ati_structures:illager_tower",
+      "required": false
+    },
+    {
+      "id": "ati_structures:old_fort",
+      "required": false
+    },
+    {
+      "id": "ati_structures:overgrown_outpost",
+      "required": false
+    },
+    {
+      "id": "ati_structures:rotting_temple",
+      "required": false
+    },
+    {
+      "id": "ati_structures:rotting_temple_underground",
+      "required": false
+    },
+    {
+      "id": "ati_structures:ruined_castle",
+      "required": false
+    },
+    {
+      "id": "ati_structures:silverfish_nest",
+      "required": false
+    },
+    {
+      "id": "ati_structures:sinking_temple",
+      "required": false
+    },
+    {
+      "id": "ati_structures:small_keep",
+      "required": false
+    },
+    {
+      "id": "ati_structures:spider_nest",
+      "required": false
+    },
+    {
+      "id": "ati_structures:stray_ruins",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:desert_tower",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:medium_tower",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:pillager_tower",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:small_abandoned_tower",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:two_towers",
+      "required": false
+    },
+    {
+      "id": "castles_and_keeps:zombie_villager_tower",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_spire",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_temple",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_village",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_occupied_village",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_site",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_temple",
+      "required": false
+    },
+    {
+      "id": "epic:epic_temple_ruin",
+      "required": false
+    },
+    {
+      "id": "epic:small_ice_dungeon",
+      "required": false
+    },
+    {
+      "id": "epic:small_plains_dungeon",
+      "required": false
+    },
+    {
+      "id": "epic:small_sand_dungeon",
+      "required": false
+    },
+    {
+      "id": "epic:witch_hut",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:blackridge_watch",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:blackridge_watch_taiga",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:camp1",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:camp2",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:camp3",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:old_timber_watch",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:river_bend_watch",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:sandfell_outpost",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:stonyfell_outpost",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:stonyfell_outpost_plains",
+      "required": false
+    },
+    {
+      "id": "grim_kingdoms:thatch_outpost",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mangrove_hut",
+      "required": false
+    },
+    {
+      "id": "mmr:dark_oak_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:dark_oak_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:deep_dark_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:desert_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:desert_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:jungle_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:jungle_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:mesa_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:mesa_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:mushroom_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:mushroom_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mmr:snowy_mineshaft",
+      "required": false
+    },
+    {
+      "id": "mmr:snowy_mineshaft_underground",
+      "required": false
+    },
+    {
+      "id": "mss:castle_ruin",
+      "required": false
+    },
+    {
+      "id": "nova_structures:badlands_miner_outpost",
+      "required": false
+    },
+    {
+      "id": "nova_structures:bunker",
+      "required": false
+    },
+    {
+      "id": "nova_structures:creeping_crypt",
+      "required": false
+    },
+    {
+      "id": "nova_structures:deepslate_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:desert_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_camp",
+      "required": false
+    },
+    {
+      "id": "nova_structures:jungle_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:mangrove_witch_hut",
+      "required": false
+    },
+    {
+      "id": "nova_structures:ruin_town",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_combat_tier_1",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_combat_tier_2",
+      "required": false
+    },
+    {
+      "id": "nova_structures:stray_fort",
+      "required": false
+    },
+    {
+      "id": "nova_structures:toxic_lair",
+      "required": false
+    },
+    {
+      "id": "nova_structures:undead_crypt",
+      "required": false
+    },
+    {
+      "id": "nova_structures:wild_ruin",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_outpost",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/frosted_dungeon",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/mining_outpost",
+      "required": false
+    }
+  ]
+}

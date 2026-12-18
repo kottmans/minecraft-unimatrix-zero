@@ -15,4 +15,4 @@ version = "xGfBrBzj"
 [option]
 optional = true
 default = true
-description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while this is on: Countered's Terrain Slabs."
+description = "Needed to join Unimatrix Zero. Library: shared code for other mods. Keep it on while any of these are on: Countered's Terrain Slabs, Farmer's Knives."
