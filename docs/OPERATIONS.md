@@ -157,7 +157,6 @@ Container replacement should leave the host bind mount intact. Removing the bind
 /mnt/applications/appdata/minecraft/   # host (pool path); mapped to /data
 ├── world/                       # current world (created 2026-12-16 with 4.2.0), dimensions, player data
 │   └── datapacks/               # our three data packs
-├── world-v1.0.0/                # retired v1.0.0 world, kept intact (DEC-010); 26.3, cannot be opened by 1.21.1
 ├── mods/                        # actual production mod JARs
 ├── trees/                       # our changes to Dynamic Trees, from the repository
 ├── config/                      # runtime mod configuration
@@ -576,8 +575,8 @@ Order, in an announced maintenance window with no players online:
 Done on 2026-12-16: six server JARs added (186 in total), the `unimatrix-fixes` data pack
 and `config/serilum/silkiertouch.json` updated, on a new world at the maintainer's request.
 4.1.0 also runs on a 4.0.0 world; this was tested on a copy. Checked: mod hashes, data packs,
-log and server ping. The previous world is kept on Picard as
-`unimatrix-releases/1f6114d76271/world-before-20261216-190244.tar`. To go back, restore
+log and server ping. The previous world was kept on Picard as
+`unimatrix-releases/1f6114d76271/world-before-20261216-190244.tar` until 2026-12-17 (section 9.10). To go back, restore
 that file, remove the six JARs and point the stable selector at `bb3a747`.
 
 ### 9.8 Moving production to 4.2.0
@@ -585,8 +584,8 @@ that file, remove the six JARs and point the stable selector at `bb3a747`.
 Done on 2026-12-16: six server JARs added (192 in total), the `unimatrix-skills` data pack
 updated, and the repository's `trees/` folder copied beside `mods/`, on a new world at the
 maintainer's request. Checked: mod hashes, data packs, `trees/`, log and server ping. The
-previous world is kept on Picard as
-`unimatrix-releases/89859bb79bc1/world-before-20261216-202409.tar`. To go back, restore that
+previous world was kept on Picard as
+`unimatrix-releases/89859bb79bc1/world-before-20261216-202409.tar` until 2026-12-17. To go back, restore that
 file, remove the six JARs and `trees/`, and point the stable selector at `1f6114d`.
 
 ### 9.9 Moving production to 4.3.0
@@ -595,8 +594,8 @@ Done on 2026-12-16 on the same world: one server JAR added (193 in total) and
 `config/dynamicfelling-server.toml`. Earlier that evening `maxTreeHardness` and
 `axeDamageMode` in `config/dynamictrees-server.toml` were changed on the running server;
 NeoForge reloads such a file at once, and players get the new values when they next join.
-Checked: mod hashes, settings, log and server ping. The world from before the update is kept on
-Picard as `unimatrix-releases/c2645c713571/world-before-20261216-220113.tar`, and the earlier
+Checked: mod hashes, settings, log and server ping. The world from before the update was kept on
+Picard as `unimatrix-releases/c2645c713571/world-before-20261216-220113.tar` until 2026-12-17, and the earlier
 tree settings as `unimatrix-releases/89859bb79bc1/dynamictrees-server.toml.before-20261216`.
 To go back, remove the JAR and its config file and point the stable selector at `89859bb`.
 
@@ -607,15 +606,20 @@ JARs added (211 in total), the `unimatrix-fixes` data pack updated, and `config/
 (`common.toml`, `equipment.json`) and `config/dungeon_difficulty/difficulty_v2.json` added. The
 server was down for 42 seconds. Checked by `deploy.sh`: the package and the previous release, the
 saved world, the start, three health answers in a row, the console, the data packs and the files.
-The world and settings from before the update are kept on Picard in
-`unimatrix-releases/278c4f751351/kept-20261217-212732/`. To go back, restore them as in section 9.4
-and point the stable selector at `c2645c7`.
+The files it replaced are in `unimatrix-releases/278c4f751351/kept-20261217-212732/old/`. To go back,
+restore a nightly backup from before the update as in section 9.4 and point the stable selector at
+`c2645c7`.
+
+The same day the maintainer had every world but the current one deleted, while the pack is still
+being tested: the retired `world-v1.0.0` (DEC-010) in the data directory, the copies from the updates
+to 4.1.0, 4.2.0 and 4.3.0, and `before.tar` of this update. Older nightly backups still hold
+`world-v1.0.0` until the plugin removes them.
 
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.4.0 since 2026-12-17 (section 9.10). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.4.0 since 2026-12-17 (section 9.10). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions and the current world; the retired `world-v1.0.0` was deleted on 2026-12-17 at the maintainer's request (section 9.10); expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

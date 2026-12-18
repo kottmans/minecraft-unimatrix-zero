@@ -166,6 +166,8 @@ Accepted, 2026-12-14.
 - New worlds are created with `level-type=wover:normal` (template variable
   `LEVEL_TYPE`), WorldWeaver's preset, so BetterEnd's End and its Nether and End
   biome layout apply; a world keeps the preset it was created with.
+- Amended 2026-12-17: the maintainer had `world-v1.0.0` deleted, since the pack is
+  still being tested; only the current world is kept.
 
 ### DEC-011 — Larger biomes and more End structures on a fresh world
 
