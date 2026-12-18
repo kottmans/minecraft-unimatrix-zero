@@ -84,7 +84,7 @@ You can ignore these in the server's log.
 | `Parsing error loading recipe brewinandchewin:hamburger_with_cheese` and `toast_with_cheese` | More Delight has recipes for two meals that it does not add itself |
 | `Parsing error loading recipe botanypots:farmers_spell/...` (4 lines) | Farmer's Spell 'n Spell Book has recipes for Botany Pots, which we do not have |
 | `Couldn't get patreon file` (TenshiLib) | TenshiLib fetches its author's supporter list from GitHub at every start; on a server without internet access it fails |
-| `Error during default entity config for EntityType ... cataclysm...` (Improved Mobs, 43 lines) | Improved Mobs cannot read Cataclysm's monsters and leaves them unchanged |
+| `Error during default entity config for EntityType ... cataclysm...` (Improved Mobs, 44 lines) | Improved Mobs cannot read Cataclysm's monsters or Traveler's Backpack's placed backpack and leaves them unchanged |
 | `Can't keep up!` while exploring | New land is being created; a problem only if it continues |
 
 ## Fixed

@@ -79,7 +79,7 @@ The Minecraft connection and the HTTP(S) modpack distribution are separate servi
 | Empty server pause | 60 seconds (last recorded) |
 | Authentication | Online mode and whitelist enabled |
 | Timezone | `America/Chicago` |
-| Server mods | 193 JARs (4.3.0, `c2645c7`), with `trees/` and three data packs |
+| Server mods | 211 JARs (4.4.0, `278c4f7`), with `trees/` and three data packs |
 
 The `java21` image tag is mutable, so the template pins the digest: **Apply** does not change the image. Update it deliberately after a staging boot test with the new digest. The full Unraid template, restart policy, numeric user/group IDs, host RCON mapping and physical storage pool placement have not been verified in this document.
 
@@ -600,11 +600,22 @@ Picard as `unimatrix-releases/c2645c713571/world-before-20261216-220113.tar`, an
 tree settings as `unimatrix-releases/89859bb79bc1/dynamictrees-server.toml.before-20261216`.
 To go back, remove the JAR and its config file and point the stable selector at `89859bb`.
 
+### 9.10 Moving production to 4.4.0
+
+Done on 2026-12-17 on the same world, the first update with `deploy.sh` (section 9.5): 18 server
+JARs added (211 in total), the `unimatrix-fixes` data pack updated, and `config/improvedmobs/`
+(`common.toml`, `equipment.json`) and `config/dungeon_difficulty/difficulty_v2.json` added. The
+server was down for 42 seconds. Checked by `deploy.sh`: the package and the previous release, the
+saved world, the start, three health answers in a row, the console, the data packs and the files.
+The world and settings from before the update are kept on Picard in
+`unimatrix-releases/278c4f751351/kept-20261217-212732/`. To go back, restore them as in section 9.4
+and point the stable selector at `c2645c7`.
+
 ## 10. Outstanding work and known issues
 
 Current project status and remaining work are maintained in [PROJECT.md](../PROJECT.md#current-status) and [TASKS.md](../TASKS.md). Historical implementation evidence is in [COMPLETED_TASKS.md](../COMPLETED_TASKS.md). The runbook is authoritative for operator procedures and last recorded live settings, not the task queue.
 
-Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.3.0 since that day (section 9.9). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
+Pack hostname HTTPS is valid and enforced (section 4.4). Production moved to Minecraft 1.21.1 / NeoForge on 2026-12-16 (section 9.6, T-030) and runs version 4.4.0 since 2026-12-17 (section 9.10). Old 26.3 instances stay on `9cde509` and can no longer join. Preserve normal survival permissions, the current world and the retired `world-v1.0.0`; expansion constraints are in PROJECT.md.
 
 ## 11. Maintenance of this runbook
 

@@ -46,22 +46,6 @@ Scope: what the [review](reviews/2026-12-16-4.2.0.md) found and T-035 leaves out
 - Web copy (L1): the GitHub Pages copy of the pack is incomplete and unused; repair or retire it.
 - Settings: `maxTreeHardness` and `axeDamageMode` are changed in production's `config/dynamictrees-server.toml` but not captured in `server/config/`, so test servers and a rebuilt server use the mod's defaults.
 
-## T-037 — Jewelry and more food
-
-Status: Committed to `main`, not released (2026-12-17) | Priority: Medium | Risk: Medium | Depends on: —
-
-Scope (maintainer, 2026-12-17): add Jewelry (RPG Series), Rustic Delight, Farmer's Cutting for Biomes O' Plenty and BetterEnd, Brewin' And Chewin', Farmer's Knives, Ocean's, Crate, Barbeque's, Fruits, Storage and Display Delight, Gazebos (RPG Series), Dungeon Difficulty, Farmer's Spell 'n Spell Book and Improved Mobs with TenshiLib, Traveler's Titles with YUNG's API (players only) and Traveler's Backpack. Difficulty: Improved Mobs for the whole world (each player's own level, averaged when together) plus Dungeon Difficulty for places; the maintainer chose this over Apotheosis's World Tiers for now (2026-12-17). Dungeon Difficulty covers 195 modded Overworld structures and 49 in the Nether and the End; the Nether and the End are one level easier than its defaults, and each extra player online adds half its default (10% health, 5% damage) (maintainer, 2026-12-17). Mythic Upgrades was looked at as a swap for Jewelry; the maintainer kept Jewelry, which is made for the RPG Series, and keeps Mythic Upgrades as a possible swap later (T-031) (2026-12-17). Nothing else changes. Corpse, Just Enough Items, Jade and AppleSkin were built in as well, and taken out the same day because the maintainer does not want them.
-
-Sides: the two Farmer's Cutting add-ons hold only recipes and Gazebos only village buildings, so `server`; the other ten `both`, and players need them to join. The launcher texts of four mods they need were extended.
-
-Evidence, 2026-12-17 on Spock, for the first 12 mods, without Gazebos: 66 offline tests pass. `stage` verified 205 server JARs (174 both, 31 server only), exactly the 12 new ones compared with 4.3.0. The boot test (production's image digest, 4 GB heap, `unimatrix:spaced`, all data packs) passed on a new world, and so did a world made by 4.3.0 and then started with the new mods. New errors: recipes of Farmer's Knives for mods we do not have, and two of More Delight for meals it lacks ([known](docs/KNOWN_ISSUES.md#harmless-log-messages)). The game reached its title screen three times on a hidden screen without errors from the new mods (without Distant Horizons). Jewelry's gem ore, Jeweler's Kit, rings and necklaces worked in the real game, in an earlier build that also had the four removed mods.
-
-Open: Dynamic Trees removes 13 of Fruits Delight's 17 fruits from new land (none in 705 chunks; lemons do grow), because they use Minecraft's tree type. `feature_canceller_exclusions.json` in `unimatrix-fixes` lists them in Dynamic Trees' own tag for exceptions; its test was stopped, so it is not known to work.
-
-Not tested: Gazebos, a join over the network, several players, a copy of the production world, Jewelry's shops in villages, and memory and frame rate in play.
-
-Remaining: version number, commit, test with a copy of a production backup, and release. Balance: rings and necklaces add 4 to 15% damage or spell power each, on top of the skill trees (T-031).
-
 ## T-031 — Magic skill tree and balanced boosts
 
 Status: Planned for the update after T-037 (maintainer, 2026-12-17: rework all the skill trees then; Apotheosis is out) | Priority: Medium | Risk: Medium | Depends on: T-030
